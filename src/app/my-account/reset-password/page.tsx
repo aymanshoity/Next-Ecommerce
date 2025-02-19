@@ -1,5 +1,5 @@
-import { FormMessage, Message } from "@/components/forms/form-message";
-import { ResetPasswordForm } from "@/components/forms/reset-password-form";
+import { FormMessage, Message } from "@/components/form-message";
+import { ResetPasswordForm } from "@/features/auth/forms/reset-password-form";
 
 export default async function ResetPassword(props: {
   searchParams: Promise<Message>;

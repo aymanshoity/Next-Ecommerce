@@ -19,7 +19,7 @@ import {
 } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { resetPasswordAction } from "@/actions/actions";
+import { forgotPasswordAction } from "@/features/auth/actions/actions";
 import { z } from "zod"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from 'react-hook-form';
@@ -27,8 +27,9 @@ import Link from "next/link"
 
 
 const formSchema = z.object({
-  password: z.string(),
-  confirmPassword: z.string()
+  email: z.string().email({
+    message: "Please enter a valid email address",
+  }),
 })
 
 function onSubmit(values: z.infer<typeof formSchema>) {
@@ -36,13 +37,12 @@ function onSubmit(values: z.infer<typeof formSchema>) {
   // ✅ This will be type-safe and validated.
   // console.log(values)
   const formData = new FormData();
-  formData.append("password", values.password);
-  formData.append("confirmPassword", values.confirmPassword);
-  resetPasswordAction(formData)
+  formData.append("email", values.email);
+  forgotPasswordAction(formData)
 }
 
 
-export function ResetPasswordForm({
+export function ForgotPasswordForm({
   className,
   ...props
 }: React.ComponentProps<"div">) {
@@ -51,8 +51,7 @@ export function ResetPasswordForm({
   const form = useForm<z.infer<typeof formSchema>>({
       resolver: zodResolver(formSchema),
       defaultValues: {
-        password: "",
-        confirmPassword: ""
+        email: "",
       },
     })
 
@@ -60,9 +59,12 @@ export function ResetPasswordForm({
     <div className={cn("flex flex-col gap-6 w-full gap-2 text-foreground [&>input]:mb-6 max-w-96 mx-auto", className)} {...props}>
       <Card>
         <CardHeader >
-          <CardTitle className="text-2xl font-medium">Reset password</CardTitle>
+          <CardTitle className="text-2xl font-medium">Reset Password</CardTitle>
           <CardDescription >
-            Please enter your new password below.
+            Already have an account?{" "}
+            <Link className="text-primary underline" href="/sign-in">
+              Sign in
+            </Link>
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -73,26 +75,12 @@ export function ResetPasswordForm({
               <div className="grid gap-3">
                 <FormField
                   control={form.control}
-                  name="password"
+                  name="email"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>New password</FormLabel>
+                      <FormLabel>Email</FormLabel>
                       <FormControl>
-                        <Input type="password" placeholder="New password" required {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}/>
-              </div>
-              <div className="grid gap-3">
-                <FormField
-                  control={form.control}
-                  name="confirmPassword"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Confirm password</FormLabel>
-                      <FormControl>
-                        <Input type="password" placeholder="New password" required {...field} />
+                        <Input required {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -112,6 +100,5 @@ export function ResetPasswordForm({
     </div>
   )
 }
-
 
 

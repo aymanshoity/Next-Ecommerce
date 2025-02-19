@@ -1,7 +1,7 @@
 
 import Link from "next/link";
-import { SignInForm } from "@/components/forms/sign-in-form";
-import { FormMessage, Message } from "@/components/forms/form-message";
+import { SignInForm } from "@/features/auth/forms/sign-in-form";
+import { FormMessage, Message } from "@/components/form-message";
 
 
 export default async function Login(

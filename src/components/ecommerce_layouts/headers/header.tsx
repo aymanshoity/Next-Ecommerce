@@ -1,4 +1,4 @@
-import { signOutAction } from "@/actions/actions";
+import { signOutAction } from "@/features/auth/actions/actions";
 import Link from "next/link";
 import { Badge } from "../../ui/badge";
 import { Button } from "../../ui/button";

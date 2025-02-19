@@ -19,7 +19,7 @@ import {
 } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { forgotPasswordAction } from "@/actions/actions";
+import { signInAction } from "@/features/auth/actions/actions";
 import { z } from "zod"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from 'react-hook-form';
@@ -30,6 +30,7 @@ const formSchema = z.object({
   email: z.string().email({
     message: "Please enter a valid email address",
   }),
+  password: z.string(),
 })
 
 function onSubmit(values: z.infer<typeof formSchema>) {
@@ -38,11 +39,12 @@ function onSubmit(values: z.infer<typeof formSchema>) {
   // console.log(values)
   const formData = new FormData();
   formData.append("email", values.email);
-  forgotPasswordAction(formData)
+  formData.append("password", values.password);
+  signInAction(formData)
 }
 
 
-export function ForgotPasswordForm({
+export function SignInForm({
   className,
   ...props
 }: React.ComponentProps<"div">) {
@@ -52,19 +54,17 @@ export function ForgotPasswordForm({
       resolver: zodResolver(formSchema),
       defaultValues: {
         email: "",
+        password: "",
       },
     })
 
   return (
-    <div className={cn("flex flex-col gap-6 w-full gap-2 text-foreground [&>input]:mb-6 max-w-96 mx-auto", className)} {...props}>
+    <div className={cn("flex flex-col gap-6 w-full max-w-96", className)} {...props}>
       <Card>
-        <CardHeader >
-          <CardTitle className="text-2xl font-medium">Reset Password</CardTitle>
-          <CardDescription >
-            Already have an account?{" "}
-            <Link className="text-primary underline" href="/sign-in">
-              Sign in
-            </Link>
+        <CardHeader>
+          <CardTitle className="text-2xl font-medium">Sign in</CardTitle>
+          <CardDescription>
+            Enter your email below to login to your account
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -86,12 +86,47 @@ export function ForgotPasswordForm({
                     </FormItem>
                   )}/>
               </div>
-             
+              <div className="grid gap-3">
+                
+                  <FormField
+                    control={form.control}
+                    name="password"
+                    render={({ field }) => (
+                      <FormItem >
+                        
+                        <FormLabel className="flex items-center">Password 
+                          
+                          <Link className="ml-auto inline-block text-sm underline-offset-4 hover:underline" href="/forgot-password">
+                          Forgot your password?
+                          </Link>
+                          
+                        </FormLabel>
+                        
+                        <FormControl>
+                          <Input type="password" required {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+              </div>
               <div className="flex flex-col gap-3">
                 <Button type="submit" className="w-full">
-                Reset Password
+                  Login
+                </Button>
+                <Button variant="outline" className="w-full">
+                  Login with Google
                 </Button>
               </div>
+            </div>
+            <div className="mt-4 text-center text-sm">
+              Don&apos;t have an account?{" "}
+              {/* <a href="#" className="underline underline-offset-4">
+                Sign up
+              </a> */}
+              <Link className="underline underline-offset-4" href="/sign-up">
+                  Sign up
+              </Link>
             </div>
           </form>
           </Form>
@@ -100,5 +135,3 @@ export function ForgotPasswordForm({
     </div>
   )
 }
-
-

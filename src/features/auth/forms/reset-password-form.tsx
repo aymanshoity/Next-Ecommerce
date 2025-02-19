@@ -19,7 +19,7 @@ import {
 } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { signInAction } from "@/actions/actions";
+import { resetPasswordAction } from "@/features/auth/actions/actions";
 import { z } from "zod"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from 'react-hook-form';
@@ -27,10 +27,8 @@ import Link from "next/link"
 
 
 const formSchema = z.object({
-  email: z.string().email({
-    message: "Please enter a valid email address",
-  }),
   password: z.string(),
+  confirmPassword: z.string()
 })
 
 function onSubmit(values: z.infer<typeof formSchema>) {
@@ -38,13 +36,13 @@ function onSubmit(values: z.infer<typeof formSchema>) {
   // ✅ This will be type-safe and validated.
   // console.log(values)
   const formData = new FormData();
-  formData.append("email", values.email);
   formData.append("password", values.password);
-  signInAction(formData)
+  formData.append("confirmPassword", values.confirmPassword);
+  resetPasswordAction(formData)
 }
 
 
-export function SignInForm({
+export function ResetPasswordForm({
   className,
   ...props
 }: React.ComponentProps<"div">) {
@@ -53,18 +51,18 @@ export function SignInForm({
   const form = useForm<z.infer<typeof formSchema>>({
       resolver: zodResolver(formSchema),
       defaultValues: {
-        email: "",
         password: "",
+        confirmPassword: ""
       },
     })
 
   return (
-    <div className={cn("flex flex-col gap-6 w-full max-w-96", className)} {...props}>
+    <div className={cn("flex flex-col gap-6 w-full gap-2 text-foreground [&>input]:mb-6 max-w-96 mx-auto", className)} {...props}>
       <Card>
-        <CardHeader>
-          <CardTitle className="text-2xl font-medium">Sign in</CardTitle>
-          <CardDescription>
-            Enter your email below to login to your account
+        <CardHeader >
+          <CardTitle className="text-2xl font-medium">Reset password</CardTitle>
+          <CardDescription >
+            Please enter your new password below.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -75,58 +73,37 @@ export function SignInForm({
               <div className="grid gap-3">
                 <FormField
                   control={form.control}
-                  name="email"
+                  name="password"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Email</FormLabel>
+                      <FormLabel>New password</FormLabel>
                       <FormControl>
-                        <Input required {...field} />
+                        <Input type="password" placeholder="New password" required {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
                   )}/>
               </div>
               <div className="grid gap-3">
-                
-                  <FormField
-                    control={form.control}
-                    name="password"
-                    render={({ field }) => (
-                      <FormItem >
-                        
-                        <FormLabel className="flex items-center">Password 
-                          
-                          <Link className="ml-auto inline-block text-sm underline-offset-4 hover:underline" href="/forgot-password">
-                          Forgot your password?
-                          </Link>
-                          
-                        </FormLabel>
-                        
-                        <FormControl>
-                          <Input type="password" required {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+                <FormField
+                  control={form.control}
+                  name="confirmPassword"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Confirm password</FormLabel>
+                      <FormControl>
+                        <Input type="password" placeholder="New password" required {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}/>
               </div>
+             
               <div className="flex flex-col gap-3">
                 <Button type="submit" className="w-full">
-                  Login
-                </Button>
-                <Button variant="outline" className="w-full">
-                  Login with Google
+                Reset Password
                 </Button>
               </div>
-            </div>
-            <div className="mt-4 text-center text-sm">
-              Don&apos;t have an account?{" "}
-              {/* <a href="#" className="underline underline-offset-4">
-                Sign up
-              </a> */}
-              <Link className="underline underline-offset-4" href="/sign-up">
-                  Sign up
-              </Link>
             </div>
           </form>
           </Form>
@@ -135,3 +112,6 @@ export function SignInForm({
     </div>
   )
 }
+
+
+

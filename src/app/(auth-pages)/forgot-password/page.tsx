@@ -1,6 +1,6 @@
-import { forgotPasswordAction } from "@/actions/actions";
-import { ForgotPasswordForm } from "@/components/forms/forgot-password-form";
-import { FormMessage, Message } from "@/components/forms/form-message";
+import { forgotPasswordAction } from "@/features/auth/actions/actions";
+import { ForgotPasswordForm } from "@/features/auth/forms/forgot-password-form";
+import { FormMessage, Message } from "@/components/form-message";
 // import { SubmitButton } from "@/components/submit-button";
 // import { Input } from "@/components/ui/input";
 // import { Label } from "@/components/ui/label";

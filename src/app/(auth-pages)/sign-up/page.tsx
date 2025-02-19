@@ -1,6 +1,6 @@
-import { signUpAction } from "@/actions/actions";
-import { FormMessage, Message } from "@/components/forms/form-message";
-import { SignUpForm } from "@/components/forms/sign-up-form";
+import { signUpAction } from "@/features/auth/actions/actions";
+import { FormMessage, Message } from "@/components/form-message";
+import { SignUpForm } from "@/features/auth/forms/sign-up-form";
 import { Suspense } from "react";
 
 
