@@ -13,7 +13,7 @@ import {
     navigationMenuTriggerStyle,
   } from "@/components/ui/navigation-menu"
 
-export default async function Header() {
+export default async function Header1() {
   const supabase = await createClient();
 
   const {
@@ -43,7 +43,7 @@ export default async function Header() {
   }
 return <header className="bg-white">
     <nav className="mx-auto flex  items-center justify-between p-6 lg:px-8 border" aria-label="Global">
-    <div className="flex lg:flex-1">Logo</div>
+    <div className="flex lg:flex-1"><Link href='/'>Logo</Link></div>
     <div className="flex lg:flex-1 lg:gap-x-12">
     <NavigationMenu>
         <NavigationMenuList>

@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import Header from "@/components/ecommerce_layouts/headers/header";
+import Header2 from "@/components/ecommerce_layouts/headers/header2";
+import Header1 from "@/components/ecommerce_layouts/headers/header";
+import Header3 from "@/components/ecommerce_layouts/headers/header3";
+
 
 
 export const metadata: Metadata = {
@@ -18,7 +21,9 @@ export default function RootLayout({
       <body
         className="antialiased min-h-screen"
       >
-        <Header />
+        {/* <Header2 />
+        <Header1 /> */}
+        <Header3 />
         {children}
       </body>
     </html>
