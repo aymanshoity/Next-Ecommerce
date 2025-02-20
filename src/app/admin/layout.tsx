@@ -1,9 +1,40 @@
+import { AppSidebar } from "@/components/admin_layouts/app-sidebar.tsx"
+import { createClient } from "@/utils/supabase/server";
+import {
+  SidebarInset,
+  SidebarProvider,
+  SidebarTrigger,
+} from "@/components/ui/sidebar"
+
+
+async function getUserData() {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  return user;
+}
+
+
+
 export default async function Layout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const user = await getUserData();
+
+  // console.log(user)
+  
+  // if (!user) {
+  //     return redirect("/sign-in");
+  // }
+  
+
   return (
-    <div className="min-h-screen flex flex-col justify-center items-center">{children}</div>
+    <SidebarProvider>
+      <AppSidebar user={user}/>
+      <SidebarInset>
+          {children}
+      </SidebarInset>
+    </SidebarProvider>
   );
 }

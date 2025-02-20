@@ -8,11 +8,13 @@ import {
   Command,
   Frame,
   GalleryVerticalEnd,
+  Building2,
   Map,
   PieChart,
   Settings2,
   SquareTerminal,
 } from "lucide-react"
+
 
 import { NavMain } from "@/components/admin_layouts/nav-main"
 import { NavProjects } from "@/components/admin_layouts/nav-projects"
@@ -35,63 +37,71 @@ const data = {
   },
   teams: [
     {
-      name: "Acme Inc",
-      logo: GalleryVerticalEnd,
+      name: "The ICT Hub",
+      logo: Building2,
       plan: "Enterprise",
     },
-    {
-      name: "Acme Corp.",
-      logo: AudioWaveform,
-      plan: "Startup",
-    },
-    {
-      name: "Evil Corp.",
-      logo: Command,
-      plan: "Free",
-    },
+    // {
+    //   name: "Acme Corp.",
+    //   logo: AudioWaveform,
+    //   plan: "Startup",
+    // },
+    // {
+    //   name: "Evil Corp.",
+    //   logo: Command,
+    //   plan: "Free",
+    // },
   ],
   navMain: [
     {
-      title: "Playground",
+      title: "Product",
       url: "#",
       icon: SquareTerminal,
       isActive: true,
       items: [
         {
-          title: "History",
+          title: "Attribute",
           url: "#",
         },
         {
-          title: "Starred",
+          title: "Category",
           url: "#",
         },
         {
-          title: "Settings",
+          title: "Tag",
+          url: "#",
+        },
+        {
+          title: "Brand",
+          url: "#",
+        },
+        {
+          title: "Items",
           url: "#",
         },
       ],
     },
     {
-      title: "Models",
+      title: "Stock",
       url: "#",
       icon: Bot,
       items: [
         {
-          title: "Genesis",
+          title: "Current stock",
           url: "#",
         },
         {
-          title: "Explorer",
+          title: "Transfer stock",
           url: "#",
         },
         {
-          title: "Quantum",
+          title: "Transfer history",
           url: "#",
         },
       ],
     },
     {
-      title: "Documentation",
+      title: "Order",
       url: "#",
       icon: BookOpen,
       items: [
@@ -114,7 +124,7 @@ const data = {
       ],
     },
     {
-      title: "Settings",
+      title: "POS",
       url: "#",
       icon: Settings2,
       items: [
@@ -156,7 +166,10 @@ const data = {
   ],
 }
 
-export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+export function AppSidebar({ ...props }) {
+
+
+  // console.log(props.user)
   return (
     <Sidebar collapsible="icon" {...props}>
       <SidebarHeader>
@@ -167,7 +180,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <NavProjects projects={data.projects} />
       </SidebarContent>
       <SidebarFooter>
-        <NavUser user={data.user} />
+        <NavUser user={props.user} />
       </SidebarFooter>
       <SidebarRail />
     </Sidebar>
