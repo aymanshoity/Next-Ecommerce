@@ -5,7 +5,7 @@ export default function Home() {
   return (
     <>
     <Header />
-    <h1>Homepage</h1>
+    <h1>public page</h1>
     </>
   );
 }
