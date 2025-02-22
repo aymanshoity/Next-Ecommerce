@@ -1,4 +1,4 @@
-import Header from "@/components/ecommerce_layouts/headers/header";
+// import Header from "@/components/ecommerce_layouts/headers/header";
 
 export default async function Layout({
   children,
@@ -7,7 +7,7 @@ export default async function Layout({
 }) {
   return (
     <>
-    <Header />
+    {/* <Header /> */}
     <div className="min-h-screen flex flex-col justify-center items-center">{children}</div>
     </>
   );

@@ -1,4 +1,4 @@
-
+"use client"
 
 import * as React from "react";
 import Link from "next/link";
@@ -18,7 +18,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { signOutAction } from "@/features/auth/actions/actions"
-import { createClient } from "@/utils/supabase/server"
+import { createClient } from "@/utils/supabase/client";
 const components: { title: string; href: string; description: string }[] = [
   {
     title: "Alert Dialog",
@@ -104,12 +104,21 @@ const components: { title: string; href: string; description: string }[] = [
  
   
 ]
-export default async function Header3() {
-  const supabase = await createClient();
+export default  function Header3() {
+  const supabase = createClient();
+  const [user, setUser] = React.useState(null);
+  React.useEffect(()=>{
+    const {data:listener}=supabase.auth.onAuthStateChange((event,session)=>{
+       setUser(session?.user ?? null);
+    })
+    return ()=>{
+       listener.subscription.unsubscribe()
+    }
+ },[supabase.auth])
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // const {
+  //   data: { user },
+  // } = supabase.auth.getUser();
   
   const auth = () =>{
     return user ? (
@@ -133,7 +142,7 @@ export default async function Header3() {
       );
   }
   return (
-    <nav className="w-full relative flex flex-row  items-center justify-between bg-background p-4 shadow-md ">
+    <nav className="w-full px-10 relative flex flex-row  items-center justify-between bg-background h-20 shadow-md ">
       {/* Left Side - Mobile Menu & Logo */}
       <div className="flex flex-1 items-center gap-4 ">
         {/* Mobile Dropdown Menu */}
@@ -217,15 +226,15 @@ export default async function Header3() {
       </div>
 
       {/* Center - Desktop Menu */}
-      <div className="hidden lg:flex flex-1 ">
-        <ul className="flex space-x-6 text-sm font-medium">
-          <li>
+      <div className="hidden lg:flex  h-full">
+        <ul className="flex gap-5 text-sm font-medium   ">
+          <li className=" group flex flex-col items-center justify-center ">
             <Link href="#" className="hover:underline">
               Item 1
             </Link>
           </li>
-          <li className=" group">
-            <button className="hover:underline">Parent</button>
+          <li className=" group flex flex-col items-center justify-center ">
+            <button className="hover:underline  h-full">Parent</button>
             <div className="absolute left-0 top-full  transition-all duration-2500 ease-linear hidden w-full border rounded-md bg-white p-5 shadow-md group-hover:block">
              <div className='w-full grid grid-cols-4 gap-10'>
              {components.map((component) => (
@@ -241,7 +250,7 @@ export default async function Header3() {
              </div>
             </div>
           </li>
-          <li>
+          <li className="flex flex-col items-center justify-center ">
             <Link href="#" className="hover:underline">
               Item 3
             </Link>
