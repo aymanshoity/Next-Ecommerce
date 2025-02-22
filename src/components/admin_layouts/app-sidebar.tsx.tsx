@@ -61,7 +61,7 @@ const data = {
       items: [
         {
           title: "Attribute",
-          url: "#",
+          url: "/admin/product/attribute",
         },
         {
           title: "Category",
