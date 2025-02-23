@@ -1,14 +1,11 @@
 import { NextResponse, NextRequest } from "next/server";
 import axios from "axios";
-import { cookies } from "next/headers";
+import { getConfig } from "@/utils/axios-header-config";
 
-const getConfig = async () => {
-    const cookieStore = cookies();
-    const djangoToken = (await cookieStore).get("auth_token")?.value; // Get token from cookies
-    const config = {
-        headers: {
-            Authorization: djangoToken ? `Token ${djangoToken}` : "",
-        },
-    };
-    return config;
-};
+
+export const fetchProductAttributes = async () => {
+    const config = await getConfig();
+    const response = await axios.get(process.env.NEXT_PUBLIC_BACKEND_API_URL+'products/attributes/all?page=1&pageSize=3', config);
+    return response.data;
+  };
+  

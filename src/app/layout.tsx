@@ -1,6 +1,6 @@
 
+import QueryProvider from "@/components/QueryProvider";
 import "./globals.css";
-import { metadata } from "@/utils/Metadata";
 
 
 export default function RootLayout({
@@ -8,17 +8,17 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-
-  
   return (
+    
     <html lang="en">
       <body
         className="antialiased min-h-screen"
       >
-        
-       
+        <QueryProvider >
         {children}
+        </QueryProvider>
       </body>
     </html>
+    
   );
 }
