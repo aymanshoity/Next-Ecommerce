@@ -10,7 +10,7 @@ export default async function Login(
   const searchParams = await props.searchParams;
 
   return (
-    <div className="flex flex-col [&>input]:mb-3 mx-auto">
+    <div className="   my-auto">
       <FormMessage message={searchParams} /> 
       <SignInForm />
     </div>
