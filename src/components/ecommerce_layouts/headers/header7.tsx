@@ -263,7 +263,7 @@ export default async function Header7() {
           <div className="">{auth()}</div>
         </div>
       </div>
-      <SubHeader2/>
+      <SubHeader2 />
     </nav>
   );
 }

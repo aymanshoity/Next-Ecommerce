@@ -3,7 +3,8 @@
 // import Footer1 from '@/components/ecommerce_layouts/footers/footer1'
 // import Footer2 from '@/components/ecommerce_layouts/footers/footer2'
 // import Footer3 from '@/components/ecommerce_layouts/footers/footer3'
-import Footer4 from '@/components/ecommerce_layouts/footers/footer4'
+// import Footer4 from '@/components/ecommerce_layouts/footers/footer4'
+import Footer5 from '@/components/ecommerce_layouts/footers/footer5'
 import Header7 from '@/components/ecommerce_layouts/headers/header7'
 import React from 'react'
 // import Header from "@/components/ecommerce_layouts/headers/header";
@@ -19,7 +20,7 @@ function PublicLayout({children}) {
       <div className='flex flex-col items-center justify-center border min-h-screen'>
 {children}
       </div>
-      <Footer4/>
+      <Footer5/>
     </div>
   )
 }

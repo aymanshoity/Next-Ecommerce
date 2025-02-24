@@ -21,7 +21,7 @@ import {
 export function SubHeader2() {
   return (
 
-    <div className="bg-black px-8">
+    <div className="bg-black px-8 hidden lg:flex">
       <Menubar className="bg-black text-white border border-black rounded-none">
       <MenubarMenu >
         <MenubarTrigger className="bg-black hover:bg-black text-white hover:text-white rounded-none">File</MenubarTrigger>
