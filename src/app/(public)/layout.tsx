@@ -6,6 +6,7 @@
 // import Footer4 from '@/components/ecommerce_layouts/footers/footer4'
 import Footer5 from '@/components/ecommerce_layouts/footers/footer5'
 import Header7 from '@/components/ecommerce_layouts/headers/header7'
+import Product1 from '@/components/ecommerce_layouts/product/product1'
 import React from 'react'
 // import Header from "@/components/ecommerce_layouts/headers/header";
 // import Header3 from '@/components/ecommerce_layouts/headers/header3';
@@ -18,6 +19,7 @@ function PublicLayout({children}) {
       {/* <Header3 /> */}
       <Header7/>
       <div className='flex flex-col items-center justify-center border min-h-screen'>
+        <Product1/>
 {children}
       </div>
       <Footer5/>
