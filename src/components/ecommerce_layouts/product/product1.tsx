@@ -1,7 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react'
-import { Eye } from 'lucide-react';
+import Modal1 from './modal1';
+
 const products = [
    {
       id: 1,
@@ -52,16 +53,8 @@ const products = [
       image: "/product_image/model.jpg",
    },
 ];
-import {
-   Dialog,
-   DialogContent,
-   DialogDescription,
-   DialogFooter,
-   DialogHeader,
-   DialogTitle,
-   DialogTrigger,
- } from "@/components/ui/dialog"
-import { Button } from '@/components/ui/button';
+
+
 console.log(products);
 
 
@@ -84,26 +77,9 @@ function Product1() {
                      <div className='p-2'>
                         <p className='my-2 text-xl font-semibold'>{item?.name}</p>
                         <p className='price absolute'>{item?.price} $</p>
-                        <p className='flex justify-between cart'><span>Add to Cart</span><span>
-                        
-                        <Dialog>
-      <DialogTrigger asChild>
-        <Button variant="outline">Edit Profile</Button>
-      </DialogTrigger>
-      <DialogContent className="sm:max-w-[425px]">
-        <DialogHeader>
-          <DialogTitle><Eye /></DialogTitle>
-          <DialogDescription>
-            Make changes to your profile here. Click save when you're done.
-          </DialogDescription>
-        </DialogHeader>
-        
-        <DialogFooter>
-          <Button type="submit">Save changes</Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
-                        </span></p>
+                        <span className='flex justify-between cart'><span>Add to Cart</span><span>
+                      <Modal1 item={item}/>
+                        </span></span>
                      </div>
                   </Link>
                })

@@ -128,7 +128,6 @@
   }
 }
 
-
 .product_card{
   overflow: hidden;
   cursor: pointer;
@@ -164,4 +163,15 @@
   opacity:0;
  transform: translateY(-30px);
  transition: transform 0.4s ease-in-out,opacity 0.3s ease-in-out;
+}
+
+.embla {
+  overflow: hidden;
+}
+.embla__container {
+  display: flex;
+}
+.embla__slide {
+  flex: 0 0 100%;
+  min-width: 0;
 }
