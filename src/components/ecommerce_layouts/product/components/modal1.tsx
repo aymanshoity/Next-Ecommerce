@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/dialog"
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
-import { ImageSlider } from './components/slider';
+import { ImageSlider } from './slider';
 interface ProductProps {
    item: object
 }

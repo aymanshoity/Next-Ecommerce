@@ -1,56 +1,56 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react'
-import Modal1 from './modal1';
+import Modal1 from './components/modal1';
 
 const products = [
    {
       id: 1,
       name: "Wireless Headphones",
       price: 99.99,
-      image: "/product_image/bag.jpg",
+      image: "/product_image/bag.png",
    },
    {
       id: 2,
       name: "Smartwatch",
       price: 149.99,
-      image: "/product_image/electronic.jpg",
+      image: "/product_image/electronic.png",
    },
    {
       id: 3,
       name: "Gaming Mouse",
       price: 49.99,
-      image: "/product_image/shirt.jpg",
+      image: "/product_image/shirt.png",
    },
    {
       id: 4,
       name: "Mechanical Keyboard",
       price: 89.99,
-      image: "/product_image/model.jpg",
+      image: "/product_image/model.png",
    },
    {
       id: 5,
       name: "4K Monitor",
       price: 299.99,
-      image: "/product_image/bag.jpg",
+      image: "/product_image/bag.png",
    },
    {
       id: 6,
       name: "Bluetooth Speaker",
       price: 79.99,
-      image: "/product_image/electronic.jpg",
+      image: "/product_image/electronic.png",
    },
    {
       id: 7,
       name: "Portable SSD",
       price: 129.99,
-      image: "/product_image/shirt.jpg",
+      image: "/product_image/shirt.png",
    },
    {
       id: 8,
       name: "Smartphone",
       price: 699.99,
-      image: "/product_image/model.jpg",
+      image: "/product_image/model.png",
    },
 ];
 
@@ -65,7 +65,7 @@ function Product1() {
          <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5'>
             {
                products.map(item => {
-                  return <Link href='#' key={item.id} className='relative product_card'>
+                  return <Link href='#' key={item.id} className='relative product_card bg-white h-[350px] w-[250px]'>
 
                      <Image height={350} width={250} src={item?.image} alt='image1' />
                      < div className="absolute left-4 right-4 top-4 flex items-center justify-end">

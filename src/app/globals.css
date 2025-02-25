@@ -165,13 +165,12 @@
  transition: transform 0.4s ease-in-out,opacity 0.3s ease-in-out;
 }
 
-.embla {
-  overflow: hidden;
+.details{
+  transition: transform 0.4s ease-in-out,opacity 0.3s ease-in-out;
 }
-.embla__container {
-  display: flex;
+.product_card:hover .details{
+ 
+ transform: translateY(-20px);
+ transition: transform 0.4s ease-in-out,opacity 0.3s ease-in-out;
 }
-.embla__slide {
-  flex: 0 0 100%;
-  min-width: 0;
-}
+
