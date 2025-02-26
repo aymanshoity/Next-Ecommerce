@@ -13,7 +13,9 @@ import Header3 from '@/components/ecommerce_layouts/headers/header3';
 import Header5 from '@/components/ecommerce_layouts/headers/header5'
 import Header2 from '@/components/ecommerce_layouts/headers/header2'
 import Header8 from '@/components/ecommerce_layouts/headers/header8'
-import Product3 from '@/components/ecommerce_layouts/product/product3'
+// import Product3 from '@/components/ecommerce_layouts/product/product3'
+import Product4 from '@/components/ecommerce_layouts/product/product4'
+import Product5 from '@/components/ecommerce_layouts/product/product5'
 // import Product2 from '@/components/ecommerce_layouts/product/product2'
 
 
@@ -28,7 +30,7 @@ function PublicLayout({children}) {
       {/* <Header7/> */}
       <Header8/>
       <div className='flex flex-col items-center justify-center border min-h-screen'>
-        <Product3/>
+        <Product5/>
         {/* <Product3/> */}
 {children}
       </div>
