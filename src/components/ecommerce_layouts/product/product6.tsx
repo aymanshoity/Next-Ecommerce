@@ -2,9 +2,10 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import React, { useState } from 'react'
-import Modal1 from './components/modal1';
+// import Modal1 from './components/modal1';
 import { Heart } from 'lucide-react';
 import ImageSlider from './components/slider2';
+import Modal1 from './components/modal1';
 
 const products = [
    {

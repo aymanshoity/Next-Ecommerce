@@ -15,6 +15,7 @@ import {
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { ImageSlider } from './slider';
+
 interface ProductProps {
    item: object
 }
@@ -29,7 +30,7 @@ function Modal1({ item }: ProductProps) {
             <DialogTrigger asChild>
                <Eye />
             </DialogTrigger>
-            <DialogContent className="sm:max-w-[1024px] h-[600px] ">
+            <DialogContent className="lg:max-w-[1024px] md:max-w-[800px] max-w-[300px]  ">
                <DialogHeader>
                  <DialogTitle>Edit profile</DialogTitle>
                   <DialogDescription>
@@ -38,7 +39,7 @@ function Modal1({ item }: ProductProps) {
                </DialogHeader>
                <div className='w-full flex lg:flex-row flex-col items-start justify-between'>
                   <div className='flex-1'>
-                     <ImageSlider />
+                     <ImageSlider item={item} />
                      {/* <Image height={450} width={350} src={item?.image} alt='image1' /> */}
                   </div>
                   <div className='flex-1'>
