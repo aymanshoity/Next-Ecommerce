@@ -127,3 +127,50 @@
     @apply bg-background text-foreground;
   }
 }
+
+.product_card{
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.heart-icon{
+ opacity:0;
+ transform: translateX(30px);
+ transition: transform 0.4s ease-in-out,opacity 0.3s ease-in-out;
+ right: -30px;
+}
+.cart{
+ opacity:0;
+ transform: translateY(30px);
+ transition: transform 0.4s ease-in-out,opacity 0.3s ease-in-out;
+ bottom: -30px;
+}
+
+.product_card:hover .heart-icon{
+  opacity:1;
+ transform: translateX(0);
+ right: 10px;
+}
+.product_card:hover .cart{
+  opacity:1;
+ transform: translateX(0);
+ bottom: 10px;
+}
+ .price{
+  transition: transform 0.4s ease-in-out,opacity 0.3s ease-in-out;
+}
+.product_card:hover .price{
+  opacity:0;
+ transform: translateY(-30px);
+ transition: transform 0.4s ease-in-out,opacity 0.3s ease-in-out;
+}
+
+.details{
+  transition: transform 0.4s ease-in-out,opacity 0.3s ease-in-out;
+}
+.product_card:hover .details{
+ 
+ transform: translateY(-20px);
+ transition: transform 0.4s ease-in-out,opacity 0.3s ease-in-out;
+}
+

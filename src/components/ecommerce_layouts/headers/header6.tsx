@@ -21,89 +21,89 @@ import { signOutAction } from "@/features/auth/actions/actions"
 import { createClient } from "@/utils/supabase/server";
 const components: { title: string; href: string; description: string }[] = [
   {
-    title: "Alert Dialog",
-    href: "/docs/primitives/alert-dialog",
+    title: "Modal Window",
+    href: "/docs/ui/modal-window",
     description:
-      "A modal dialog that interrupts the user with important content and expects a response.",
+      "A customizable dialog box that captures user attention and requires interaction before continuing.",
   },
   {
-    title: "Hover Card",
-    href: "/docs/primitives/hover-card",
+    title: "Floating Card",
+    href: "/docs/ui/floating-card",
     description:
-      "For sighted users to preview content available behind a link.",
+      "A sleek preview card that provides additional information on hover or focus.",
   },
   {
-    title: "Progress",
-    href: "/docs/primitives/progress",
+    title: "Loading Indicator",
+    href: "/docs/ui/loading-indicator",
     description:
-      "Displays an indicator showing the completion progress of a task, typically displayed as a progress bar.",
+      "A visual cue that represents the progress of a background operation or data loading.",
   },
   {
-    title: "Scroll-area",
-    href: "/docs/primitives/scroll-area",
-    description: "Visually or semantically separates content.",
+    title: "Scrollable Container",
+    href: "/docs/ui/scrollable-container",
+    description: "A content area that allows smooth vertical or horizontal scrolling.",
   },
   {
-    title: "Tabs",
-    href: "/docs/primitives/tabs",
+    title: "Navigation Tabs",
+    href: "/docs/ui/navigation-tabs",
     description:
-      "A set of layered sections of content—known as tab panels—that are displayed one at a time.",
+      "A user-friendly navigation system that organizes content into distinct tabbed sections.",
   },
   {
-    title: "Tooltip",
-    href: "/docs/primitives/tooltip",
+    title: "Info Tooltip",
+    href: "/docs/ui/info-tooltip",
     description:
-      "A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.",
+      "A small popup providing extra context or information when hovering over an element.",
   },
   {
-    title: "Scroll-area",
-    href: "/docs/primitives/scroll-area",
-    description: "Visually or semantically separates content.",
-  },
-  {
-    title: "Tabs",
-    href: "/docs/primitives/tabs",
+    title: "Carousel",
+    href: "/docs/ui/carousel",
     description:
-      "A set of layered sections of content—known as tab panels—that are displayed one at a time.",
+      "A rotating slideshow component for displaying multiple images or content items dynamically.",
   },
   {
-    title: "Tooltip",
-    href: "/docs/primitives/tooltip",
+    title: "Toast Notification",
+    href: "/docs/ui/toast-notification",
     description:
-      "A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.",
+      "A brief, auto-dismissable message used to inform users of a system event or action feedback.",
   },
   {
-    title: "Scroll-area",
-    href: "/docs/primitives/scroll-area",
-    description: "Visually or semantically separates content.",
-  },
-  {
-    title: "Tabs",
-    href: "/docs/primitives/tabs",
+    title: "Accordion",
+    href: "/docs/ui/accordion",
     description:
-      "A set of layered sections of content—known as tab panels—that are displayed one at a time.",
+      "A collapsible section that organizes content efficiently in an expandable manner.",
   },
   {
-    title: "Tooltip",
-    href: "/docs/primitives/tooltip",
+    title: "Command Palette",
+    href: "/docs/ui/command-palette",
     description:
-      "A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.",
+      "A quick-access panel for searching and executing commands within an application.",
   },
   {
-    title: "Scroll-area",
-    href: "/docs/primitives/scroll-area",
-    description: "Visually or semantically separates content.",
-  },
-  {
-    title: "Tabs",
-    href: "/docs/primitives/tabs",
+    title: "Stepper",
+    href: "/docs/ui/stepper",
     description:
-      "A set of layered sections of content—known as tab panels—that are displayed one at a time.",
+      "A visual representation of a multi-step process, guiding users through sequential steps.",
   },
-  
- 
-  
-]
+  {
+    title: "Side Drawer",
+    href: "/docs/ui/side-drawer",
+    description:
+      "A sliding panel that provides additional options or navigation without disrupting the main content.",
+  },
+  {
+    title: "Dropdown Menu",
+    href: "/docs/ui/dropdown-menu",
+    description:
+      "A list of selectable options that appears when clicking or hovering over a trigger element.",
+  },
+  {
+    title: "Badge",
+    href: "/docs/ui/badge",
+    description:
+      "A small, attention-grabbing label that highlights statuses, counts, or categories.",
+  },
+];
 export default async function Header6() {
   const supabase = await createClient();
 
@@ -219,7 +219,7 @@ export default async function Header6() {
       </div>
 
       {/* Center - Desktop Menu */}
-      <div className="hidden lg:flex   h-full">
+      <div className="hidden lg:flex z-10  h-full">
         <ul className="flex gap-5 text-sm font-medium   ">
           <li className=" group flex flex-col items-center justify-center ">
             <Link href="#" className="hover:underline">
