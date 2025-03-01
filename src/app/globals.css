@@ -174,3 +174,15 @@
  transition: transform 0.4s ease-in-out,opacity 0.3s ease-in-out;
 }
 
+/* Customize Swiper navigation buttons */
+.swiper-button-next,.swiper-button-prev {
+  color: red; /* Change arrow color */
+  font-size: 24px; /* Change arrow size */
+  width: 50px; /* Custom width */
+  height: 50px; /* Custom height */
+}
+
+.swiper-button-next::after,
+.swiper-button-prev::after {
+  font-size: 30px; /* Adjust icon size */
+}
