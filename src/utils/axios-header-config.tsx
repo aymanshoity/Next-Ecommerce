@@ -25,6 +25,7 @@ export const getConfig = async () => {
     } else {
         console.log("Token not found");
     }
+    // console.log(token_type+" "+token)
 
     const config = {
         headers: {
