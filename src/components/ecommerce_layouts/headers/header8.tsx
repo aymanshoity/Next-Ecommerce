@@ -52,6 +52,7 @@ const items = [
 ]
 import { signOutAction } from "@/features/auth/actions/actions"
 import { createClient } from "@/utils/supabase/server";
+import MobileSidebar from "./_components/mobile_sidebar";
 const components: { title: string; href: string; description: string }[] = [
   {
     title: "Modal Window",
@@ -179,6 +180,10 @@ export default async function Header8() {
           {/* Mobile Dropdown Menu */}
           <div className="lg:hidden flex items-start gap-4">
 
+            
+
+            <MobileSidebar/>
+
             <SidebarTrigger>
               <Button variant="ghost" size="icon">
 
@@ -198,32 +203,8 @@ export default async function Header8() {
                 </svg>
               </Button>
             </SidebarTrigger>
-
-            <Sidebar>
-              <SidebarContent>
-                <SidebarGroup>
-                  <SidebarGroupLabel>Application</SidebarGroupLabel>
-                  <SidebarGroupContent>
-                    <SidebarMenu>
-                      {items.map((item) => (
-                        <SidebarMenuItem key={item.title}>
-                          <SidebarMenuButton asChild>
-                            <a href={item.url}>
-                              <item.icon />
-                              <span>{item.title}</span>
-                            </a>
-                          </SidebarMenuButton>
-                        </SidebarMenuItem>
-                      ))}
-                    </SidebarMenu>
-                  </SidebarGroupContent>
-                </SidebarGroup>
-              </SidebarContent>
-            </Sidebar>
-
-
            
-            <Input className=" md:flex  " type="text" placeholder="Search Product..." />
+           
           </div>
 
           {/* Search Filter */}
