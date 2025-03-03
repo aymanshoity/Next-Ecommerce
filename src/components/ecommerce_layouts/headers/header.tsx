@@ -6,7 +6,6 @@ import MenuSection from "./_components/menu_section";
 import { Button } from "@/components/ui/button";
 import MobileSidebar from "./_components/mobile_sidebar";
 import { SidebarTrigger } from "@/components/ui/sidebar";
-import { Menu } from "lucide-react";
 import MobileMenu from "./_components/mobile_menu";
 
 export default async function Header1() {
@@ -21,7 +20,7 @@ export default async function Header1() {
           {/* <MobileSidebar />
 
           <SidebarTrigger>
-            {/* <Button variant="ghost" size="icon">
+            <Button variant="ghost" size="icon">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 className="h-6 w-6"
@@ -36,8 +35,7 @@ export default async function Header1() {
                   d="M4 6h16M4 12h8m-8 6h16"
                 />
               </svg>
-            </Button> 
-             <Menu />
+            </Button>
           </SidebarTrigger> */}
           <MobileMenu/>
         </div>

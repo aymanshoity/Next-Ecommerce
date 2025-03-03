@@ -68,8 +68,8 @@ function MobileSidebar() {
             <Collapsible defaultOpen className="group/collapsible">
                <SidebarGroup>
                   {/* <SidebarGroupLabel>Application</SidebarGroupLabel> */}
-                  <SidebarGroupLabel asChild>
-                     <CollapsibleTrigger className='my-none'>
+                  <SidebarGroupLabel className='my-none text-md' asChild>
+                     <CollapsibleTrigger >
                         Home
                         <ChevronDown className="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-180" />
                      </CollapsibleTrigger>
@@ -122,7 +122,7 @@ function MobileSidebar() {
             <Collapsible defaultOpen className="group/collapsible">
                <SidebarGroup>
                   {/* <SidebarGroupLabel>Application</SidebarGroupLabel> */}
-                  <SidebarGroupLabel asChild>
+                  <SidebarGroupLabel className='text-md' asChild>
                      <CollapsibleTrigger>
                         My Account
                         <ChevronDown className="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-180" />
@@ -149,7 +149,7 @@ function MobileSidebar() {
             <Collapsible defaultOpen className="group/collapsible">
                <SidebarGroup>
                   {/* <SidebarGroupLabel>Application</SidebarGroupLabel> */}
-                  <SidebarGroupLabel asChild>
+                  <SidebarGroupLabel className='text-md' asChild>
                      <CollapsibleTrigger>
                         Help
                         <ChevronDown className="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-180" />

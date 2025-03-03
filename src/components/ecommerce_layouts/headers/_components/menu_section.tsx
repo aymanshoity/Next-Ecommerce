@@ -91,7 +91,7 @@ const components: { title: string; href: string; description: string }[] = [
 function MenuSection() {
   return (
 
-    <ul className="hidden lg:flex flex-row justify-center gap-5  z-10 w-full  h-full border text-sm font-medium ">
+    <ul className="hidden lg:flex flex-row justify-center gap-5  z-10 w-full  h-full  text-sm font-medium ">
       <li className=" group flex flex-col items-center justify-center ">
         <Link href="#" className="hover:underline">
           Item 1

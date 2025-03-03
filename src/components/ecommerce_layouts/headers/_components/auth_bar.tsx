@@ -3,11 +3,6 @@ import Link from "next/link";
 import { createClient } from "@/utils/supabase/server";
 import { Button } from "@/components/ui/button";
 import {
-   Avatar,
-   AvatarFallback,
-   AvatarImage,
-} from "@/components/ui/avatar"
-import {
    DropdownMenu,
    DropdownMenuContent,
    DropdownMenuGroup,
@@ -21,6 +16,7 @@ import {
    DropdownMenuSubTrigger,
    DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { Heart, ShoppingCart, UserRound } from "lucide-react";
 
 async function AuthBar() {
    const supabase = await createClient();
@@ -31,13 +27,11 @@ async function AuthBar() {
 
    const auth = () => {
       return user ? (
-         <div className="flex items-center gap-4">
+         <div className="flex items-center ">
             <DropdownMenu>
                <DropdownMenuTrigger asChild>
-                  <Avatar>
-                     <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
-                     <AvatarFallback>CN</AvatarFallback>
-                  </Avatar>
+                  <Button className="cursor-pointer rounded-full" variant={'ghost'}><UserRound className="size-5"/></Button>
+                  
                </DropdownMenuTrigger>
                <DropdownMenuContent className="w-20">
 
@@ -58,7 +52,15 @@ async function AuthBar() {
                   </DropdownMenuItem>
                </DropdownMenuContent>
             </DropdownMenu>
-
+            <Button  variant={'ghost'}  className="relative w-fit cursor-pointer rounded-full">
+               <Heart className="size-5 "/>
+               <span className="absolute -right-3 -top-2 flex size-4 items-center justify-center rounded-full  text-center text-[12px] font-bold ">3</span>
+            </Button >
+            <Button   variant={'ghost'} className="relative w-fit cursor-pointer rounded-full">
+               <ShoppingCart className="size-5"/>
+               <span className="absolute -right-3 -top-2 flex size-4 items-center justify-center rounded-full  text-center text-[12px] font-bold ">7</span>
+            </Button>
+           
             {/* Hey, {user.email}! */}
 
          </div>
@@ -67,6 +69,7 @@ async function AuthBar() {
             <Button asChild size="sm" variant={"ghost"}>
                <Link href="/sign-in">Sign in</Link>
             </Button>
+
             {/* <Button asChild size="sm" variant={"default"}>
                <Link href="/sign-up">Sign up</Link>
             </Button> */}

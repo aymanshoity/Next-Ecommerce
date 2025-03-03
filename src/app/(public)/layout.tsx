@@ -16,24 +16,24 @@ import Header8 from '@/components/ecommerce_layouts/headers/header8'
 
 function PublicLayout({children}) {
   return (
-    // <SidebarProvider defaultOpen={false} >
+    <SidebarProvider defaultOpen={false} >
        <div className='w-full'>
    
       <Header1/>
-      {/* <Header2/>
+      <Header2/>
       <Header3/>
       <Header4/>
       <Header5/>
       <Header6/>
-      <Header7/>*/}
-      {/* <Header8/>  */}
+      <Header7/>
+      <Header8/> 
       <div className='flex flex-col items-center justify-center border min-h-screen'>
        
 {children}
       </div>
       {/* <Footer5/> */}
     </div>
-    // </SidebarProvider>
+    </SidebarProvider>
    
   )
 }
