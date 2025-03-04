@@ -2,27 +2,20 @@ import { Facebook } from 'lucide-react';
 import { Linkedin } from 'lucide-react';
 import { Youtube } from 'lucide-react';
 import React from "react";
+import Subscription from './_components/subscription';
+import FooterBanner from './_components/footer_banner';
 
 const Footer3: React.FC = () => {
   return (
-    <footer className=" py-8 px-10">
-      <div className="flex flex-col items-center justify-center">
-        <h1 className="text-2xl ">Join Our List</h1>
-        <p className="text-center my-5">Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
-        <div className="my-5 flex flex-row items-end justify-between lg:w-[70%]">
-          <div className="relative w-full flex-1">
-            <input className="peer h-[50px] border-b w-full  px-2 pt-4  focus:outline-none dark:bg-blue-500/20" type="text" id="navigate_ui_input_55" placeholder="" />
-            <label className="absolute left-2 top-0.5 text-xs  duration-300 peer-placeholder-shown:left-2 peer-placeholder-shown:top-[50%] peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-500 peer-focus:left-2 peer-focus:top-0.5 peer-focus:-translate-y-0 peer-focus:text-xs peer-focus:text-black" htmlFor="navigate_ui_input_55">
-              Email
-            </label>
-          </div>
-          <button className="group relative z-10 md::h-12 h-10 w-32 overflow-hidden bg-black text-xl text-white"><span className="absolute -inset-8 origin-left rotate-12 scale-x-0 transform bg-white transition-transform duration-700 group-hover:scale-x-100 group-hover:duration-300"></span><span className="absolute -inset-8 origin-left rotate-12 scale-x-0 transform bg-gray-700 transition-transform duration-500 group-hover:scale-x-100 group-hover:duration-700"></span><span className="absolute -inset-8 origin-left rotate-12 scale-x-0 transform  transition-transform duration-300 group-hover:scale-x-50 group-hover:duration-500"></span><span className="absolute z-10 text-center text-white opacity-0 duration-100 ease-out group-hover:opacity-100 group-hover:duration-700">Newsletter</span>Subscribe</button>
-        </div>
+    <footer className=" py-8 ">
+      <FooterBanner/>
+      <div className="px-10">
+        <Subscription/>
       </div>
       <hr />
       {/* Copyright */}
-      <div className=" mt-8 flex lg:flex-row flex-col-reverse items-center justify-between text-sm  border-gray-700 gap-5 ">
-         <div>© {new Date().getFullYear()} Your Brand. All Rights Reserved.</div>
+      <div className="px-10 mt-8 flex lg:flex-row flex-col-reverse items-center justify-center lg:justify-between text-sm  border-gray-700 gap-5 ">
+         <p className='text-center'>© {new Date().getFullYear()} Your Brand. All Rights Reserved.</p>
          <div className="flex md:flex-row lg:gap-4 md:gap-5 flex-col items-center gap-5">
             <a href="#" className="">
               Privacy Policy
@@ -37,7 +30,7 @@ const Footer3: React.FC = () => {
               Contact
             </a>
           </div>
-         <div className="flex md:flex-row lg:gap-4 md:gap-5 flex-col items-center gap-5">
+         <div className="flex flex-row lg:gap-4 md:gap-5  items-center gap-5">
             <a href="#" className="">
             <Facebook />
             </a>

@@ -2,7 +2,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import React, { useEffect, useState,useRef } from 'react'
-import Modal1 from './modal1';
+import Modal1 from '../../shops/_components/_others/modal1';
 import { Heart } from 'lucide-react';
 // Import Swiper React components
 import { Swiper, SwiperSlide } from 'swiper/react';

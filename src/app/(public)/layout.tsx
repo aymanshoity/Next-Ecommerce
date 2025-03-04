@@ -1,40 +1,30 @@
 
-import Footer5 from '@/components/ecommerce_layouts/footers/footer5'
 import React from 'react'
-import { SidebarProvider,  } from "@/components/ui/sidebar"
-import Product1 from '@/components/ecommerce_layouts/product/product1'
+import { SidebarProvider, } from "@/components/ui/sidebar"
 import Header1 from '@/components/ecommerce_layouts/headers/header'
-import Header2 from '@/components/ecommerce_layouts/headers/header2'
-import Header3 from '@/components/ecommerce_layouts/headers/header3'
-import Header4 from '@/components/ecommerce_layouts/headers/header4'
-import Header5 from '@/components/ecommerce_layouts/headers/header5'
-import Header6 from '@/components/ecommerce_layouts/headers/header6'
-import Header7 from '@/components/ecommerce_layouts/headers/header7'
-import Header8 from '@/components/ecommerce_layouts/headers/header8'
+import Footer1 from '@/components/ecommerce_layouts/footers/footer1'
+import Shop from '@/components/ecommerce_layouts/shops/shop'
+import { ProductPage1 } from '@/components/ecommerce_layouts/product/product_page1'
 
 
 
-function PublicLayout({children}) {
+function PublicLayout({ children }) {
   return (
     <SidebarProvider defaultOpen={false} >
-       <div className='w-full'>
-   
-      <Header1/>
-      <Header2/>
-      <Header3/>
-      <Header4/>
-      <Header5/>
-      <Header6/>
-      <Header7/>
-      <Header8/> 
-      <div className='flex flex-col items-center justify-center border min-h-screen'>
-       
-{children}
+      <div className='w-full'>
+
+        <Header1 />
+
+        <div className='flex flex-col items-center justify-center border min-h-screen'>
+          {/* <Shop/> */}
+          <ProductPage1/>
+          {children}
+        </div>
+        <Footer1 />
+
       </div>
-      {/* <Footer5/> */}
-    </div>
     </SidebarProvider>
-   
+
   )
 }
 
