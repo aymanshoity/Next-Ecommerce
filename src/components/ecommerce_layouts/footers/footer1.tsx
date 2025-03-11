@@ -3,8 +3,6 @@ import React from "react";
 const Footer1: React.FC = () => {
   return (
     <footer className="border text-gray-400  px-10">
-
-
       {/* Copyright */}
       <div className=" flex lg:flex-row flex-col-reverse items-center justify-center lg:justify-between text-sm gap-4  my-8 ">
         <p className='text-center'>© {new Date().getFullYear()} Your Brand. All Rights Reserved.</p>

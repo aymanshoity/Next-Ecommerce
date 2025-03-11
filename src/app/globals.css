@@ -186,3 +186,27 @@
 .swiper-button-prev::after {
   font-size: 30px; /* Adjust icon size */
 }
+
+
+/* for hiding scroll bar */
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;  /* Hide scrollbar in IE and Edge */
+  scrollbar-width: none;  /* Hide scrollbar in Firefox */
+}
+
+.scroll-effect{
+  @apply xl:overflow-y-scroll  overflow-x-scroll lg:overflow-x-scroll  md:overflow-y-scroll ;
+}
+
+/* carousal-response */
+.carousal-response{
+  @apply md:w-[600px] md:h-[600px]  lg:w-[450px] lg:h-[450px] xl:w-[600px] xl:h-[600px]
+}
+.image-response{
+  @apply md:w-[600px] md:h-[600px]  lg:w-[450px] lg:h-[450px] 
+}
