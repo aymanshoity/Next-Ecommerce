@@ -14,7 +14,7 @@ const colors = [
   { name: "Black", value: "black", className: "bg-black" },
 ];
 
-export default function ProductOptions() {
+export default function SelectAttribute4() {
   const [selectedSize, setSelectedSize] = useState(sizes[0]);
   const [selectedColor, setSelectedColor] = useState(colors[0].value);
 

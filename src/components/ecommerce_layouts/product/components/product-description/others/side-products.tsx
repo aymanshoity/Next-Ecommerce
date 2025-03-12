@@ -1,5 +1,7 @@
 "use client"
 import React from 'react'
+import Image from 'next/image';
+
 const products = [
    {
       id: 1,
@@ -68,12 +70,23 @@ const products = [
 
 function SideProducts() {
    return (
-      <div>
-         {
-            products?.map((item, index))=>{
+      <div className='flex flex-col items-start justify-start w-full px-5'>
+         <p className='mb-5'>Best Selling </p>
+         {products.slice(0,5).map((item, index) => (
+            <div key={index} className='w-full mb-5'>
+               
+               <div className='flex flex-row items-center justify-start gap-5'>
 
-         }
-         }
+                  <Image width={100} height={150} src={item.image} alt="image" />
+                  <div>
+                     <p>{item?.name}</p>
+                     <p>${item?.price}</p>
+                  </div>
+               </div>
+
+            </div>
+
+         ))}
       </div>
    )
 }

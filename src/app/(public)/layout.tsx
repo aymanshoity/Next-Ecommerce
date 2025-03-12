@@ -19,7 +19,7 @@ function PublicLayout({ children }) {
         <Header1 />
 
         <div className='flex flex-col items-center justify-center border min-h-screen'>
-         <ProductPage3/>
+         <ProductPage1/>
           {children}
         </div>
         <Footer1 />

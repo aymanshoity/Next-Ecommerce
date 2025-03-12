@@ -11,6 +11,7 @@ import Reviews from "./others/reviews";
 import Description from "./others/description";
 import SelectAttribute2 from "./others/selection_attribute2";
 import SelectAttribute4 from "./others/selection_attribute4";
+import SelectAttribute5 from "./others/selection_attribute5";
 
 const products = [
    {
@@ -100,7 +101,7 @@ function ProductDescription3() {
 
          {/* selection  */}
          <div className="my-10">
-            <SelectAttribute4 />
+            <SelectAttribute5 />
          </div>
          <div className='flex  w-full gap-5 mb-5'>
             <div className='flex items-center gap-5 border rounded-md'>

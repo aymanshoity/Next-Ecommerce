@@ -83,7 +83,7 @@ function ProductDescription2() {
    const [disabled, setDisabled] = useState(false)
    const [hovered, setHovered] = useState(false)
    return (
-      <div className='xl:px-10   border'>
+      <div className='xl:px-10 h-fit  '>
          <h1 className='text-4xl mb-3'>{products[0]?.name}</h1>
          <p className='mb-2'>Lorem ipsum, dolor sit amet consectetur adipisicing elit. </p>
          <Rating className='mb-1'
