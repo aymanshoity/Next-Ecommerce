@@ -7,7 +7,9 @@ import Footer1 from '@/components/ecommerce_layouts/footers/footer1'
 
 
 
-function PublicLayout({ children }) {
+import { ReactNode } from 'react';
+
+function PublicLayout({ children }: { children: ReactNode }) {
   return (
     <SidebarProvider defaultOpen={false} >
       <div className='w-full'>

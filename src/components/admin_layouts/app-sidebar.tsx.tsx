@@ -65,19 +65,19 @@ const data = {
         },
         {
           title: "Category",
-          url: "#",
+          url: "/admin/product/category",
         },
         {
           title: "Tag",
-          url: "#",
+          url: "/admin/product/tag",
         },
         {
           title: "Brand",
-          url: "#",
+          url: "/admin/product/brand",
         },
         {
           title: "Items",
-          url: "#",
+          url: "/admin/product/item",
         },
       ],
     },

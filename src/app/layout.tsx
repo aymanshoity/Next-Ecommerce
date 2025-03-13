@@ -1,6 +1,9 @@
 
 import QueryProvider from "@/components/QueryProvider";
 import "./globals.css";
+import { AntdRegistry } from '@ant-design/nextjs-registry';
+import '@ant-design/v5-patch-for-react-19';
+
 
 
 export default function RootLayout({
@@ -15,7 +18,7 @@ export default function RootLayout({
         className="antialiased min-h-screen"
       >
         <QueryProvider >
-        {children}
+        <AntdRegistry>{children}</AntdRegistry>
         </QueryProvider>
       </body>
     </html>

@@ -5,6 +5,7 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar"
+import { Toaster } from "@/components/ui/sonner"
 
 
 async function getUserData() {
@@ -34,6 +35,7 @@ export default async function Layout({
       <AppSidebar user={user}/>
       <SidebarInset>
           {children}
+          <Toaster position="top-center" richColors />
       </SidebarInset>
     </SidebarProvider>
   );
