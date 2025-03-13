@@ -174,3 +174,45 @@
  transition: transform 0.4s ease-in-out,opacity 0.3s ease-in-out;
 }
 
+/* Customize Swiper navigation buttons */
+.swiper-button-next,.swiper-button-prev {
+  color: red; /* Change arrow color */
+  font-size: 24px; /* Change arrow size */
+  width: 50px; /* Custom width */
+  height: 50px; /* Custom height */
+}
+
+.swiper-button-next::after,
+.swiper-button-prev::after {
+  font-size: 30px; /* Adjust icon size */
+}
+
+
+/* for hiding scroll bar */
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;  /* Hide scrollbar in IE and Edge */
+  scrollbar-width: none;  /* Hide scrollbar in Firefox */
+}
+
+.scroll-effect{
+  @apply xl:overflow-y-scroll  overflow-x-scroll lg:overflow-x-scroll  md:overflow-y-scroll ;
+}
+.scroll-effect-grid{
+  @apply  overflow-x-scroll   md:overflow-y-scroll lg:overflow-x-scroll;
+}
+
+/* carousal-response */
+.carousal-response{
+  @apply md:w-[600px] md:h-[600px]  lg:w-[450px] lg:h-[450px] xl:w-[600px] xl:h-[600px]
+}
+.carousal-grid-response{
+  @apply md:w-[600px] md:h-[600px]  lg:w-[450px] lg:h-[450px] xl:w-[500px] xl:h-[500px]
+}
+.image-response{
+  @apply md:w-[600px] md:h-[600px]  lg:w-[450px] lg:h-[450px] 
+}
