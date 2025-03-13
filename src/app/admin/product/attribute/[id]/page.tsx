@@ -17,8 +17,11 @@ import {
     CardFooter,
     CardHeader,
     CardTitle,
-} from "@/components/ui/card"
-import { AttributeVariationSchema, AttributeVariationType } from "@/features/product/attribute-variation/types/attribute-variation-types";
+} from "@/components/ui/card";
+import { AttributeVariationType } from "@/features/product/attribute-variation/types/attribute-variation-types";
+import CreateNewAttributeVariation from '@/features/product/attribute-variation/components/create-attribute-variation';
+import UpdateAttributeVariation from '@/features/product/attribute-variation/components/update-attribute-variation';
+import DeleteAttributeVariation from '@/features/product/attribute-variation/components/delete-attribute-variation';
 
 
 
@@ -26,7 +29,7 @@ export default function AttributeDeteails() {
     const { id } = useParams()
     const { data: attribute, isLoading  } = useQuery({ 
           queryKey: ['singleProductAttribute',{ id: Number(id) }], 
-          queryFn: fetchSingleProductAttributes
+          queryFn: fetchSingleProductAttributes,
     });
 
     if (isLoading){
@@ -59,16 +62,19 @@ export default function AttributeDeteails() {
                     <AttributeUpdateForm defaultVal={attribute}/>
                 </TabsContent>
                 <TabsContent value="Variations" className='p-4 min-h-96'>
-                    {/* <AttributeUpdateForm defaultVal={attribute}/> */}
-                    <div className='grid grid-cols-2 md:grid-cols-4'>
-                    {attribute.attribute_variations.map((variation: AttributeVariationType, index: number) => {
-                        return <Card  key={index}>
-                        <CardHeader className='p-4'>
-                            <CardTitle>{variation.title}</CardTitle>
-                            <CardDescription>{variation.description}</CardDescription>
-                        </CardHeader>
-                    </Card>
-                    })}
+                    <CreateNewAttributeVariation attribute={attribute}/>
+                    <div className='grid grid-cols-1 md:grid-cols-6 gap-2'>
+                        {attribute.attribute_variations.map((variation: AttributeVariationType, index: number) => {
+                            return <Card  key={index}>
+                            <CardHeader className='p-4'>
+                                <CardTitle className='flex w-full'>
+                                    <UpdateAttributeVariation attributeVariation={variation}/> 
+                                    <DeleteAttributeVariation attributeVariation={variation}/>
+                                </CardTitle>
+                                <CardDescription>{variation.description}</CardDescription>
+                            </CardHeader>
+                        </Card>
+                        })}
                     </div>
                     
                 </TabsContent>

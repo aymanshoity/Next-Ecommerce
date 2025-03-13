@@ -20,23 +20,28 @@ import { createProductAttributeVariations } from "../actions/product-attribute-v
 import { AttributeVariationSchema, AttributeVariationType } from "../types/attribute-variation-types";
 
 
-const AttributeCreateForm = ({
-  setIsOpen
+const AttributeVariationCreateForm = ({
+  setIsOpen,
+  attribute_id,
+
 }: any) => {
     const queryClient = useQueryClient();
+
+    
 
     const form = useForm<AttributeVariationType>({
         resolver: zodResolver(AttributeVariationSchema),
         defaultValues: {
         title: "",
         description: "",
+        attribute_id: attribute_id,
         },
     })
 
     const { mutateAsync: createProductAttributeVariation } = useMutation({
         mutationFn: createProductAttributeVariations,
         onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ["productAttributes"] });
+            queryClient.invalidateQueries({ queryKey: ["singleProductAttribute"] });
         },
     });
 
@@ -79,12 +84,26 @@ const AttributeCreateForm = ({
                             </FormItem>
                         )}/>
                     </div>
-                    <div className="flex flex-col gap-3">
-                <Button type="submit" className="w-full">
-                  Submit
-                </Button>
-                
-              </div>
+                    <div className="grid gap-3">
+                    <FormField
+                        control={form.control}
+                        name="attribute_id"
+                        render={({ field }) => (
+                            <FormItem>
+                            <FormLabel className="text-muted-foreground">Attribute_id</FormLabel>
+                            <FormControl>
+                                <Input className="text-muted-foreground" {...field} disabled/>
+                            </FormControl>
+                            <FormMessage />
+                            </FormItem>
+                        )}/>
+                    </div>
+                    <div className="flex flex-col gap-3 items-start">
+                        <Button type="submit" className="w-fit">
+                            Create
+                        </Button>
+                        
+                    </div>
                 </div>
             </form>
         </Form>  
@@ -92,4 +111,4 @@ const AttributeCreateForm = ({
   );
 };
 
-export default AttributeCreateForm;
+export default AttributeVariationCreateForm;

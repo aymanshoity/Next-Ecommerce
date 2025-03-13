@@ -7,6 +7,10 @@ import {
 } from "@/components/ui/pagination";
 import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/router";
+import { usePathname, useSearchParams } from "next/navigation";
+import { useCallback } from "react";
 
 
 const CustomPagination = ({
@@ -14,6 +18,21 @@ const CustomPagination = ({
     isLoading,
     onPageChange,
   }: any) => {
+
+    // const router = useRouter()
+    const pathname = usePathname()
+    const searchParams = useSearchParams()
+
+    const createQueryString = useCallback(
+      (name: string, value: string) => {
+        const params = new URLSearchParams(searchParams.toString())
+        params.set(name, value)
+   
+        return params.toString()
+      },
+      [searchParams]
+    )
+
     const totalPages = data?.totalPages || 0;
     const currentPage = data?.currentPage || 1;
 
@@ -31,21 +50,24 @@ const CustomPagination = ({
         <PaginationContent>
           {currentPage > 1 && (
             <PaginationItem>
-              <Button size="sm" variant="ghost" onClick={() => onPageChange(currentPage - 1)}>
-                <ChevronLeft />
-                {/* Previous */}
-              </Button>
+              <Link href={`${pathname}?${createQueryString('page', (currentPage - 1).toString())}`} passHref>
+                <Button size="sm" variant="ghost"><ChevronLeft /></Button>
+              </Link>
             </PaginationItem>
           )}
           {pages.map((page) => (
             <PaginationItem key={page}>
                 {page == currentPage ? 
-              <Button size="sm" onClick={() => onPageChange(page)}>
-                {page}
-              </Button> :
-              <Button  size="sm" variant="ghost" onClick={() => onPageChange(page)}>
-              {page}
-            </Button>
+              <Link href={`${pathname}?${createQueryString('page', page.toString())}`} passHref>
+                <Button size="sm">
+                  {page}
+                </Button>
+              </Link> :
+              <Link href={`${pathname}?${createQueryString('page', page.toString())}`} passHref>
+                <Button  size="sm" variant="ghost">
+                  {page}
+                </Button>
+              </Link>
                 }
             </PaginationItem>
           ))}
@@ -55,18 +77,19 @@ const CustomPagination = ({
                 <PaginationEllipsis />
               </PaginationItem>
               <PaginationItem>
-                <Button size="sm" variant="outline" onClick={() => onPageChange(totalPages)}>
+              <Link href={`${pathname}?${createQueryString('page', totalPages.toString())}`} passHref>
+                <Button size="sm" variant="outline">
                   {totalPages}
                 </Button>
+              </Link>
               </PaginationItem>
             </>
           )}
           {currentPage < totalPages && (
             <PaginationItem>
-              <Button size="sm" variant="ghost" onClick={() => onPageChange(currentPage + 1)}>
-                <ChevronRight />
-                {/* Next */}
-              </Button>
+              <Link href={`${pathname}?${createQueryString('page', (currentPage + 1).toString())}`} passHref>
+              <Button size="sm" variant="ghost" ><ChevronRight /></Button>
+              </Link>
             </PaginationItem>
           )}
         </PaginationContent>

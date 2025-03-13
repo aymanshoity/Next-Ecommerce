@@ -17,12 +17,13 @@ import Footer3 from '@/components/ecommerce_layouts/footers/footer3'
 import Footer4 from '@/components/ecommerce_layouts/footers/footer4'
 import Footer5 from '@/components/ecommerce_layouts/footers/footer5'
 
-// import Product1 from '@/components/ecommerce_layouts/product/product1'
-// import Product3 from '@/components/ecommerce_layouts/product/product3'
-// import Product4 from '@/components/ecommerce_layouts/product/product4'
-//  import Product5 from '@/components/ecommerce_layouts/product/product5'
-// import Product2 from '@/components/ecommerce_layouts/product/product2'
+import Product1 from '@/components/ecommerce_layouts/product/product1'
+import Product3 from '@/components/ecommerce_layouts/product/product3'
+import Product4 from '@/components/ecommerce_layouts/product/product4'
+ import Product5 from '@/components/ecommerce_layouts/product/product5'
+import Product2 from '@/components/ecommerce_layouts/product/product2'
 import Product6 from '@/components/ecommerce_layouts/product/product6'
+
 import { Shop } from '@/components/ecommerce_layouts/productDetails/shop1'
 
 
@@ -37,7 +38,8 @@ function PublicLayout({ children }: { children: ReactNode }) {
       {/* <Header7/> */}
       <Header8/>
       <div className='flex flex-col items-center justify-center border min-h-screen'>
-        <Shop/>
+        {/* <Shop/> */}
+        <Product1 />
 {children}
       </div>
       <Footer5/>

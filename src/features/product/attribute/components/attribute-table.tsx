@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Table,
@@ -14,20 +13,6 @@ import {
 import CustomPagination from "@/components/custom-pagination";
 import Link from "next/link";
 
-// interface Data {
-//   id: string;
-//   email: string;
-//   username: string;
-//   createdAt: string;
-// }
-
-// interface UsersTableProps {
-//   data: Data[];
-//   isLoading: boolean;
-//   totalPages: number;
-//   currentPage: number;
-//   // onPageChange: (page: number) => void;
-// }
 
 const AttributeTable = ({
   data,
@@ -87,7 +72,10 @@ const AttributeTable = ({
         </Table>
       </CardContent>
     </Card>
-    <CustomPagination data={data} isLoading={isLoading} onPageChange={onPageChange} />
+    <CustomPagination data={data} 
+    isLoading={isLoading} 
+    // onPageChange={onPageChange} 
+    />
   </>
   );
 };

@@ -23,9 +23,9 @@ export const getConfig = async () => {
             console.error("Failed to decode token:", error);
         }
     } else {
-        console.log("Token not found");
+        // console.log("Token not found");
     }
-    // console.log(token_type+" "+token)
+    console.log(token_type+" "+token)
 
     const config = {
         headers: {

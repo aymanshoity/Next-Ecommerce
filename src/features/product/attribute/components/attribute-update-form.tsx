@@ -19,6 +19,7 @@ import { Button } from "@/components/ui/button";
 import { updateProductAttributes } from "../actions/product-attribute-actions";
 import { formSchema, FormSchemaType } from "../types/attribute-types";
 import { toast } from "sonner";
+import DeleteAttribute from "./delete-attribute";
 
 const AttributeUpdateForm = ({
   defaultVal
@@ -109,7 +110,8 @@ const AttributeUpdateForm = ({
                                 </FormItem>
                             </div>
                     </div>
-                    <div className="flex flex-col items-end gap-3">
+                    <div className="flex flex-row items-end gap-3">
+                    <DeleteAttribute attribute={defaultVal} asChild/>
                     <Button type="submit" className="w-fit">Update</Button>
                     </div>
                 </div>
