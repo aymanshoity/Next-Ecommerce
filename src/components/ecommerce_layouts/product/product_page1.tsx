@@ -11,16 +11,10 @@ export const ProductPage1 = () => {
 
    return (
       <div className="w-full my-20 px-10  ">
-         <ProductDetail3 />
+         <ProductDetail />
 
-         {/* tab */}
-         <div className="w-full my-10">
-            {/* <ProductTabs /> */}
+        {/* <RelatedProduct/> */}
 
-         </div>
-         <RelatedProduct />
-
-         <FloatingCart />
       </div>
    )
 };

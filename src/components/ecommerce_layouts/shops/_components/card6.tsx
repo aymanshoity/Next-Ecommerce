@@ -13,7 +13,7 @@ interface ProductProps {
 function Card6({ item }: ProductProps) {
    const [hover, setHover] = useState<number | null>(null)
    return (
-      <Link href='#' key={item.id} className='relative product_card hover:shadow-2xl'
+      <Link href={`http://localhost:3000/shop/${item.id}`} key={item.id} className='relative product_card hover:shadow-2xl w-[250px]'
          onMouseEnter={() => setHover(item.id)}
          onMouseLeave={() => setHover(null)}
       >

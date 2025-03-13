@@ -62,8 +62,8 @@ const products = [
 ];
 function Shop2() {
    return (
-      <div className='bg-white my-10 w-full'>
-         <h1 className='text-center text-2xl my-10 font-semibold'>Explore Our Shop</h1>
+      <div className='bg-white my-10 w-full border border-red-500 px-8 lg:px-10'>
+         <h1 className='text-center text-2xl  my-10 font-semibold'>Explore Our Shop</h1>
          <section className='w-full flex gap-10'>
             <div className='w-1/4 border flex flex-col lg:p-4'>
             <h1 className='font-semibold'>Filter By</h1>
@@ -72,7 +72,7 @@ function Shop2() {
               
             </div>
             </div>
-            <div className='w-3/4 border grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5'>
+            <div className='w-3/4 border grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5'>
                {
                   products.map(item => {
                      return <Card6 key={item?.id} item={item} />

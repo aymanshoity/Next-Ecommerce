@@ -9,6 +9,9 @@ import SelectAttribute from "./others/selection_attribute";
 import SelectAttribute2 from "./others/selection_attribute2";
 import Reviews from "./others/reviews";
 import AdditionalInfo from "./others/additional-info";
+import SelectAttribute1 from "./others/selection_attribute";
+import SelectAttribute3 from "./others/selection_attribute3";
+import SelectAttribute4 from "./others/selection_attribute4";
 
 const products = [
    {
@@ -98,13 +101,14 @@ function ProductDescription2() {
          <div className='flex items-center  w-full gap-10 mb-5'>
             {/* selection */}
             <SelectAttribute2 />
-            <Button disabled={disabled} onClick={() => {
+           
+         </div>
+         <Button className="my-5" disabled={disabled} onClick={() => {
                setDisabled(true)
                setTimeout(setContent(<span className='flex gap-3'><Loader2 className="animate-spin" />
                   Please wait</span>), 3000)
 
             }}>{content}</Button>
-         </div>
          <p className='mb-1 text-xs '>SKU:</p>
          <p className='mb-1 text-xs '>Category:</p>
          <p className='mb-5 text-xs '>Tag:</p>
