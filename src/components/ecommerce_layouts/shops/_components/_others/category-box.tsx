@@ -31,12 +31,12 @@ function CategoryBox({categorylist}:CategoryList) {
    <Popover open={open} onOpenChange={setOpen}>
    <PopoverTrigger asChild>
      <span
-       className="w-[200px] flex justify-between border-b-2"
+       className="w-[200px] my-5 flex justify-between border-b-2"
      >
        {value
          ? categorylist.find((category) => category.value === value)?.label
-         : categorylist[0].label}
-       <ChevronDown className="opacity-50" />
+         : "choose size"}
+       <ChevronDown className="" />
      </span>
    </PopoverTrigger>
    <PopoverContent className="w-[200px] p-0">

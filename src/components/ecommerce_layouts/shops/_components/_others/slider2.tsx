@@ -36,7 +36,7 @@ function ImageSlider({ item }: ProductProps) {
   // }, [nextSlider]);
 
   return (
-    <div className="relative mx-auto w-[250px]"
+    <div className="relative mx-auto  "
    
     >
       {/* arrow left */}
@@ -47,17 +47,17 @@ function ImageSlider({ item }: ProductProps) {
       <Button variant="ghost" onClick={nextSlider} className="cursor-pointer bg-white absolute z-10 rounded-none  right-0 top-1/2 flex items-center justify-center "> <ChevronRight className="text-black/50"/></Button>
       <div className="w-full  overflow-hidden" >
         {/* slider container */}
-        <div className="flex transform-gpu duration-500 ease-linear" style={{ transform: `translateX(-${currentSlider * 100}%)` }}>
+        <div className="max-w-[425px] mx-auto w-full flex items-center transform-gpu duration-500 ease-linear" style={{ transform: `translateX(-${currentSlider * 100}%)` }}>
           {/* sliders */}
           {sliderImages.map((slide, inx) => (
             <Image
               key={inx}
-              height={350}
-              width={250}
+              width={600}
+              height={400}
               loading="lazy"
               src={ slide}
               alt={`Slider - ${inx + 1}`}
-              className="transition-transform duration-2000 ease-in-out transform hover:scale-110 hover:opacity-80"
+              className="w-full h-auto border border-red transition-transform duration-2000 ease-in-out transform hover:scale-110 hover:opacity-80 " 
             />
           ))}
         </div>

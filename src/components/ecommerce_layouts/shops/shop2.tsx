@@ -1,6 +1,10 @@
 
 import React from 'react'
 import Card6 from './_components/card6';
+import CategoryBox from './_components/_others/category-box';
+import FilterSideBar from './_components/_others/filter-sidebar';
+import FilterDrawer from './_components/_others/filter-drawer';
+import FilterSideBar2 from './_components/_others/filter-sidebar2';
 
 const products = [
    {
@@ -60,19 +64,37 @@ const products = [
       hoveredImage: "/product_image/bag.png",
    },
 ];
+
+const categories = [
+   {
+      value: "everything",
+      label: "everything",
+   },
+   {
+      value: "best selling",
+      label: "best selling",
+   },
+   {
+      value: "Top",
+      label: "Top",
+   },
+
+]
 function Shop2() {
    return (
-      <div className='bg-white my-10 w-full border border-red-500 px-8 lg:px-10'>
+      <div className='bg-white my-10 w-full  px-8 lg:px-10'>
          <h1 className='text-center text-2xl  my-10 font-semibold'>Explore Our Shop</h1>
-         <section className='w-full flex gap-10'>
-            <div className='w-1/4 border flex flex-col lg:p-4'>
-            <h1 className='font-semibold'>Filter By</h1>
-            <div>
-               <h1 className='font-semibold text-sm text-stone-500 my-3'>Category</h1>
-              
+         <div>
+
+         </div>
+         <section className='w-full flex md:flex-row flex-col   gap-10'>
+            <div className='md:w-1/5 hidden md:flex flex-col lg:p-4 border'>
+              <FilterSideBar2/>
             </div>
+            <div className=' md:hidden lg:p-4'>
+              <FilterDrawer/>
             </div>
-            <div className='w-3/4 border grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5'>
+            <div className='md:w-4/5  h-fit grid grid-cols-1 md:grid-cols-2 border lg:grid-cols-3  xl:grid-cols-4  gap-10 '>
                {
                   products.map(item => {
                      return <Card6 key={item?.id} item={item} />

@@ -1,12 +1,16 @@
-
-import React from 'react'
+"use client"
+import React, { useState } from 'react'
 import Card3 from './_components/card3';
 import Card4 from './_components/card4';
 import Card5 from './_components/card5';
 import Card6 from './_components/card6';
 import CategoryBox from './_components/_others/category-box';
-import { TreeSelect } from 'antd';
-import type { TreeSelectProps } from 'antd';
+import CategoryTree from './_components/_others/category-tree';
+import { Button } from '@/components/ui/button';
+import TabBar from './_components/_others/tabbar';
+import Filter from './_components/_others/filter';
+import FilterTop from './_components/_others/filter-top';
+
 
 const treeData = [
    {
@@ -144,22 +148,45 @@ function Shop1() {
    return (
       <div className='bg-white my-10 px-8 lg:px-10'>
          <h1 className='text-center text-2xl my-10 font-semibold'>Explore Our Shop</h1>
-         <div className='text-2xl my-10'>
-            <div className='flex flex-col items-start justify-center'>
-               <span className='flex gap-3'><h1>You&apos;re looking for</h1> <CategoryBox categorylist={categories} /> in  <TreeSelect
-                  showSearch
-                  style={{ width: '100%' }}
-                  value={value}
-                  dropdownStyle={{ maxHeight: 400, overflow: 'auto' }}
-                  placeholder="Please select"
-                  allowClear
-                  treeDefaultExpandAll
-                  onChange={onChange}
-                  treeData={treeData}
-                  onPopupScroll={onPopupScroll}
-               />
+         <div className=' my-10'>
+            
+            <div className='text-2xl flex flex-wrap gap-4 items-start justify-start'>
+               <span className='flex flex-wrap gap-3 '><h1>You&apos;re looking for</h1> <CategoryTree categorylist={categories}/> in <CategoryTree categorylist={treeData}/> 
                </span>
+               <Button variant={'default'}>Search</Button>
             </div>
+            <p className='mt-5 mb-2'>Sort by-</p>
+            <CategoryTree categorylist={categories}/>
+
+         </div>
+         <div className=' flex flex-row justify-between items-center my-10'>
+            
+           <TabBar/>
+            <div>
+            <p className='mt-5 mb-2'>Sort by-</p>
+            <CategoryTree categorylist={categories}/>
+            </div>
+
+         </div>
+         <div className=' flex flex-row justify-between items-center my-10'>
+            
+           <Filter/>
+            <div>
+            <p className='mt-5 mb-2'>Sort by-</p>
+            <CategoryTree categorylist={categories}/>
+            </div>
+
+         </div>
+         <div className=' flex flex-row justify-between items-center my-10'>
+            <TabBar/>
+           <Filter/>
+            
+
+         </div>
+         <div className=' flex flex-row justify-between items-center my-10'>
+            <TabBar/>
+           <FilterTop/>
+            
 
          </div>
          <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5'>

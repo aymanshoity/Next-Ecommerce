@@ -216,3 +216,9 @@
 .image-response{
   @apply md:w-[600px] md:h-[600px]  lg:w-[450px] lg:h-[450px] 
 }
+
+/* .ant-select-selector,
+.ant-tree-select-selector {
+  border: none !important;
+  box-shadow: none !important;
+}  */

@@ -7,7 +7,7 @@ import React from 'react'
 function Shop() {
   return (
     <div>
-      <Shop1/>
+      <Shop2/>
     </div>
   )
 }
