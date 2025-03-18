@@ -118,7 +118,7 @@ function FilterSideBar2() {
       <div>
          <h1 className='font-bold text-xl'>Filter By</h1>
          <div className='my-5'>
-            <Accordion type="single" collapsible>
+            <Accordion type="single" defaultValue='item-1'>
                <AccordionItem value="item-1">
                   <AccordionTrigger className='font-bold text-sm  my-3 cursor-pointer'>CATEGORIES</AccordionTrigger>
                   <AccordionContent>

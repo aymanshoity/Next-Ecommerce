@@ -53,11 +53,11 @@ function ImageSlider({ item }: ProductProps) {
             <Image
               key={inx}
               width={600}
-              height={400}
+              height={600}
               loading="lazy"
               src={ slide}
               alt={`Slider - ${inx + 1}`}
-              className="w-full h-auto border border-red transition-transform duration-2000 ease-in-out transform hover:scale-110 hover:opacity-80 " 
+              className="w-full md:h-[280px] h-[380px] border border-red transition-transform duration-2000 ease-in-out transform hover:scale-110 hover:opacity-80 " 
             />
           ))}
         </div>
