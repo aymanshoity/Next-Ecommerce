@@ -1,7 +1,7 @@
 "use client"
 import React, { useState } from 'react'
 import CategoryBox from './category-box'
-import { Slider, Switch } from 'antd';
+import { Slider } from 'antd';
 import { Button } from '@/components/ui/button';
 import {
    Collapsible,
@@ -162,7 +162,9 @@ function FilterSideBar() {
          <hr />
          <div>
             <h1 className='font-semibold text-sm  my-5 '>PRICE RANGE</h1>
-            <Slider className='text-black my-2' range defaultValue={[20, 50]} disabled={disabled} />
+            <Slider
+               trackStyle={[{ background: "#000000", height: '1px' }]}
+               range={{ draggableTrack: true }} defaultValue={[20, 50]} />
 
 
          </div>

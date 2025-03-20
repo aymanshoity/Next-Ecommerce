@@ -5,7 +5,7 @@ import CategoryBox from './_components/_others/category-box';
 import FilterSideBar from './_components/_others/filter-sidebar';
 import FilterDrawer from './_components/_others/filter-drawer';
 import FilterSideBar2 from './_components/_others/filter-sidebar2';
-
+import clsx from "clsx";
 import { Filter } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import FilterDropdown from './_components/_others/filter-dropdown';
@@ -85,14 +85,24 @@ const categories = [
 
 ]
 function Shop2() {
-   const [gridNum,setGridNum]=useState(4)
-   
+   const [gridNum, setGridNum] = useState(4)
+   console.log(gridNum)
+   const gridClasses = {
+      2: "xl:grid-cols-2",
+      3: "xl:grid-cols-3",
+      4: "xl:grid-cols-4",
+      6: "xl:grid-cols-6",
+    };
    return (
       <div className='bg-white my-10 w-full  px-8 lg:px-10'>
-         <Button onClick={()=>setGridNum(2)}>2</Button>
-         <Button onClick={()=>setGridNum(4)}>4</Button>
-         <Button onClick={()=>setGridNum(6)}>6</Button>
-         <FilterDropdown/>
+         <div className='flex gap-4'>
+            {
+               [2,4,6].map((num,ind)=>(
+                  <Button className='cursor-pointer' onClick={()=>setGridNum(num)} variant={'default'} key={ind}>{num}</Button>
+               ))
+            }
+         </div>
+         <FilterDropdown />
          <div>
 
          </div>
@@ -102,8 +112,9 @@ function Shop2() {
             </div>
             <div className=' md:hidden lg:p-4'>
                <FilterDrawer />
-            </div>
-            <div className={`md:w-4/5  h-fit grid grid-cols-1 md:grid-cols-2  lg:grid-cols-3  xl:grid-cols-${gridNum}  gap-10 `}>
+            </div> 
+            <div className={clsx("md:w-4/5  h-fit  grid gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3", 
+              `${gridClasses[gridNum]}`)}>
                {
                   products.map(item => {
                      return <Card6 key={item?.id} item={item} />
