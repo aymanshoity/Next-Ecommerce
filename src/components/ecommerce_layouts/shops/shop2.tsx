@@ -91,20 +91,21 @@ function Shop2() {
       2: "xl:grid-cols-2",
       3: "xl:grid-cols-3",
       4: "xl:grid-cols-4",
-      6: "xl:grid-cols-6",
-    };
+   };
    return (
       <div className='bg-white my-10 w-full  px-8 lg:px-10'>
-         <div className='flex gap-4'>
+       
+
+         <div className='flex flex-row items-center gap-4 w-full justify-end my-10'>
+         
             {
-               [2,4,6].map((num,ind)=>(
-                  <Button className='cursor-pointer' onClick={()=>setGridNum(num)} variant={'default'} key={ind}>{num}</Button>
+               [2,3, 4 ].map((num, ind) => (
+                  <Button className='cursor-pointer ' onClick={() => setGridNum(num)} variant={'default'} key={ind}>{num}</Button>
                ))
             }
-         </div>
-         <FilterDropdown />
-         <div>
-
+          
+         
+           {/* <FilterDropdown /> */}
          </div>
          <section className='w-full flex md:flex-row flex-col   gap-10'>
             <div className='md:w-1/5 hidden md:flex flex-col lg:p-4 '>
@@ -112,9 +113,9 @@ function Shop2() {
             </div>
             <div className=' md:hidden lg:p-4'>
                <FilterDrawer />
-            </div> 
-            <div className={clsx("md:w-4/5  h-fit  grid gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3", 
-              `${gridClasses[gridNum]}`)}>
+            </div>
+            <div className={clsx("md:w-4/5  h-fit  grid gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3",
+               `${gridClasses[gridNum]}`)}>
                {
                   products.map(item => {
                      return <Card6 key={item?.id} item={item} />

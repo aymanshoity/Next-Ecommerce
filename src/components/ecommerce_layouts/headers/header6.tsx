@@ -127,7 +127,7 @@ export default function Header6() {
       </div>
 
       {/* Center - Desktop Menu */}
-      <div className="hidden lg:flex z-10  h-full">
+      <div className="hidden lg:flex   h-full">
         <ul className="flex gap-5 text-sm font-medium   ">
           <li className=" group flex flex-col items-center justify-center ">
             <Link href="#" className="hover:underline">
@@ -136,7 +136,7 @@ export default function Header6() {
           </li>
           <li className="group flex flex-col items-center justify-center ">
             <button className="hover:underline  h-full">Parent</button>
-            <div className="absolute left-0 top-full  transition-all duration-2500 ease-linear hidden w-full border rounded-md bg-white p-5 shadow-md group-hover:block">
+            <div className="absolute left-0 top-full z-50 transition-all duration-2500 ease-linear hidden w-full border rounded-md bg-white p-5 shadow-md group-hover:block">
               <div className='w-full grid grid-cols-4 gap-10'>
                 {components.map((component) => (
                   <div key={component.title} className="flex flex-row gap-5 items-center justify-center">

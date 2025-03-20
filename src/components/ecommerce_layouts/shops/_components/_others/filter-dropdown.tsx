@@ -125,15 +125,15 @@ function FilterDropdown() {
       return () => document.removeEventListener("click", handleClickOutside);
    }, [isOpen])
    return (
-      <div className='relative w-full'>
+      <div className='relative border w-full'>
 
-         <div className='flex justify-end my-10'>
+         <div className='flex justify-end w-fit my-10'>
             <Button onClick={() => setIsOpen(true)} className="cursor-pointer" variant={"outline"}><Filter />
             </Button>
          </div>
          <div
             id="dropdown-container" style={{boxShadow:`0 4px 2px -2px rgba(0, 0, 0, 0.1)`}}
-            className={` absolute left-0 top-full w-full bg-white  mt-2 p-5 z-20 transition-all duration-300 ${isOpen ? "opacity-100 max-h-96 scale-100" : "opacity-0 max-h-0 scale-95"
+            className={` absolute left-0 top-full w-full bg-white  mt-2 p-5 z-30 transition-all duration-300 ${isOpen ? "opacity-100 max-h-96 scale-100" : "opacity-0 max-h-0 scale-95"
                } overflow-hidden`}
          >
             <h1 className='font-bold text-xl'>Filter By</h1>

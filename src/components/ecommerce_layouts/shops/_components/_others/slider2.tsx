@@ -33,7 +33,7 @@ function ImageSlider({ item }: ProductProps) {
       <Button
         variant="ghost"
         onClick={prevSlider}
-        className="absolute left-2 top-1/2 -translate-y-1/2 z-10 bg-white p-2  shadow-md"
+        className="absolute left-2 top-1/2 -translate-y-1/2 z-20 bg-white p-2  shadow-md"
       >
         <ChevronLeft className="text-black/50" />
       </Button>
@@ -42,7 +42,7 @@ function ImageSlider({ item }: ProductProps) {
       <Button
         variant="ghost"
         onClick={nextSlider}
-        className="absolute right-2 top-1/2 -translate-y-1/2 z-10 bg-white p-2  shadow-md"
+        className="absolute right-2 top-1/2 -translate-y-1/2 z-20 bg-white p-2  shadow-md"
       >
         <ChevronRight className="text-black/50" />
       </Button>
