@@ -32,16 +32,16 @@ function Magnify({ item }: ProductProps) {
   
     return (
       <div
-        className="relative w-[250px] h-[350px] overflow-hidden"
+        className="relative overflow-hidden"
         onMouseMove={handleMouseMove}
         onMouseOut={handleMouseOut}
       >
         <Image
           src={item?.image}
-          width={250}
-          height={350}
+          width={600}
+          height={600}
           alt="Zoom Image"
-          className="w-full h-full object-cover"
+          className="w-full h-[350px] object-cover"
         />
         <div
           className="absolute inset-0 bg-black"

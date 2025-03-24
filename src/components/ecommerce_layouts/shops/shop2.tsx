@@ -9,6 +9,7 @@ import clsx from "clsx";
 import { Filter } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import FilterDropdown from './_components/_others/filter-dropdown';
+import Card5 from './_components/card5';
 
 const products = [
    {
@@ -118,7 +119,7 @@ function Shop2() {
                `${gridClasses[gridNum]}`)}>
                {
                   products.map(item => {
-                     return <Card6 key={item?.id} item={item} />
+                     return <Card5 key={item?.id} item={item} />
                   })
                }
 

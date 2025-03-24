@@ -4,6 +4,10 @@ import Image from 'next/image'
 import React, { useState } from 'react'
 import Link from 'next/link'
 import Animated from './_card_description/animated'
+import CardImage5 from './_card_images/card_image5'
+import CardImage4 from './_card_images/card_image4'
+import CardImage3 from './_card_images/card_image3'
+import CardImage1 from './_card_images/card_image1'
 
 interface ProductProps {
    item: object
@@ -12,20 +16,10 @@ interface ProductProps {
 function Card5({ item }: ProductProps) {
    const [hover, setHover] = useState<number | null>(null)
    return (
-      <Link href='#' key={item.id} className='relative product_card hover:shadow-2xl'
-         onMouseEnter={() => setHover(item.id)}
-         onMouseLeave={() => setHover(null)}
+      <Link href={`http://localhost:3000/shop/${item.id}`} key={item.id} className='relative product_card hover:shadow-2xl'
       >
 
-         <Image
-            height={350} width={250}
-            loading="lazy" src={item?.image}
-            alt='image1'
-            className='transition-transform duration-2000 ease-in-out transform hover:scale-110 hover:opacity-80'
-         />
-
-
-
+         <CardImage1 item={item}/>
          <Animated item={item} />
       </Link>
    )
