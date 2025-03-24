@@ -13,7 +13,7 @@ interface ProductProps {
    item: object
 }
 
-function Card5({ item }: ProductProps) {
+function BasicCard({ item }: ProductProps) {
    const [hover, setHover] = useState<number | null>(null)
    return (
       <Link href={`http://localhost:3000/shop/${item.id}`} key={item.id} className='relative product_card hover:shadow-2xl'
@@ -25,4 +25,4 @@ function Card5({ item }: ProductProps) {
    )
 }
 
-export default Card5
+export default BasicCard

@@ -7,7 +7,7 @@ interface ProductProps {
   item: object
 }
 
-function Animated({ item }: ProductProps) {
+function AnimatedSlider({ item }: ProductProps) {
   return (
     <div className='p-2  details bg-white'>
       <Link href={`http://localhost:3000/shop/${item.id}`}>
@@ -25,4 +25,4 @@ function Animated({ item }: ProductProps) {
   )
 }
 
-export default Animated
+export default AnimatedSlider

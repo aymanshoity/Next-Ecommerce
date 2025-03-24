@@ -1,6 +1,5 @@
 "use client"
 import React, { useState } from 'react'
-import Card6 from './_components/card6';
 import CategoryBox from './_components/_others/category-box';
 import FilterSideBar from './_components/_others/filter-sidebar';
 import FilterDrawer from './_components/_others/filter-drawer';
@@ -9,7 +8,8 @@ import clsx from "clsx";
 import { Filter } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import FilterDropdown from './_components/_others/filter-dropdown';
-import Card5 from './_components/card5';
+import BasicCard from './_components/basic-card';
+import SliderCard from './_components/slider-card';
 
 const products = [
    {
@@ -119,7 +119,7 @@ function Shop2() {
                `${gridClasses[gridNum]}`)}>
                {
                   products.map(item => {
-                     return <Card5 key={item?.id} item={item} />
+                     return <SliderCard key={item?.id} item={item} />
                   })
                }
 
