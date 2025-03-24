@@ -8,7 +8,7 @@ import {
     TabsList,
     TabsTrigger,
 } from "@/components/ui/tabs";
-import TagUpdateForm from '@/features/product/tag/componenets/tag-update-form';
+// import TagUpdateForm from '@/features/product/tag/componenets/tag-update-form';
 import { fetchSingleBrands } from '@/features/product/brand/actions/actions';
 import BrandUpdateForm from '@/features/product/brand/componenets/update-form';
 

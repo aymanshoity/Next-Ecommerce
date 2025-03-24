@@ -1,14 +1,14 @@
 "use client"
 import React, { useState } from 'react'
-import CategoryBox from './_components/_others/category-box';
-import FilterSideBar from './_components/_others/filter-sidebar';
+// import CategoryBox from './_components/_others/category-box';
+// import FilterSideBar from './_components/_others/filter-sidebar';
 import FilterDrawer from './_components/_others/filter-drawer';
 import FilterSideBar2 from './_components/_others/filter-sidebar2';
 import clsx from "clsx";
-import { Filter } from 'lucide-react';
+// import { Filter } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import FilterDropdown from './_components/_others/filter-dropdown';
-import BasicCard from './_components/basic-card';
+// import FilterDropdown from './_components/_others/filter-dropdown';
+// import BasicCard from './_components/basic-card';
 import SliderCard from './_components/slider-card';
 
 const products = [

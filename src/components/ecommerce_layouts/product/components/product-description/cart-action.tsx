@@ -1,7 +1,7 @@
 "use client"
 import * as React from "react"
 import { Button } from "@/components/ui/button";
-import { Rating } from "@smastrom/react-rating";
+// import { Rating } from "@smastrom/react-rating";
 import { ChevronDown, Facebook, Heart, Instagram, Loader2, Minus, Plus, Share2, Twitter, Youtube } from "lucide-react";
 import '@smastrom/react-rating/style.css'
 import { useState } from "react";

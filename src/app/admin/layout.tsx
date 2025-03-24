@@ -3,7 +3,6 @@ import { createClient } from "@/utils/supabase/server";
 import {
   SidebarInset,
   SidebarProvider,
-  SidebarTrigger,
 } from "@/components/ui/sidebar"
 import { Toaster } from "@/components/ui/sonner"
 

@@ -8,15 +8,14 @@ import {
 import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/router";
+// import { useRouter } from "next/router";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useCallback } from "react";
 
 
 const CustomPagination = ({
     data,
-    isLoading,
-    onPageChange,
+    isLoading
   }: any) => {
 
     // const router = useRouter()

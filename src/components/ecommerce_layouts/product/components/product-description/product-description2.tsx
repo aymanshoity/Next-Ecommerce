@@ -2,16 +2,16 @@
 import * as React from "react"
 import { Button } from "@/components/ui/button";
 import { Rating } from "@smastrom/react-rating";
-import { ChevronDown, Facebook, Heart, Instagram, Loader2, Minus, Plus, Share2, Twitter, Youtube } from "lucide-react";
+import { Facebook, Heart, Instagram, Loader2, Share2, Twitter, Youtube } from "lucide-react";
 import '@smastrom/react-rating/style.css'
 import { useState } from "react";
-import SelectAttribute from "./others/selection_attribute";
+// import SelectAttribute from "./others/selection_attribute";
 import SelectAttribute2 from "./others/selection_attribute2";
 import Reviews from "./others/reviews";
 import AdditionalInfo from "./others/additional-info";
-import SelectAttribute1 from "./others/selection_attribute";
-import SelectAttribute3 from "./others/selection_attribute3";
-import SelectAttribute4 from "./others/selection_attribute4";
+// import SelectAttribute1 from "./others/selection_attribute";
+// import SelectAttribute3 from "./others/selection_attribute3";
+// import SelectAttribute4 from "./others/selection_attribute4";
 
 const products = [
    {

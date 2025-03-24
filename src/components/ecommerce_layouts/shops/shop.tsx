@@ -1,9 +1,9 @@
 "use client"
 import React, { useState } from 'react'
-import Card3 from './_components/card3';
-import Card4 from './_components/card4';
-import Card5 from './_components/card5';
-import Card6 from './_components/card6';
+// import Card3 from './_components/card3';
+// import Card4 from './_components/card4';
+// import Card5 from './_components/card5';
+// import Card6 from './_components/card6';
 import CategoryBox from './_components/_others/category-box';
 import CategoryTree from './_components/_others/category-tree';
 import { Button } from '@/components/ui/button';

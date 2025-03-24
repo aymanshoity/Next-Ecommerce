@@ -5,12 +5,12 @@ import { Rating } from "@smastrom/react-rating";
 import { ChevronDown, Facebook, Heart, Instagram, Loader2, Minus, Plus, Share2, Twitter, Youtube } from "lucide-react";
 import '@smastrom/react-rating/style.css'
 import { useState } from "react";
-import SelectAttribute from "./others/selection_attribute";
+// import SelectAttribute from "./others/selection_attribute";
 import AdditionalInfo from "./others/additional-info";
 import Reviews from "./others/reviews";
 import Description from "./others/description";
-import SelectAttribute2 from "./others/selection_attribute2";
-import SelectAttribute4 from "./others/selection_attribute4";
+// import SelectAttribute2 from "./others/selection_attribute2";
+// import SelectAttribute4 from "./others/selection_attribute4";
 import SelectAttribute5 from "./others/selection_attribute5";
 
 const products = [

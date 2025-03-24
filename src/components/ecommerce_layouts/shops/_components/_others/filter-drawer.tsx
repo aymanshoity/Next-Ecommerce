@@ -4,7 +4,7 @@ import CategoryBox from './category-box'
 import { Slider} from 'antd';
 import { Button } from '@/components/ui/button';
 import { Filter } from 'lucide-react';
-type SliderProps = React.ComponentProps<typeof Slider>
+// type SliderProps = React.ComponentProps<typeof Slider>
 import {
    Drawer,
    DrawerClose,

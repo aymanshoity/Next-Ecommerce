@@ -1,10 +1,10 @@
 "use client"
 
-import RelatedProduct from "./components/relatedProducts";
-import ProductTabs from "../../../../productTabs";
+// import RelatedProduct from "./components/relatedProducts";
+// import ProductTabs from "../../../../productTabs";
 import ProductDetail from "./components/product-details/product_detail";
-import FloatingCart from "./components/floating_cart";
-import ProductDetail3 from "./components/product-details/product_detail3";
+// import FloatingCart from "./components/floating_cart";
+// import ProductDetail3 from "./components/product-details/product_detail3";
 
 export const ProductPage1 = () => {
 

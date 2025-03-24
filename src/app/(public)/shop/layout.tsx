@@ -2,7 +2,9 @@ import React from 'react'
 
 
 
-function ShopLayout({children}) {
+import { ReactNode } from 'react';
+
+function ShopLayout({children}: {children: ReactNode}) {
   return (
     <div>{children}</div>
   )

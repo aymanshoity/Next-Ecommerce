@@ -1,6 +1,6 @@
 "use client"
 
-import ProductImageSlider1 from "./components/image/image-slider";
+// import ProductImageSlider1 from "./components/image/image-slider";
 import ProductImageSlider2 from "./components/image/image-slider2";
 import CartAction from "./components/product-description/cart-action";
 import Description from "./components/product-description/description";
