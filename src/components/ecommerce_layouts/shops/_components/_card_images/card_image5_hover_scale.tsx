@@ -3,8 +3,12 @@
 import Image from 'next/image'
 import React, { useState } from 'react'
 
+interface ProductItem {
+   image: string;
+}
+
 interface ProductProps {
-   item: object
+   item: ProductItem;
 }
 
 function CardImage5({ item }: ProductProps) {

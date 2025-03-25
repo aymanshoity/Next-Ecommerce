@@ -6,8 +6,17 @@ import { Badge } from "@/components/ui/badge"
 import AnimatedSlider from './_card_description/animated(slider)'
 import ImageSlider from './_card_images/slider2'
 
+interface Product {
+   id: number;
+   image: string;
+   hoveredImage: string;
+   name: string; // Add missing property
+   price: number; // Add missing property
+   // Add other properties of the item as needed
+}
+
 interface ProductProps {
-   item: object
+   item: Product;
 }
 
 function SliderCard({ item }: ProductProps) {
@@ -18,7 +27,7 @@ function SliderCard({ item }: ProductProps) {
          onMouseLeave={() => setHover(null)}
       >
          <ImageSlider item={item} />
-         <AnimatedSlider item={item} />
+         <AnimatedSlider item={{ ...item, id: item.id.toString() }} />
          <Badge className='absolute top-6 left-6 size-12 rounded-full'>20%</Badge>
       </div>
    )

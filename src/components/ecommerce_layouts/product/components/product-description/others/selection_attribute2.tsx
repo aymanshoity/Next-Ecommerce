@@ -2,12 +2,7 @@
 import { Check, ChevronDown } from "lucide-react";
 import * as React from "react"
 import { useState } from "react";
-import {
-  Command,
-  CommandGroup,
-  CommandItem,
-  CommandList,
-} from "@/components/ui/command";
+
 import {
   Popover,
   PopoverContent,
@@ -41,7 +36,7 @@ function SelectAttribute2() {
           </span>
         </PopoverTrigger>
         <PopoverContent className="w-[100px] p-0">
-          <Command>
+          {/* <Command>
             <CommandList>
 
               <CommandGroup>
@@ -65,7 +60,7 @@ function SelectAttribute2() {
                 ))}
               </CommandGroup>
             </CommandList>
-          </Command>
+          </Command> */}
         </PopoverContent>
       </Popover>
 

@@ -1,7 +1,7 @@
-import { NextResponse, NextRequest } from "next/server";
+// import { NextResponse, NextRequest } from "next/server";
 import axios from "axios";
 import { getConfig } from "@/utils/axios-header-config";
-import { z } from "zod"
+// import { z } from "zod"
 import { CategoryType } from "../types/category-types";
 import { toast } from "sonner";
 import { redirect } from "next/navigation";

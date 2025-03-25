@@ -3,7 +3,6 @@ import React, { useState } from "react";
 import {
     Form,
     FormControl,
-    FormDescription,
     FormField,
     FormItem,
     FormLabel,
@@ -11,10 +10,10 @@ import {
   } from "@/components/ui/form"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Input } from "@/components/ui/input"
-import { z } from "zod"
+// import { z } from "zod"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from 'react-hook-form';
-import Link from "next/link"
+// import Link from "next/link"
 import { Button } from "@/components/ui/button";
 import { createCategories, fetchCategories } from "../actions/category-actions";
 import { CategorySchema, CategoryType } from "../types/category-types";

@@ -1,20 +1,11 @@
 "use client";
 
-import React, { use, useEffect, useState } from "react";
-import {
-    Sheet,
-    SheetContent,
-    SheetDescription,
-    SheetHeader,
-    SheetTitle,
-    SheetTrigger,
-} from "@/components/ui/sheet"
+import React, { useState } from "react";
 
-import { Button } from "@/components/ui/button";
 import CategoryUpdateForm from "./category-update-form";
 
 
-const UpdateCategory = ({category, selectedCategory, setSelectedCategory}: any) => {
+const UpdateCategory = ({category, setSelectedCategory}: any) => {
     const [isOpen, setIsOpen] = useState(false);
     return (
         <>

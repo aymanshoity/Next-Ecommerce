@@ -1,10 +1,10 @@
-import { NextResponse, NextRequest } from "next/server";
+// import { NextResponse, NextRequest } from "next/server";
 import axios from "axios";
 import { getConfig } from "@/utils/axios-header-config";
-import { z } from "zod"
+// import { z } from "zod"
 import { ItemType } from "../types/types";
 import { toast } from "sonner";
-import { redirect } from "next/navigation";
+// import { redirect } from "next/navigation";
 
 
 export const fetchItems = async () => {

@@ -1,9 +1,9 @@
 "use client"
 
 import * as React from "react"
-import { ProductImageSlider3 } from "../image/image-slider3";
-import ProductDescription2 from "../product-description/product-description2";
-import ProductDescription3 from "../product-description/product-description3";
+// import { ProductImageSlider3 } from "../image/image-slider3";
+// import ProductDescription2 from "../product-description/product-description2";
+// import ProductDescription3 from "../product-description/product-description3";
 import { ProductImageSlider5 } from "../image/image-slider5";
 import ProductDescription_SquaredButton from "../product-description/product-description_squared_button";
 

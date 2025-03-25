@@ -79,7 +79,7 @@ const products = [
 
 function ProductDescription_DropdownHorizontal() {
    const [count, setCount] = useState(1)
-   const [content, setContent] = useState('Add to Cart')
+   const [content, setContent] = useState<React.ReactNode>('Add to Cart')
    const [disabled, setDisabled] = useState(false)
    const [hovered, setHovered] = useState(false)
    return (
@@ -102,7 +102,7 @@ function ProductDescription_DropdownHorizontal() {
          </div>
          <Button className="my-5" disabled={disabled} onClick={() => {
                setDisabled(true)
-               setTimeout(setContent(<span className='flex gap-3'><Loader2 className="animate-spin" />
+               setTimeout(() => setContent(<span className='flex gap-3'><Loader2 className="animate-spin" />
                   Please wait</span>), 3000)
 
             }}>{content}</Button>

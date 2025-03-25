@@ -1,9 +1,9 @@
 "use server"
 import { cookies } from "next/headers";
-interface Cookie {
-    name: string;
-    value: string;
-}
+// interface Cookie {
+//     name: string;
+//     value: string;
+// }
 
 export const getConfig = async () => {
     const cookieStore = cookies();

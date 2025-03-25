@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-// import { ProductImageSlider3 } from "../image/image-slider3";
 import SideProducts from "../product-description/others/side-products";
 import { ProductImageSlider4 } from "../image/image-slider4";
 import ProductDescription_DropdownHorizontal from "../product-description/product-description_dropdown_horizontal";

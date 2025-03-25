@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import {
   Table,
   TableBody,
@@ -10,10 +10,10 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import CustomPagination from "@/components/custom-pagination";
+// import CustomPagination from "@/components/custom-pagination";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import ItemVariationUpdateForm from "./update-variation-form";
+// import ItemVariationUpdateForm from "./update-variation-form";
 import { Input } from "@/components/ui/input";
 import { Select } from "antd";
 
@@ -24,7 +24,7 @@ const VariationTable = ({
   isLoading,
   onPageChange,
 }: any) => {
-  const [createVariation, setCreateVariation] = useState(false)
+  // const [createVariation, setCreateVariation] = useState(false)
   const [updateVariation, setUpdateVariation] = useState(false)
   const [updateIndex, setUpdateIndex] = useState(-1)
   const newValues = useRef({

@@ -3,11 +3,17 @@ import { Heart } from 'lucide-react'
 // import Link from 'next/link'
 import React from 'react'
 
-interface ProductProps {
-  item: object
+interface Item {
+  name: string;
+  price: number;
+  hoveredImage: string; // Added hoveredImage property
 }
 
+interface ProductProps {
+  item: Item;
+}
 function Animated({ item }: ProductProps) {
+  item.hoveredImage = item.hoveredImage || 'default-hovered-image.jpg'; // Provide a default value if missing
   return (
     <div className='p-2  details bg-white'>
 

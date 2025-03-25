@@ -11,44 +11,54 @@ import SliderCard from './_components/slider-card';
 
 const treeData = [
    {
+      key: 'parent 1',
       value: 'parent 1',
       title: 'parent 1',
       children: [
          {
+            key: 'parent 1-0',
             value: 'parent 1-0',
             title: 'parent 1-0',
             children: [
                {
+                  key: 'leaf1',
                   value: 'leaf1',
                   title: 'leaf1',
                },
                {
+                  key: 'leaf2',
                   value: 'leaf2',
                   title: 'leaf2',
                },
                {
+                  key: 'leaf3',
                   value: 'leaf3',
                   title: 'leaf3',
                },
                {
+                  key: 'leaf4',
                   value: 'leaf4',
                   title: 'leaf4',
                },
                {
+                  key: 'leaf5',
                   value: 'leaf5',
                   title: 'leaf5',
                },
                {
+                  key: 'leaf6',
                   value: 'leaf6',
                   title: 'leaf6',
                },
             ],
          },
          {
+            key: 'parent 1-1',
             value: 'parent 1-1',
             title: 'parent 1-1',
             children: [
                {
+                  key: 'leaf11',
                   value: 'leaf11',
                   title: <b style={{ color: '#08c' }}>leaf11</b>,
                },
@@ -108,30 +118,25 @@ const products = [
       image: "/product_image/shirt.png",
       hoveredImage: "/product_image/model.png",
    },
-   {
-      id: 8,
-      name: "Smartphone",
-      price: 699.99,
-      image: "/product_image/model.png",
-      hoveredImage: "/product_image/bag.png",
-   },
 ];
-
 const categories = [
    {
+      key: "everything",
       value: "everything",
-      label: "everything",
+      title: "everything",
    },
    {
+      key: "best selling",
       value: "best selling",
-      label: "best selling",
+      title: "best selling",
    },
    {
+      key: "Top",
       value: "Top",
-      label: "Top",
+      title: "Top",
    },
-
-]
+];
+      
 function Shop1() {
  
    return (

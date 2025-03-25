@@ -117,8 +117,7 @@ function ProductDescription_RoundedButton() {
             </div>
             <Button disabled={disabled} onClick={() => {
                setDisabled(true)
-               setTimeout(setContent(<span className='flex gap-3'><Loader2 className="animate-spin" />
-                  Please wait</span>), 3000)
+               setTimeout(() => setContent('Please wait'), 3000)
 
             }}>{content}</Button>
          </div>

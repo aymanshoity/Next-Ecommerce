@@ -5,7 +5,7 @@ import * as React from "react"
 // import ProductDescription2 from "../product-description/product-description2";
 // import ProductDescription1 from "../product-description/product-description1";
 import ImageTiles from "../image/image-tiles";
-import ProductDescription3 from "../product-description/product-description3";
+// import ProductDescription3 from "../product-description/product-description3";
 import ProductDescription_SquaredButton from "../product-description/product-description_squared_button";
 
 

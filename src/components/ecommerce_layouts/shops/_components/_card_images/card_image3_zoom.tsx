@@ -5,7 +5,7 @@ import React from 'react'
 import Magnify from './magnify'
 
 interface ProductProps {
-   item: object
+   item: { image: string }
 }
 
 function CardImage3({ item }: ProductProps) {
@@ -13,7 +13,7 @@ function CardImage3({ item }: ProductProps) {
    return (
       <div  >
 
-         <Magnify item={item} />
+         <Magnify item={{ image: "example-image-url.jpg" }} />
 
       </div>
    )

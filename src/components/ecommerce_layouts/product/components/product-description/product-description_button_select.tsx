@@ -5,7 +5,7 @@ import { Rating } from "@smastrom/react-rating";
 import { Facebook, Heart, Instagram, Loader2, Minus, Plus, Share2, Twitter} from "lucide-react";
 import '@smastrom/react-rating/style.css'
 import { useState } from "react";
-import SelectAttribute from "./others/selection_attribute";
+// import SelectAttribute from "./others/selection_attribute";
 import ButtonSelectAttribute from "./others/button_selection_attribute";
 
 const products = [
@@ -77,7 +77,7 @@ const products = [
 
 function ProductDescription_ButtonSelect() {
    const [count, setCount] = useState(1)
-   const [content, setContent] = useState('Add to Cart')
+   const [content, setContent] = useState<string | React.ReactNode>('Add to Cart')
    const [disabled, setDisabled] = useState(false)
    const [hovered, setHovered] = useState(false)
    return (
@@ -115,8 +115,7 @@ function ProductDescription_ButtonSelect() {
             </div>
             <Button disabled={disabled} onClick={() => {
                setDisabled(true)
-               setTimeout(setContent(<span className='flex gap-3'><Loader2 className="animate-spin" />
-                  Please wait</span>), 3000)
+               setTimeout(() => setContent(<span className='flex gap-3'><Loader2 className="animate-spin" /> Please wait</span>), 3000)
 
             }}>{content}</Button>
          </div>

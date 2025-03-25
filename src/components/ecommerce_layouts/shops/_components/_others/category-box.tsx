@@ -5,23 +5,21 @@ import { Check, ChevronDown } from "lucide-react"
  
 import { cn } from "@/lib/utils"
 // import { Button } from "@/components/ui/button"
-import {
-   Command,
-   CommandEmpty,
-   CommandGroup,
-   CommandInput,
-   CommandItem,
-   CommandList,
- } from "@/components/ui/command"
+
  import {
    Popover,
    PopoverContent,
    PopoverTrigger,
  } from "@/components/ui/popover"
   
+ interface Category {
+   value: string
+   label: string
+ }
+
  interface CategoryList {
-   categorylist: object
-}
+   categorylist: Category[]
+ }
 
 
 function CategoryBox({categorylist}:CategoryList) {
@@ -40,7 +38,7 @@ function CategoryBox({categorylist}:CategoryList) {
      </span>
    </PopoverTrigger>
    <PopoverContent className="w-[200px] p-0">
-     <Command>
+     {/* <Command>
        <CommandInput placeholder="Search category..." className="h-9" />
        <CommandList>
          <CommandEmpty>No category found.</CommandEmpty>
@@ -65,7 +63,7 @@ function CategoryBox({categorylist}:CategoryList) {
            ))}
          </CommandGroup>
        </CommandList>
-     </Command>
+     </Command> */}
    </PopoverContent>
  </Popover>
   )
