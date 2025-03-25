@@ -2,7 +2,7 @@
 import { useQuery } from '@tanstack/react-query';
 import CustomBreadcrumb, { breadcrumbSchemaType} from '@/components/custom-breadcrumb';
 import { fetchSingleCategories } from '@/features/product/category/actions/category-actions';
-import CreateNewCategory from '@/features/product/category/components/create-category';
+// import CreateNewCategory from '@/features/product/category/components/create-category';
 import { useParams } from 'next/navigation';
 import UpdateCategory from '@/features/product/category/components/update-category';
 

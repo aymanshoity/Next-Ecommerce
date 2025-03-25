@@ -2,24 +2,20 @@
 import { useQuery } from '@tanstack/react-query';
 import CustomBreadcrumb, { breadcrumbSchemaType} from '@/components/custom-breadcrumb';
 import { fetchCategories } from '@/features/product/category/actions/category-actions';
-import CategoryTable from '@/features/product/category/components/category-table';
-import { TreeView, TreeDataItem } from '@/components/ui/tree-view';
-import { Suspense, useState } from 'react';
-import CreateNewCategory from '@/features/product/category/components/create-category';
+// import CategoryTable from '@/features/product/category/components/category-table';
+import { TreeView } from '@/components/ui/tree-view';
+import { useState } from 'react';
+// import CreateNewCategory from '@/features/product/category/components/create-category';
 import { CategoryType } from '@/features/product/category/types/category-types';
 import {
   Table,
   TableBody,
-  TableCaption,
   TableCell,
-  TableFooter,
-  TableHead,
-  TableHeader,
   TableRow,
 } from "@/components/ui/table"
-import UpdateCategory from '@/features/product/category/components/update-category';
+// import UpdateCategory from '@/features/product/category/components/update-category';
 import DeleteCategory from '@/features/product/category/components/delete-category';
-import { TreeSelect } from "antd";
+// import { TreeSelect } from "antd";
 import { Button } from '@/components/ui/button';
 import { Plus } from 'lucide-react';
 import Link from 'next/link';

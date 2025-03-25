@@ -1,4 +1,3 @@
-import { signUpAction } from "@/features/auth/actions/actions";
 import { FormMessage, Message } from "@/components/form-message";
 import { SignUpForm } from "@/features/auth/forms/sign-up-form";
 import { Suspense } from "react";

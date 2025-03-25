@@ -3,12 +3,12 @@ import React, { useState } from 'react'
 import CategoryBox from './category-box'
 import { Slider } from 'antd';
 import { Button } from '@/components/ui/button';
-import {
-   Collapsible,
-   CollapsibleContent,
-   CollapsibleTrigger,
-} from "@/components/ui/collapsible"
-import { ChevronDown, ChevronUp } from 'lucide-react';
+// import {
+//    Collapsible,
+//    CollapsibleContent,
+//    CollapsibleTrigger,
+// } from "@/components/ui/collapsible"
+// import { ChevronDown, ChevronUp } from 'lucide-react';
 const sizes = [
    {
       value: "small",

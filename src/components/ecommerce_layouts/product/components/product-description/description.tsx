@@ -1,11 +1,11 @@
 "use client"
 import * as React from "react"
-import { Button } from "@/components/ui/button";
+// import { Button } from "@/components/ui/button";
 import { Rating } from "@smastrom/react-rating";
-import { ChevronDown, Facebook, Heart, Instagram, Loader2, Minus, Plus, Share2, Twitter, Youtube } from "lucide-react";
+// import { ChevronDown, Facebook, Heart, Instagram, Loader2, Minus, Plus, Share2, Twitter, Youtube } from "lucide-react";
 import '@smastrom/react-rating/style.css'
-import { useState } from "react";
-import SelectAttribute from "./others/selection_attribute";
+// import { useState } from "react";
+// import SelectAttribute from "./others/selection_attribute";
 import AdditionalInfo from "./others/additional-info";
 import Reviews from "./others/reviews";
 

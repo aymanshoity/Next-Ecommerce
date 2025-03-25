@@ -1,8 +1,8 @@
 
 "use client"
 import Image from 'next/image'
-import React, { useState } from 'react'
-import Magnify from './magnify'
+import React from 'react'
+// import Magnify from './magnify'
 
 interface ProductProps {
    item: object

@@ -4,9 +4,9 @@ import Image from 'next/image'
 import React, { useState } from 'react'
 import Link from 'next/link'
 import Animated from './_card_description/animated'
-import CardImage5 from './_card_images/card_image5'
-import CardImage4 from './_card_images/card_image4'
-import CardImage3 from './_card_images/card_image3'
+// import CardImage5 from './_card_images/card_image5'
+// import CardImage4 from './_card_images/card_image4'
+// import CardImage3 from './_card_images/card_image3'
 import CardImage1 from './_card_images/card_image1'
 
 interface ProductProps {

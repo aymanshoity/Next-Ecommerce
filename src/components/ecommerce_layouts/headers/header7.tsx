@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
-import { SubHeader2 } from './subheader2';
+// import { SubHeader2 } from './subheader2';
 import AuthBar from './_components/auth_bar';
 import MobileMenu from './_components/mobile_menu';
 import MenuSection3 from './_components/menu_section3';

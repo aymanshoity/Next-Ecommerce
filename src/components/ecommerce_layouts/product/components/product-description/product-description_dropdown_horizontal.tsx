@@ -7,7 +7,7 @@ import '@smastrom/react-rating/style.css'
 import { useState } from "react";
 import Reviews from "./others/reviews";
 import AdditionalInfo from "./others/additional-info";
-import ButtonSelectAttribute from "./others/button_selection_attribute";
+// import ButtonSelectAttribute from "./others/button_selection_attribute";
 import DropdownHorizontalSelectAttribute from "./others/dropdown_horizontal_selection_attribute";
 
 const products = [

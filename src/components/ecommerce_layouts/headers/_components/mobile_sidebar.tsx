@@ -10,9 +10,6 @@ import {
    SidebarMenu,
    SidebarMenuButton,
    SidebarMenuItem,
-   SidebarMenuSub,
-   SidebarMenuSubItem,
-
 } from "@/components/ui/sidebar"
 
 const items = [

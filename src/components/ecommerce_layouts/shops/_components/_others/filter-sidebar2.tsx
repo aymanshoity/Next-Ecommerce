@@ -1,7 +1,7 @@
 "use client"
 import React, { useState } from 'react'
 import CategoryBox from './category-box'
-import { Slider, Switch } from 'antd';
+import { Slider } from 'antd';
 import { Button } from '@/components/ui/button';
 import {
    Accordion,
@@ -9,7 +9,7 @@ import {
    AccordionItem,
    AccordionTrigger,
 } from "@/components/ui/accordion"
-import { ChevronDown, ChevronUp } from 'lucide-react';
+// import { ChevronDown, ChevronUp } from 'lucide-react';
 const sizes = [
    {
       value: "small",

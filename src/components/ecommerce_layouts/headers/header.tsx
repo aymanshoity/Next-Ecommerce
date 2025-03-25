@@ -3,9 +3,9 @@ import Link from "next/link";
 
 import AuthBar from "./_components/auth_bar";
 import MenuSection from "./_components/menu_section";
-import { Button } from "@/components/ui/button";
-import MobileSidebar from "./_components/mobile_sidebar";
-import { SidebarTrigger } from "@/components/ui/sidebar";
+// import { Button } from "@/components/ui/button";
+// import MobileSidebar from "./_components/mobile_sidebar";
+// import { SidebarTrigger } from "@/components/ui/sidebar";
 import MobileMenu from "./_components/mobile_menu";
 
 export default async function Header1() {

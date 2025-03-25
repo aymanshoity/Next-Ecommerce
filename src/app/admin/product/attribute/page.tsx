@@ -5,7 +5,7 @@ import { fetchProductAttributes } from "@/features/product/attribute/actions/pro
 import AttributeTable from "@/features/product/attribute/components/attribute-table";
 import CreateNewAttribute from "@/features/product/attribute/components/create-attribute";
 import CustomBreadcrumb, { breadcrumbSchemaType} from '@/components/custom-breadcrumb';
-import { FormMessage, Message } from "@/components/form-message";
+// import { FormMessage, Message } from "@/components/form-message";
 import { useSearchParams } from 'next/navigation';
 
 

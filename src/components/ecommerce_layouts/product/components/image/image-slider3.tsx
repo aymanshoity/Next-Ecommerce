@@ -1,6 +1,6 @@
 'use client'
 import Image from "next/image";
-import { useCallback, useEffect, useState, useRef } from "react";
+import { useState } from "react";
 
 const products = [
    {

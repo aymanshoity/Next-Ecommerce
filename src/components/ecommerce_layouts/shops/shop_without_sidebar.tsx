@@ -1,6 +1,6 @@
 "use client"
 import React, { useState } from 'react'
-import CategoryBox from './_components/_others/category-box';
+// import CategoryBox from './_components/_others/category-box';
 import CategoryTree from './_components/_others/category-tree';
 import { Button } from '@/components/ui/button';
 import TabBar from './_components/_others/tabbar';

@@ -12,7 +12,7 @@ import {
    DialogTitle,
    DialogTrigger,
 } from "@/components/ui/dialog"
-import Image from 'next/image';
+// import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { ImageSlider } from '@/components/ecommerce_layouts/shops/_components/_others/slider';
 

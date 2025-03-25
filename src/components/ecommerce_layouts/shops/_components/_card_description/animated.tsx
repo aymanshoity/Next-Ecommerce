@@ -1,6 +1,6 @@
 import Modal1 from '@/components/ecommerce_layouts/shops/_components/_others/modal1'
 import { Heart } from 'lucide-react'
-import Link from 'next/link'
+// import Link from 'next/link'
 import React from 'react'
 
 interface ProductProps {
