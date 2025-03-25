@@ -3,7 +3,7 @@
 import RelatedProduct from "./components/relatedProducts";
 import ProductDetail1 from "./components/product-details/product_detail1";
 
-export const ProductPage1 = () => {
+export const SimpleProductPage = () => {
 
 
    return (

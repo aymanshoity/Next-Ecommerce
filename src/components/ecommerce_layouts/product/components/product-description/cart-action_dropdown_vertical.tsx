@@ -82,7 +82,7 @@ function CartAction_DropdownVertical() {
    const [disabled, setDisabled] = useState(false)
    const [hovered, setHovered] = useState(false)
    return (
-      <div className='xl:px-10 '>
+      <div className=' '>
          
 
          {/* selection  */}

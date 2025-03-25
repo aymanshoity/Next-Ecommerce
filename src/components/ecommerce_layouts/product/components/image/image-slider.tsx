@@ -68,7 +68,7 @@ const products = [
 ];
 
 
-console.log(products);
+//console.log(products);
 
 const sliders = [{ img: products[0]?.image, title: "Escape 1", des: "A Symphony of Tranquility. Experience the perfect blend of relaxation and excitement.", }, { img: products[0]?.hoveredImage, title: "Escape 2", des: "A Symphony of Tranquility. Experience the perfect blend of relaxation and excitement.", },];
 

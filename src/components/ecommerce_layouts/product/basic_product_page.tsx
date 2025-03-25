@@ -7,7 +7,7 @@ import FloatingCart from "./components/floating_cart";
 // import ProductDetail3 from "./components/product-details/product_detail3";
 import ProductDetail4 from "./components/product-details/product_detail4";
 
-export const ProductPage5 = () => {
+export const BasicProductPage = () => {
 
 
    return (

@@ -79,7 +79,7 @@ const products = [
 function Description() {
    
    return (
-      <div className='xl:px-10 '>
+      <div className=' '>
          <h1 className='text-4xl mb-3'>{products[0]?.name}</h1>
          <p className='mb-2'>Lorem ipsum dolor sit amet consectetur adipisicing elit. Alias numquam nisi magnam architecto illum facere. Inventore id ducimus, saepe aspernatur amet deleniti explicabo laboriosam corrupti distinctio quo ipsa vitae iure!</p>
          <Rating className='mb-1'

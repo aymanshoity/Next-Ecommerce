@@ -70,7 +70,7 @@ const products = [
 ];
 
 
-console.log(products);
+//console.log(products);
 
 const sliders = [
     { img: products[0]?.image, title: "Escape 1", des: "A Symphony of Tranquility. Experience the perfect blend of relaxation and excitement.", }, { img: products[0]?.hoveredImage, title: "Escape 2", des: "A Symphony of Tranquility. Experience the perfect blend of relaxation and excitement.", },
@@ -86,8 +86,8 @@ export default function ProductImageSlider2() {
 
 
     return (
-        <div className="flex flex-col items-center justify-center gap-3 relative">
-            <div className=" image-response w-[300px] h-[400px] transform overflow-hidden  before:bg-black/50  lg:gap-10">
+        <div className="gap-3 relative border w-full">
+            <div className=" image-response   transform overflow-hidden  before:bg-black/50  lg:gap-10">
                 {sliders.map((slide, index) => {
                     const { img, title, } = slide;
                     return (
@@ -97,7 +97,7 @@ export default function ProductImageSlider2() {
                                 width={640}
                                 height={640}
                                 alt={title}
-                                className={`image-response  w-[350px] h-[350px] object-cover duration-500 ease-linear ${index === currentSlider ? 'scale-100' : 'scale-105'}`}
+                                className={`image-response  w-full h-[350px] object-cover duration-500 ease-linear ${index === currentSlider ? 'scale-100' : 'scale-105'}`}
                             />
 
                         </div>
@@ -105,7 +105,7 @@ export default function ProductImageSlider2() {
                 })}
             </div>
             {/* slider container */}
-            <div className=" flex justify-center items-center z-50 absolute -bottom-8    gap-1">
+            <div className="w-full flex flex-row  justify-center items-center z-50 absolute -bottom-8    gap-1">
                 {sliders.map((slide, idx) => (
                     <p key={`${slide.img}_${idx}`} onClick={() => setCurrentSlider(idx)} className={`rounded-full duration-500 bg-stone-600 cursor-pointer ${currentSlider === idx ? "size-6  -2 -black" : "size-3"} `}></p>
 

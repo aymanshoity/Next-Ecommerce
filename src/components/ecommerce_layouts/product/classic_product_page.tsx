@@ -10,18 +10,18 @@ import ProductDescription_ButtonSelect from "./components/product-description/pr
 
 
 
-export const ProductPage2 = () => {
+export const ClassicProductPage = () => {
 
 
    return (
-      <div className="my-20">
+      <div className="my-20 px-10">
          <div className="xl:grid  hidden  xl:grid-cols-3  gap-10 w-full">
             <Description />
             <ProductImageSlider2 />
             <CartAction_DropdownVertical />
 
          </div>
-         <div className="xl:hidden grid lg:grid-cols-2 grid-cols-1 gap-10 w-full">
+         <div className="xl:hidden grid lg:grid-cols-2 grid-cols-1 gap-10 w-full ">
             <ProductImageSlider2 />
             {/* Description */}
             <ProductDescription_ButtonSelect />
