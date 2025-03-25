@@ -2,10 +2,13 @@
 import * as React from "react"
 import { Button } from "@/components/ui/button";
 import { Rating } from "@smastrom/react-rating";
-import { ChevronDown, Facebook, Heart, Instagram, Loader2, Minus, Plus, Share2, Twitter, Youtube } from "lucide-react";
+import {  Facebook, Heart, Instagram, Loader2,  Share2, Twitter, Youtube } from "lucide-react";
 import '@smastrom/react-rating/style.css'
 import { useState } from "react";
-import SelectAttribute from "./others/selection_attribute";
+import Reviews from "./others/reviews";
+import AdditionalInfo from "./others/additional-info";
+import ButtonSelectAttribute from "./others/button_selection_attribute";
+import DropdownHorizontalSelectAttribute from "./others/dropdown_horizontal_selection_attribute";
 
 const products = [
    {
@@ -74,13 +77,13 @@ const products = [
 ];
 
 
-function ProductDescription1() {
+function ProductDescription_DropdownHorizontal() {
    const [count, setCount] = useState(1)
    const [content, setContent] = useState('Add to Cart')
    const [disabled, setDisabled] = useState(false)
    const [hovered, setHovered] = useState(false)
    return (
-      <div className='xl:px-10 md:px-0 px-10 border '>
+      <div className='xl:px-10 h-fit  '>
          <h1 className='text-4xl mb-3'>{products[0]?.name}</h1>
          <p className='mb-2'>Lorem ipsum, dolor sit amet consectetur adipisicing elit. </p>
          <Rating className='mb-1'
@@ -92,33 +95,17 @@ function ProductDescription1() {
          <p className='mb-5 text-4xl'>{products[0]?.price} $</p>
 
 
-
-         {/* selection  */}
-         <div className="my-10">
-            <SelectAttribute />
+         <div className='flex items-center  w-full gap-10 mb-5'>
+            {/* selection */}
+            <DropdownHorizontalSelectAttribute/>
+           
          </div>
-         <div className='flex  w-full gap-5 mb-5'>
-            <div className='flex items-center gap-5 border rounded-md'>
-               <Button variant="ghost" onClick={() => {
-                  if (count === 1) return setCount(1)
-                  else return setCount(count - 1)
-               }}>
-                  <Minus />
-               </Button>
-               <span>{count}</span>
-               <Button variant="ghost" onClick={() => {
-                  return setCount(count + 1)
-               }}>
-                  <Plus />
-               </Button>
-            </div>
-            <Button disabled={disabled} onClick={() => {
+         <Button className="my-5" disabled={disabled} onClick={() => {
                setDisabled(true)
                setTimeout(setContent(<span className='flex gap-3'><Loader2 className="animate-spin" />
                   Please wait</span>), 3000)
 
             }}>{content}</Button>
-         </div>
          <p className='mb-1 text-xs '>SKU:</p>
          <p className='mb-1 text-xs '>Category:</p>
          <p className='mb-5 text-xs '>Tag:</p>
@@ -133,7 +120,7 @@ function ProductDescription1() {
                <a href="https://twitter.com/intent/tweet?url=https://yourwebsite.com&text=Check%20this%20out!" target="_blank">
                   <Twitter className="text-xs rounded-full p-1 size-8 hover:bg-black hover:text-white" />
                </a>
-         
+
                <a href="https://www.instagram.com/ayman_shoity/" target="_blank">
                   <Instagram className="text-xs rounded-full p-1 size-8 hover:bg-black hover:text-white" />
                </a>
@@ -141,10 +128,14 @@ function ProductDescription1() {
 
             </span> : <span className="flex gap-3 "><Share2 className="text-xs" /> <h1>Share</h1></span>}
          </span></div>
+         <div className="flex xl:justify-between gap-5 text-sm items-center my-5">
+            <AdditionalInfo />
+            <Reviews />
+         </div>
 
 
       </div>
    )
 }
 
-export default ProductDescription1
+export default ProductDescription_DropdownHorizontal

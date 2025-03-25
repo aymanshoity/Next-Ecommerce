@@ -6,6 +6,7 @@ import ProductDescription2 from "../product-description/product-description2";
 import ProductDescription1 from "../product-description/product-description1";
 import ImageTiles from "../image/image-tiles";
 import ProductDescription3 from "../product-description/product-description3";
+import ProductDescription_SquaredButton from "../product-description/product-description_squared_button";
 
 
 function ProductDetail2() {
@@ -18,7 +19,7 @@ function ProductDetail2() {
          <ImageTiles/>
          </div>
          <div className="xl:w-[30%] ">
-         <ProductDescription3 />
+         <ProductDescription_SquaredButton />
          </div>
       
       </div>

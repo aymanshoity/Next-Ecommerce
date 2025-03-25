@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button";
 
 
 
-function SelectAttribute3() {
+function DropdownVerticalSelectAttribute() {
   const [size, setSize] = useState<string>("")
   const [color, setColor] = useState<string>("")
   return (
@@ -64,4 +64,4 @@ function SelectAttribute3() {
   )
 }
 
-export default SelectAttribute3
+export default DropdownVerticalSelectAttribute

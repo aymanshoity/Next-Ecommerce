@@ -1,15 +1,12 @@
 "use client"
 import React, { useState } from 'react'
-import Card3 from './_components/card3';
-import Card4 from './_components/card4';
-import Card5 from './_components/card5';
-import Card6 from './_components/card6';
 import CategoryBox from './_components/_others/category-box';
 import CategoryTree from './_components/_others/category-tree';
 import { Button } from '@/components/ui/button';
 import TabBar from './_components/_others/tabbar';
 import Filter from './_components/_others/filter';
 import FilterTop from './_components/_others/filter-top';
+import SliderCard from './_components/slider-card';
 
 
 const treeData = [
@@ -136,15 +133,7 @@ const categories = [
 
 ]
 function Shop1() {
-   const [value, setValue] = useState<string>();
-
-  const onChange = (newValue: string) => {
-    setValue(newValue);
-  };
-
-  const onPopupScroll: TreeSelectProps['onPopupScroll'] = (e) => {
-    console.log('onPopupScroll', e);
-  };
+ 
    return (
       <div className='bg-white my-10 px-8 lg:px-10'>
          <h1 className='text-center text-2xl my-10 font-semibold'>Explore Our Shop</h1>
@@ -192,7 +181,7 @@ function Shop1() {
          <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5'>
             {
                products.map(item => {
-                  return <Card6 key={item?.id} item={item} />
+                  return <SliderCard key={item?.id} item={item} />
                })
             }
          </div>

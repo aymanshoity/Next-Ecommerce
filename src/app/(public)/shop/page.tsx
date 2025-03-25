@@ -1,5 +1,5 @@
-import Shop1 from '@/components/ecommerce_layouts/shops/shop'
-import Shop2 from '@/components/ecommerce_layouts/shops/shop2'
+
+import Shop2 from '@/components/ecommerce_layouts/shops/shop_with_sidebar'
 import React from 'react'
 
 

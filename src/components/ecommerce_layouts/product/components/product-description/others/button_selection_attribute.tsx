@@ -14,7 +14,7 @@ const colors = [
   { name: "Black", value: "black", className: "bg-black" },
 ];
 
-export default function SelectAttribute4() {
+export default function ButtonSelectAttribute() {
   const [selectedSize, setSelectedSize] = useState(sizes[0]);
   const [selectedColor, setSelectedColor] = useState(colors[0].value);
 
@@ -28,7 +28,7 @@ export default function SelectAttribute4() {
         >
           {sizes.map((size) => (
              <div key={size} className="flex items-center space-x-2">
-             <Button className="cursor-pointer" onClick={()=> setSelectedSize(size)} variant={selectedSize==size ? 'default':'outline'}>{size}</Button>
+             <Button className={`cursor-pointer ${selectedSize==size && 'bg-stone-300 hover:bg-stone-300 outline-2'}`} onClick={()=> setSelectedSize(size)} variant={'outline'}>{size}</Button>
            </div>
            
           ))}
@@ -43,8 +43,9 @@ export default function SelectAttribute4() {
         >
           {colors.map((color) => (
              <div key={color.value} className="flex items-center space-x-2">
-             <Button className={`cursor-pointer rounded-full border border-${color.className} hover:${color.className }  ${color.className }   ${selectedColor===color.value && 'outline outline-black outline-offset-2 '}` }  onClick={()=> setSelectedColor(color.value)} variant={'default'}></Button>
+             <Button className={`cursor-pointer  border   ${selectedColor===color.value && 'bg-stone-300 hover:bg-stone-300 outline-2 '}` }  onClick={()=> setSelectedColor(color.value)} variant={'outline'}>{color.name}</Button>
            </div>
+           
            
           ))}
         </div>

@@ -6,12 +6,7 @@ import { ChevronDown, Facebook, Heart, Instagram, Loader2, Minus, Plus, Share2, 
 import '@smastrom/react-rating/style.css'
 import { useState } from "react";
 import SelectAttribute from "./others/selection_attribute";
-import AdditionalInfo from "./others/additional-info";
-import Reviews from "./others/reviews";
-import Description from "./others/description";
-import SelectAttribute2 from "./others/selection_attribute2";
-import SelectAttribute4 from "./others/selection_attribute4";
-import SelectAttribute5 from "./others/selection_attribute5";
+import ButtonSelectAttribute from "./others/button_selection_attribute";
 
 const products = [
    {
@@ -80,15 +75,15 @@ const products = [
 ];
 
 
-function ProductDescription3() {
+function ProductDescription_ButtonSelect() {
    const [count, setCount] = useState(1)
    const [content, setContent] = useState('Add to Cart')
    const [disabled, setDisabled] = useState(false)
    const [hovered, setHovered] = useState(false)
    return (
-      <div className=' '>
+      <div className='xl:px-10 md:px-0 px-10 border '>
          <h1 className='text-4xl mb-3'>{products[0]?.name}</h1>
-         <p className='mb-2'>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Inventore alias molestias, at aperiam impedit ipsum incidunt ex ab rem vitae eaque beatae omnis, fuga dignissimos mollitia quos voluptate asperiores officia?</p>
+         <p className='mb-2'>Lorem ipsum, dolor sit amet consectetur adipisicing elit. </p>
          <Rating className='mb-1'
             style={{ maxWidth: 80 }}
             value={4}
@@ -101,7 +96,7 @@ function ProductDescription3() {
 
          {/* selection  */}
          <div className="my-10">
-            <SelectAttribute5 />
+            <ButtonSelectAttribute />
          </div>
          <div className='flex  w-full gap-5 mb-5'>
             <div className='flex items-center gap-5 border rounded-md'>
@@ -139,7 +134,7 @@ function ProductDescription3() {
                <a href="https://twitter.com/intent/tweet?url=https://yourwebsite.com&text=Check%20this%20out!" target="_blank">
                   <Twitter className="text-xs rounded-full p-1 size-8 hover:bg-black hover:text-white" />
                </a>
-
+         
                <a href="https://www.instagram.com/ayman_shoity/" target="_blank">
                   <Instagram className="text-xs rounded-full p-1 size-8 hover:bg-black hover:text-white" />
                </a>
@@ -147,14 +142,10 @@ function ProductDescription3() {
 
             </span> : <span className="flex gap-3 "><Share2 className="text-xs" /> <h1>Share</h1></span>}
          </span></div>
-         <div className="flex xl:justify-between gap-5 text-sm items-center my-5">
-            <Description/>
-            <AdditionalInfo />
-            <Reviews />
-         </div>
+
 
       </div>
    )
 }
 
-export default ProductDescription3
+export default ProductDescription_ButtonSelect

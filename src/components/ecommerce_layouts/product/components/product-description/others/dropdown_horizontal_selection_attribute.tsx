@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button";
 
 
 
-function SelectAttribute1() {
+function DropdownHorizontalSelectAttribute() {
    const [size, setSize] = useState<string>("")
    const [color, setColor] = useState<string>("")
    return (
@@ -57,4 +57,4 @@ function SelectAttribute1() {
    )
 }
 
-export default SelectAttribute1
+export default DropdownHorizontalSelectAttribute

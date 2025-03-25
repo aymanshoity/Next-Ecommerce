@@ -5,13 +5,10 @@ import { Rating } from "@smastrom/react-rating";
 import { ChevronDown, Facebook, Heart, Instagram, Loader2, Minus, Plus, Share2, Twitter, Youtube } from "lucide-react";
 import '@smastrom/react-rating/style.css'
 import { useState } from "react";
-import SelectAttribute from "./others/selection_attribute";
-import SelectAttribute2 from "./others/selection_attribute2";
-import Reviews from "./others/reviews";
 import AdditionalInfo from "./others/additional-info";
-import SelectAttribute1 from "./others/selection_attribute";
-import SelectAttribute3 from "./others/selection_attribute3";
-import SelectAttribute4 from "./others/selection_attribute4";
+import Reviews from "./others/reviews";
+import Description from "./others/description";
+import ColoredRoundedButtonSelectAttribute from "./others/colored_rounded_button_selection_attribute";
 
 const products = [
    {
@@ -80,15 +77,15 @@ const products = [
 ];
 
 
-function ProductDescription2() {
+function ProductDescription_RoundedButton() {
    const [count, setCount] = useState(1)
    const [content, setContent] = useState('Add to Cart')
    const [disabled, setDisabled] = useState(false)
    const [hovered, setHovered] = useState(false)
    return (
-      <div className='xl:px-10 h-fit  '>
+      <div className=' '>
          <h1 className='text-4xl mb-3'>{products[0]?.name}</h1>
-         <p className='mb-2'>Lorem ipsum, dolor sit amet consectetur adipisicing elit. </p>
+         <p className='mb-2'>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Inventore alias molestias, at aperiam impedit ipsum incidunt ex ab rem vitae eaque beatae omnis, fuga dignissimos mollitia quos voluptate asperiores officia?</p>
          <Rating className='mb-1'
             style={{ maxWidth: 80 }}
             value={4}
@@ -98,17 +95,33 @@ function ProductDescription2() {
          <p className='mb-5 text-4xl'>{products[0]?.price} $</p>
 
 
-         <div className='flex items-center  w-full gap-10 mb-5'>
-            {/* selection */}
-            <SelectAttribute2 />
-           
+
+         {/* selection  */}
+         <div className="my-10">
+            <ColoredRoundedButtonSelectAttribute />
          </div>
-         <Button className="my-5" disabled={disabled} onClick={() => {
+         <div className='flex  w-full gap-5 mb-5'>
+            <div className='flex items-center gap-5 border rounded-md'>
+               <Button variant="ghost" onClick={() => {
+                  if (count === 1) return setCount(1)
+                  else return setCount(count - 1)
+               }}>
+                  <Minus />
+               </Button>
+               <span>{count}</span>
+               <Button variant="ghost" onClick={() => {
+                  return setCount(count + 1)
+               }}>
+                  <Plus />
+               </Button>
+            </div>
+            <Button disabled={disabled} onClick={() => {
                setDisabled(true)
                setTimeout(setContent(<span className='flex gap-3'><Loader2 className="animate-spin" />
                   Please wait</span>), 3000)
 
             }}>{content}</Button>
+         </div>
          <p className='mb-1 text-xs '>SKU:</p>
          <p className='mb-1 text-xs '>Category:</p>
          <p className='mb-5 text-xs '>Tag:</p>
@@ -132,13 +145,13 @@ function ProductDescription2() {
             </span> : <span className="flex gap-3 "><Share2 className="text-xs" /> <h1>Share</h1></span>}
          </span></div>
          <div className="flex xl:justify-between gap-5 text-sm items-center my-5">
+            <Description/>
             <AdditionalInfo />
             <Reviews />
          </div>
-
 
       </div>
    )
 }
 
-export default ProductDescription2
+export default ProductDescription_RoundedButton
