@@ -3,7 +3,9 @@ import Image from "next/image";
 import React, { useState } from "react";
 
 interface ProductProps {
-   item: object
+   item: {
+      image: string;
+   };
 }
 function Magnify({ item }: ProductProps) {
    console.log(item?.image)

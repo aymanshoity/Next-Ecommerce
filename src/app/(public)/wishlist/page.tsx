@@ -1,8 +1,7 @@
 import React from 'react'
 
-type Props = {}
 
-function Wishlist({}: Props) {
+function Wishlist() {
   return (
     <div>Wishlist</div>
   )

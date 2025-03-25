@@ -3,13 +3,16 @@ import React, { useState } from 'react'
 import { TreeSelect } from 'antd';
 import type { TreeSelectProps } from 'antd';
 
+import type { DataNode } from 'antd/lib/tree';
+
 interface CategoryList {
-   categorylist: object
+   categorylist: DataNode[];
 }
 
-function CategoryTree({categorylist}: CategoryList) {
-    const [value, setValue] = useState<string>();
-   const treeData=categorylist;
+const CategoryTree: React.FC<CategoryList> = (props) => {
+   const treeData: DataNode[] = props.categorylist;
+   const [value, setValue] = useState<string>();
+   // Removed redundant declaration of treeData
      const onChange = (newValue: string) => {
        setValue(newValue);
      };

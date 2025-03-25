@@ -17,8 +17,15 @@ import { Button } from '@/components/ui/button';
 import { ImageSlider } from '@/components/ecommerce_layouts/shops/_components/_others/slider';
 
 
+interface Item {
+   name: string;
+   price: number;
+   image?: string;
+   hoveredImage: string;
+}
+
 interface ProductProps {
-   item: object
+   item: Item;
 }
 
 function Modal1({ item }: ProductProps) {
@@ -40,7 +47,7 @@ function Modal1({ item }: ProductProps) {
                </DialogHeader>
                <div className='w-full flex lg:flex-row flex-col items-start justify-between'>
                   <div className='flex-1'>
-                     <ImageSlider item={item} />
+                     <ImageSlider item={{ ...item, image: item.image || '' }} />
                      {/* <Image height={450} width={350} src={item?.image} alt='image1' /> */}
                   </div>
                   <div className='flex-1'>
@@ -70,8 +77,7 @@ function Modal1({ item }: ProductProps) {
                       </div>
                         <Button disabled={disabled} onClick={()=>{
                            setDisabled(true)
-                           setTimeout(setContent( <span className='flex gap-3'><Loader2 className="animate-spin" />
-                              Please wait</span>),3000)
+                           setTimeout(() => setContent('Please wait'), 3000)
                            
                         }}>{content}</Button>
                      </div>

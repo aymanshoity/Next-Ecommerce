@@ -3,7 +3,6 @@ import React, { useEffect } from "react";
 import {
     Form,
     FormControl,
-    FormDescription,
     FormField,
     FormItem,
     FormLabel,
@@ -20,14 +19,7 @@ import DeleteItem from "./delete";
 import { fetchCategories } from "../../category/actions/category-actions";
 import { fetchBrands } from "../../brand/actions/actions";
 import { Select, TreeSelect } from "antd";
-import {
-    Table,
-    TableBody,
-    TableCell,
-    TableHead,
-    TableHeader,
-    TableRow,
-  } from "@/components/ui/table";
+
 
 
 const ItemVariationUpdateForm = ({

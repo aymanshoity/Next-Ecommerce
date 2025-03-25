@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 const ProductTabs = () => {
-  const [activeTab, setActiveTab] = useState("tab1");
+  const [activeTab, setActiveTab] = useState<keyof typeof tabContent>("tab1");
 
   const tabContent = {
     tab1: "Hypertext Markup Language (HTML) is the standard markup language for documents designed to be displayed in a web browser. It defines the content and structure of web content.",
@@ -19,7 +19,7 @@ const ProductTabs = () => {
             className={`p-3 text-left transition-all duration-300 ${
               activeTab === tab ? "font-bold text-black border-l-4 border-black pl-2" : "text-gray-500 hover:text-red-600"
             }`}
-            onClick={() => setActiveTab(tab)}
+            onClick={() => setActiveTab(tab as keyof typeof tabContent)}
           >
             {tab === "tab1" ? "Description" : tab === "tab2" ? "Additional Information" : "Reviews"}
           </button>

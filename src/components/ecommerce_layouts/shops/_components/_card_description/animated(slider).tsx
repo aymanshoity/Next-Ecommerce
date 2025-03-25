@@ -3,8 +3,15 @@ import { Heart } from 'lucide-react'
 import Link from 'next/link'
 import React from 'react'
 
+interface Item {
+  id: string;
+  name: string;
+  price: number;
+  hoveredImage: string; // Added hoveredImage property
+}
+
 interface ProductProps {
-  item: object
+  item: Item;
 }
 
 function AnimatedSlider({ item }: ProductProps) {

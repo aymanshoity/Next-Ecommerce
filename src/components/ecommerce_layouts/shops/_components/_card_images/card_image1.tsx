@@ -4,8 +4,12 @@ import Image from 'next/image'
 import React from 'react'
 // import Magnify from './magnify'
 
+interface ProductItem {
+   image: string;
+}
+
 interface ProductProps {
-   item: object
+   item: ProductItem;
 }
 
 function CardImage1({ item }: ProductProps) {

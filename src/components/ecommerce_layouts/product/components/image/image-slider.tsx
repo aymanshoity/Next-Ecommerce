@@ -73,9 +73,14 @@ console.log(products);
 const sliders = [{ img: products[0]?.image, title: "Escape 1", des: "A Symphony of Tranquility. Experience the perfect blend of relaxation and excitement.", }, { img: products[0]?.hoveredImage, title: "Escape 2", des: "A Symphony of Tranquility. Experience the perfect blend of relaxation and excitement.", },];
 
 
+import { useState, useCallback } from 'react';
+
 function ProductImageSlider1() {
-   const prevSlider = () => setCurrentSlider((currentSlider) => currentSlider === 0 ? carouselImages.length - 1 : currentSlider - 1);
-  const nextSlider = useCallback(() => setCurrentSlider((currentSlider) => currentSlider === carouselImages.length - 1 ? 0 : currentSlider + 1), [carouselImages.length]);
+   const [currentSlider, setCurrentSlider] = useState(0);
+   const [prevSlider, setPrevSlider] = useState(0);
+
+   const prevSliderHandler = () => setCurrentSlider((currentSlider) => currentSlider === 0 ? sliders.length - 1 : currentSlider - 1);
+   const nextSlider = useCallback(() => setCurrentSlider((currentSlider) => currentSlider === sliders.length - 1 ? 0 : currentSlider + 1), []);
 
 
    const handleClick=(inx: number): void=>{

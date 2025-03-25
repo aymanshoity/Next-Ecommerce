@@ -1,10 +1,7 @@
-import { NextResponse, NextRequest } from "next/server";
 import axios from "axios";
 import { getConfig } from "@/utils/axios-header-config";
-import { z } from "zod"
 import { TagType } from "../types/tag-types";
 import { toast } from "sonner";
-import { redirect } from "next/navigation";
 
 
 export const fetchTags = async () => {

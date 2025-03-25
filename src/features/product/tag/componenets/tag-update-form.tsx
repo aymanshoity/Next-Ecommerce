@@ -3,7 +3,6 @@ import React, { useEffect } from "react";
 import {
     Form,
     FormControl,
-    FormDescription,
     FormField,
     FormItem,
     FormLabel,
@@ -16,7 +15,6 @@ import { useForm } from 'react-hook-form';
 import { Button } from "@/components/ui/button";
 import { updateTags } from "../actions/tag-actions";
 import { TagUpdateSchema, TagUpdateType } from "../types/tag-types";
-import { redirect } from "next/navigation";
 import DeleteTag from "./delete-tag";
 
 const TagUpdateForm = ({
@@ -45,6 +43,7 @@ const TagUpdateForm = ({
         console.log(values);
         updateTag({ id: defaultVal.id, values }).then(e => {
             // return redirect("/admin/product/tag");
+            console.log(e)
         })
     }
 

@@ -5,8 +5,8 @@ import { Button } from "@/components/ui/button";
 import { ChevronDown, Facebook, Heart, Instagram, Loader2, Minus, Plus, Share2, Twitter, Youtube } from "lucide-react";
 import '@smastrom/react-rating/style.css'
 import { useState } from "react";
-import SelectAttribute from "./others/selection_attribute";
-import SelectAttribute3 from "./others/selection_attribute3";
+// import SelectAttribute from "./others/selection_attribute";
+// import SelectAttribute3 from "./others/selection_attribute3";
 import DropdownVerticalSelectAttribute from "./others/dropdown_vertical_selection_attribute";
 
 const products = [
@@ -78,7 +78,7 @@ const products = [
 
 function CartAction_DropdownVertical() {
    const [count, setCount] = useState(1)
-   const [content, setContent] = useState('Add to Cart')
+   const [content, setContent] = useState<React.ReactNode>('Add to Cart')
    const [disabled, setDisabled] = useState(false)
    const [hovered, setHovered] = useState(false)
    return (
@@ -106,7 +106,7 @@ function CartAction_DropdownVertical() {
             </div>
             <Button disabled={disabled} onClick={() => {
                setDisabled(true)
-               setTimeout(setContent(<span className='flex gap-3'><Loader2 className="animate-spin" />
+               setTimeout(() => setContent(<span className='flex gap-3'><Loader2 className="animate-spin" />
                   Please wait</span>), 3000)
 
             }}>{content}</Button>

@@ -88,7 +88,7 @@ const categories = [
 function Shop2() {
    const [gridNum, setGridNum] = useState(4)
    console.log(gridNum)
-   const gridClasses = {
+   const gridClasses: Record<number, string> = {
       2: "xl:grid-cols-2",
       3: "xl:grid-cols-3",
       4: "xl:grid-cols-4",

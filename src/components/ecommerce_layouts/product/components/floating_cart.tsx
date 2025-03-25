@@ -1,14 +1,14 @@
 "use client"
 import { Button } from '@/components/ui/button'
-import { Minus, Plus } from 'lucide-react'
+import { Loader2, Minus, Plus } from 'lucide-react'
 import Image from 'next/image'
-import React, { useState } from 'react'
+import React, { JSX, useState } from 'react'
 
 
 
 function FloatingCart() {
   const [count, setCount] = useState(1)
-  const [content, setContent] = useState('Add to Cart')
+  const [content, setContent] = useState<string | JSX.Element>('Add to Cart')
   const [disabled, setDisabled] = useState(false)
   return (
     <div className='hidden bg-white shadow-2xl border h-20 w-full fixed bottom-0 left-0  z-30 flex  items-center justify-between px-10'>
@@ -37,7 +37,7 @@ function FloatingCart() {
           </div>
           <Button disabled={disabled} onClick={() => {
             setDisabled(true)
-            setTimeout(setContent(<span className='flex gap-3'><Loader2 className="animate-spin" />
+            setTimeout(() => setContent(<span className='flex gap-3'><Loader2 className="animate-spin" />
               Please wait</span>), 3000)
 
           }}>{content}</Button>

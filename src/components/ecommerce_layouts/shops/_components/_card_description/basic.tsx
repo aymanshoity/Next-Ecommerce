@@ -2,8 +2,14 @@ import Modal1 from '@/components/ecommerce_layouts/shops/_components/_others/mod
 import { Heart } from 'lucide-react'
 import React from 'react'
 
+interface Product {
+  name: string
+  price: number
+  hoveredImage: string
+}
+
 interface ProductProps {
-  item: object
+  item: Product
 }
 
 function Basic({ item }: ProductProps) {

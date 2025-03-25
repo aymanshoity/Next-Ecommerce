@@ -16,6 +16,7 @@ export default function Page() {
     {name: "Category",link: "/admin/product/category",type: "parent"},
     {name: "Create",link: "#",type: "current"}
   ]
+  console.log(categories)
   
   if (isLoading){
     return <div></div>

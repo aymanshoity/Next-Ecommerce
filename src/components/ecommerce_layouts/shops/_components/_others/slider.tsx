@@ -1,7 +1,12 @@
 import Image from "next/image";
 import {  useState } from "react";
+interface Item {
+  image: string;
+  hoveredImage: string;
+}
+
 interface ProductProps {
-  item: object
+  item: Item;
 }
 export const ImageSlider = ({ item }: ProductProps) => {
   const [currentSlider, setCurrentSlider] = useState(0);
