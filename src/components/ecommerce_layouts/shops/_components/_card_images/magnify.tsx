@@ -43,7 +43,7 @@ function Magnify({ item }: ProductProps) {
           width={600}
           height={600}
           alt="Zoom Image"
-          className="w-full h-[350px] object-cover"
+          className="w-full aspect-[2/3] object-cover"
         />
         <div
           className="absolute inset-0 bg-black"

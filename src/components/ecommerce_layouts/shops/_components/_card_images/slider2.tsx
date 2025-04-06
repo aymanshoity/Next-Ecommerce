@@ -33,7 +33,7 @@ function ImageSlider({ item }: ProductProps) {
       <Button
         variant="ghost"
         onClick={prevSlider}
-        className="absolute left-2 top-1/2 -translate-y-1/2 z-20 bg-white p-2  shadow-md"
+        className="absolute left-2 top-1/2 -translate-y-1/2 z-20 bg-white  p-2  shadow-md"
       >
         <ChevronLeft className="text-black/50" />
       </Button>
@@ -47,21 +47,23 @@ function ImageSlider({ item }: ProductProps) {
         <ChevronRight className="text-black/50" />
       </Button>
 
-      {/* Image Container */}
-      <div className="overflow-hidden border">
+       {/* Image Container */}
+       <div className="overflow-hidden border rounded-lg aspect-[2/3]">
         <div
-          className="flex transition-transform duration-500 ease-in-out"
+          className="flex w-full h-full transition-transform duration-500 ease-in-out"
           style={{ transform: `translateX(-${currentSlider * 100}%)` }}
         >
           {sliderImages.map((slide, index) => (
-            <div key={index} className="w-full flex-shrink-0">
+            <div
+              key={index}
+              className="relative w-full flex-shrink-0 aspect-[2/3]"
+            >
               <Image
-                width={600}
-                height={600}
-                loading="lazy"
                 src={slide}
                 alt={`Slider - ${index + 1}`}
-                className="w-full h-[350px] object-cover transition-transform duration-500 ease-in-out hover:scale-105 hover:opacity-80"
+                fill
+                loading="lazy"
+                className="object-cover transition duration-500 ease-in-out hover:scale-105 hover:opacity-80"
               />
             </div>
           ))}

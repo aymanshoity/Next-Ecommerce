@@ -13,9 +13,9 @@ interface ProductProps {
 function CardImage2({ item }: ProductProps) {
    // const [hover, setHover] = useState<number | null>(null)
    return (
-      <div  >
+      <div  className='relative aspect-[2/3]'>
 
-         <Image className='w-full h-[350px] object-cover' height={600} width={600} src={item?.image} alt='image1' />
+         <Image className='w-full aspect-[2/3] object-cover' fill src={item?.image} alt='image1' />
 
       </div>
    )

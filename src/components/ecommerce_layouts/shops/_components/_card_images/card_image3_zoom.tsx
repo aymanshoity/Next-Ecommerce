@@ -11,9 +11,9 @@ interface ProductProps {
 function CardImage3({ item }: ProductProps) {
    // const [hover, setHover] = useState<number | null>(null)
    return (
-      <div  >
+      <div  className='relative aspect-[2/3] overflow-hidden group'>
 
-         <Magnify item={{ image: "example-image-url.jpg" }} />
+         <Magnify item={item} />
 
       </div>
    )

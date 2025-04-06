@@ -87,7 +87,7 @@ export const ProductImageSlider5 = () => {
    ];
    
    return (
-      <div className=" w-fit h-fit  overflow-hidden flex  md:flex-row lg:flex-col-reverse xl:flex-row  flex-col-reverse items-start lg:justify-start justify-center gap-5 ">
+      <div className="w-fit h-fit  overflow-hidden flex  md:flex-row lg:flex-col-reverse xl:flex-row  flex-col-reverse items-start lg:justify-start justify-center gap-5 ">
          <div className=" h-fit scroll-effect hide-scrollbar flex  md:flex-col lg:flex-row xl:flex-col items-center mx-auto justify-center gap-3 sm:p-1">
             {sliders.map((slide, index) => {
                const { img, title } = slide;

@@ -83,7 +83,7 @@ function ProductDescription_SquaredButton() {
    const [disabled, setDisabled] = useState(false)
    const [hovered, setHovered] = useState(false)
    return (
-      <div className=' '>
+      <div className=''>
          <h1 className='text-4xl mb-3'>{products[0]?.name}</h1>
          <p className='mb-2'>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Inventore alias molestias, at aperiam impedit ipsum incidunt ex ab rem vitae eaque beatae omnis, fuga dignissimos mollitia quos voluptate asperiores officia?</p>
          <Rating className='mb-1'

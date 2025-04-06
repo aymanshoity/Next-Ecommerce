@@ -208,7 +208,7 @@
 
 /* carousal-response */
 .carousal-response{
-  @apply md:w-[600px] md:h-[600px]  lg:w-[450px] lg:h-[600px] xl:w-[600px] xl:h-[600px]
+  @apply md:w-[600px] md:h-[600px]  lg:w-[450px] lg:h-[650px] xl:w-[600px] xl:h-[600px]
 }
 .carousal-grid-response{
   @apply md:w-[600px] md:h-[600px]  lg:w-[450px] lg:h-[600px] xl:w-[500px] xl:h-[500px]

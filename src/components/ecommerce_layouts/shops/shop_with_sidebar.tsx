@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 // import FilterDropdown from './_components/_others/filter-dropdown';
 // import BasicCard from './_components/basic-card';
 import SliderCard from './_components/slider-card';
+import BasicCard from './_components/basic-card';
 
 const products = [
    {
@@ -119,7 +120,8 @@ function Shop2() {
                `${gridClasses[gridNum]}`)}>
                {
                   products.map(item => {
-                     return <SliderCard key={item?.id} item={item} />
+                     return <BasicCard key={item?.id} item={item} />
+                     // return <SliderCard key={item?.id} item={item} />
                   })
                }
 
