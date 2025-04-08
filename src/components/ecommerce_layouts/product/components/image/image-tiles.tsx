@@ -75,14 +75,14 @@ function ImageTiles() {
        {products.slice(0,4).map((slide, index) => {
                      const { image, name } = slide;
                      return (
-                        <Image
-                           key={index}
+                        <div key={index} className={`relative w-full h-full aspect-square`}>
+                           <Image
                            src={image}
-                           width={400}
-                           height={600}
-                           className={`w-full border bg-black/20 box-content cursor-pointer `}
+                           fill
+                           className={`w-full aspect-square border bg-black/20 box-content cursor-pointer `}
                            alt={name}
                         />
+                        </div>
                      );
                   })}
     </div>

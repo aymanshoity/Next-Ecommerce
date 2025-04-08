@@ -85,10 +85,10 @@ export const ProductImageSlider4 = () => {
       { img: products[0]?.image, title: "Escape 1", des: "A Symphony of Tranquility. Experience the perfect blend of relaxation and excitement.", }, { img: products[0]?.hoveredImage, title: "Escape 2", des: "A Symphony of Tranquility. Experience the perfect blend of relaxation and excitement.", },
       { img: products[0]?.image, title: "Escape 1", des: "A Symphony of Tranquility. Experience the perfect blend of relaxation and excitement.", }, { img: products[0]?.hoveredImage, title: "Escape 2", des: "A Symphony of Tranquility. Experience the perfect blend of relaxation and excitement.", },
    ];
-   
+
    return (
       <div className=" w-fit h-fit  overflow-hidden flex  md:flex-row lg:flex-col-reverse  flex-col-reverse items-start lg:justify-start justify-center gap-5 ">
-         <div className="lg:h-full md:h-[600px]  scroll-effect-grid hide-scrollbar flex  md:flex-col lg:flex-row  items-start  justify-start gap-3 sm:p-1">
+         <div className="lg:h-full md:h-[600px]   scroll-effect-grid hide-scrollbar flex  md:flex-col lg:flex-row  items-start  justify-start gap-3 sm:p-1">
             {sliders.map((slide, index) => {
                const { img, title } = slide;
                return (
@@ -105,18 +105,19 @@ export const ProductImageSlider4 = () => {
             })}
          </div>
          {/* Carousel container */}
-         <div className="relative carousal-grid-response  overflow-hidden">
+         <div className="relative w-full  overflow-hidden">
             <div
-               className="flex carousal-grid-response transition-transform duration-600 ease-linear"
+               className="flex w-full carousal-response  transition-transform duration-600 ease-linear"
                style={{ transform: `translateX(-${currentSlider * 100}%)` }}
             >
                {sliders.map((slide, idx) => (
-                  <Image key={idx}
-                     width={500}
-                     height={500}
-                     src={slide.img}
-                     className="carousal-grid-response border  object-cover bg-black/20"
-                     alt={`Slider - ${idx + 1}`} />
+                  <div key={idx} className="relative carousal-response ">
+                     <Image
+                        fill
+                        src={slide.img}
+                        className="carousal-response  border  object-cover bg-black/20"
+                        alt={`Slider - ${idx + 1}`} />
+                  </div>
                ))}
             </div>
          </div>

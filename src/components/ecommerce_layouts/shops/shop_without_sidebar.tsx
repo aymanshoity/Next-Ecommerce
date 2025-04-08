@@ -7,6 +7,7 @@ import TabBar from './_components/_others/tabbar';
 import Filter from './_components/_others/filter';
 import FilterTop from './_components/_others/filter-top';
 import SliderCard from './_components/slider-card';
+import FilterDropdown from './_components/_others/filter-dropdown';
 
 
 const treeData = [
@@ -141,48 +142,17 @@ function Shop1() {
  
    return (
       <div className='bg-white my-10 px-8 lg:px-10'>
-         <h1 className='text-center text-2xl my-10 font-semibold'>Explore Our Shop</h1>
-         <div className=' my-10'>
-            
-            <div className='text-2xl flex flex-wrap gap-4 items-start justify-start'>
-               <span className='flex flex-wrap gap-3 '><h1>You&apos;re looking for</h1> <CategoryTree categorylist={categories}/> in <CategoryTree categorylist={treeData}/> 
-               </span>
-               <Button variant={'default'}>Search</Button>
-            </div>
-            <p className='mt-5 mb-2'>Sort by-</p>
-            <CategoryTree categorylist={categories}/>
-
-         </div>
-         <div className=' flex flex-row justify-between items-center my-10'>
-            
-           <TabBar/>
-            <div>
-            <p className='mt-5 mb-2'>Sort by-</p>
-            <CategoryTree categorylist={categories}/>
-            </div>
-
-         </div>
-         <div className=' flex flex-row justify-between items-center my-10'>
+        
+         <div className=' flex flex-row justify-end my-10'>
             
            <Filter/>
-            <div>
-            <p className='mt-5 mb-2'>Sort by-</p>
-            <CategoryTree categorylist={categories}/>
-            </div>
-
-         </div>
-         <div className=' flex flex-row justify-between items-center my-10'>
-            <TabBar/>
-           <Filter/>
             
 
          </div>
-         <div className=' flex flex-row justify-between items-center my-10'>
-            <TabBar/>
-           <FilterTop/>
-            
+         
+            <FilterDropdown/>
 
-         </div>
+      
          <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5'>
             {
                products.map(item => {

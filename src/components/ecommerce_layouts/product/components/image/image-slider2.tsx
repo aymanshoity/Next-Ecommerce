@@ -86,18 +86,17 @@ export default function ProductImageSlider2() {
 
 
     return (
-        <div className="gap-3 relative border w-full">
-            <div className=" image-response   transform overflow-hidden  before:bg-black/50  lg:gap-10">
+        <div className="gap-3 relative border h-fit w-full">
+            <div className=" image-response    transform overflow-hidden  before:bg-black/50  lg:gap-10 ">
                 {sliders.map((slide, index) => {
                     const { img, title, } = slide;
                     return (
                         <div className={`${index === currentSlider ? 'visible opacity-100' : 'invisible opacity-0'}  absolute inset-0 duration-500 ease-linear`} key={`index_${index}`}>
                             <Image
                                 src={img}
-                                width={640}
-                                height={640}
+                                fill
                                 alt={title}
-                                className={`image-response  w-full h-[350px] object-cover duration-500 ease-linear ${index === currentSlider ? 'scale-100' : 'scale-105'}`}
+                                className={`image-response  w-full  object-cover duration-500 ease-linear ${index === currentSlider ? 'scale-100' : 'scale-105'}`}
                             />
 
                         </div>

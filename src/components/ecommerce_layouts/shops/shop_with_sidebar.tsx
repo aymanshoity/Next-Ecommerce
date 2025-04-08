@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button';
 // import BasicCard from './_components/basic-card';
 import SliderCard from './_components/slider-card';
 import BasicCard from './_components/basic-card';
+import FilterDropdown from './_components/_others/filter-dropdown';
 
 const products = [
    {
@@ -107,7 +108,7 @@ function Shop2() {
             }
           
          
-           {/* <FilterDropdown /> */}
+           <FilterDropdown />
          </div>
          <section className='w-full flex md:flex-row flex-col   gap-10'>
             <div className='md:w-1/5 hidden md:flex flex-col lg:p-4 '>

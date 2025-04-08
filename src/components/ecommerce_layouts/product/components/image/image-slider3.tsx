@@ -85,7 +85,7 @@ export const ProductImageSlider3 = () => {
       { img: products[0]?.image, title: "Escape 1", des: "A Symphony of Tranquility. Experience the perfect blend of relaxation and excitement.", }, { img: products[0]?.hoveredImage, title: "Escape 2", des: "A Symphony of Tranquility. Experience the perfect blend of relaxation and excitement.", },
       { img: products[0]?.image, title: "Escape 1", des: "A Symphony of Tranquility. Experience the perfect blend of relaxation and excitement.", }, { img: products[0]?.hoveredImage, title: "Escape 2", des: "A Symphony of Tranquility. Experience the perfect blend of relaxation and excitement.", },
    ];
-   
+
    return (
       <div className=" w-fit h-fit  overflow-hidden flex  md:flex-row lg:flex-col-reverse xl:flex-row  flex-col-reverse items-start lg:justify-start justify-center gap-5 ">
          <div className="xl:h-[600px] lg:h-fit md:h-[600px]   scroll-effect hide-scrollbar flex  md:flex-col lg:flex-row xl:flex-col items-start xl:items-center justify-start gap-3 sm:p-1">
@@ -105,18 +105,19 @@ export const ProductImageSlider3 = () => {
             })}
          </div>
          {/* Carousel container */}
-         <div className="relative carousal-response  overflow-hidden">
+         <div className="relative w-full  overflow-hidden">
             <div
-               className="flex carousal-response transition-transform duration-600 ease-linear"
+               className="flex w-full carousal-response  transition-transform duration-600 ease-linear"
                style={{ transform: `translateX(-${currentSlider * 100}%)` }}
             >
                {sliders.map((slide, idx) => (
-                  <Image key={idx}
-                     width={600}
-                     height={600}
-                     src={slide.img}
-                     className="carousal-response border w-[350px] h-[350px] object-cover bg-black/20"
-                     alt={`Slider - ${idx + 1}`} />
+                  <div key={idx} className="relative carousal-response ">
+                     <Image 
+                        fill
+                        src={slide.img}
+                        className="carousal-response  border  object-cover bg-black/20"
+                        alt={`Slider - ${idx + 1}`} />
+                  </div>
                ))}
             </div>
          </div>

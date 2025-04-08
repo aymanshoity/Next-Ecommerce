@@ -1,6 +1,6 @@
 "use client"
 import React, { useEffect, useState } from 'react'
-import { Filter } from 'lucide-react'
+import { Filter, SlidersHorizontal } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import CategoryBox from './category-box';
 import { Slider } from 'antd';
@@ -125,15 +125,19 @@ function FilterDropdown() {
       return () => document.removeEventListener("click", handleClickOutside);
    }, [isOpen])
    return (
-      <div className='relative border w-full'>
+      <div className='relative  w-full my-5'>
 
-         <div className='flex justify-end w-fit my-10'>
-            <Button onClick={() => setIsOpen(true)} className="cursor-pointer" variant={"outline"}><Filter />
+         {/* <div className='flex justify-end  w-fit '>
+            <Button onClick={() => setIsOpen(true)} className="cursor-pointer" variant={"outline"}><SlidersHorizontal />
             </Button>
+         </div> */}
+         <div onClick={() => setIsOpen(true)} className="flex justify-end cursor-pointer items-center">
+            <SlidersHorizontal className='mr-3'/> Filter
+
          </div>
          <div
             id="dropdown-container" style={{boxShadow:`0 4px 2px -2px rgba(0, 0, 0, 0.1)`}}
-            className={` absolute left-0 top-full w-full bg-white  mt-2 p-5 z-30 transition-all duration-300 ${isOpen ? "opacity-100 max-h-96 scale-100" : "opacity-0 max-h-0 scale-95"
+            className={`border absolute left-0 top-full w-full bg-white  mt-2 p-5 z-30 transition-all duration-300 ${isOpen ? "opacity-100 max-h-96 scale-100" : "opacity-0 max-h-0 scale-95"
                } overflow-hidden`}
          >
             <h1 className='font-bold text-xl'>Filter By</h1>

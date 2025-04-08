@@ -101,18 +101,20 @@ export const ProductImageSlider5 = () => {
             })}
          </div>
          {/* Carousel container */}
-         <div className="relative carousal-response  overflow-hidden">
-            <div
-               className="flex carousal-response transition-transform duration-600 ease-linear"
+         <div className="relative aspect-3/4 overflow-hidden">
+         <div
+               className="flex transition-transform duration-600 ease-linear"
                style={{ transform: `translateX(-${currentSlider * 100}%)` }}
             >
                {sliders.map((slide, idx) => (
-                  <Image key={idx}
+                 <div key={idx} className="relative w-full flex-shrink-0 aspect-3/4">
+                   <Image 
                      width={600}
                      height={600}
                      src={slide.img}
-                     className="carousal-response border w-[350px] h-[350px] object-cover bg-black/20"
+                     className="  aspect-3/4 object-cover bg-black/20"
                      alt={`Slider - ${idx + 1}`} />
+                 </div>
                ))}
             </div>
          </div>
