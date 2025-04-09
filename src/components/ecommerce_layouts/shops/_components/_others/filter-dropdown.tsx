@@ -144,19 +144,12 @@ function FilterDropdown() {
             <div className='grid gris-cos1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 overflow-y-auto'>
 
                <div className='my-5'>
-
                   <h1 className='font-bold text-sm  my-3 '>CATEGORIES</h1>
-
                   {
                      lifestyleCategories.map((category, index) => {
                         return <p onClick={() => setCategories(category?.value)} className={`my-2 w-fit cursor-pointer hover:text-red-600 ${categories === category?.value && 'text-red-600 '}`} key={index}>{category?.label}</p>
                      })
                   }
-
-
-
-
-
                </div>
 
                <div className='my-5'>

@@ -1,0 +1,15 @@
+{
+   "john.doe@gmail.com": {
+     "header": "header2",
+     "footer": "footer1",
+     "shop": "shop1",
+     "product": "product2"
+   },
+   "jane.smith@yahoo.com": {
+     "header": "header1",
+     "footer": "footer2",
+     "shop": "shop2",
+     "product": "product1"
+   }
+ }
+ 

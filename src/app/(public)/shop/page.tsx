@@ -1,14 +1,16 @@
-
-import Shop2 from '@/components/ecommerce_layouts/shops/shop_with_sidebar'
-import Shop1 from '@/components/ecommerce_layouts/shops/shop_without_sidebar'
+import {  Shops} from '@/utils/components/component-list'
+import userList from '../../../../user.json'
 import React from 'react'
 
 
 
 function Shop() {
+  const email= 'john.doe@gmail.com'
+  const layout=userList[email]
+  const ShopComponent=Shops[layout.shop];
   return (
     <div>
-      <Shop1/>
+      <ShopComponent/>
     </div>
   )
 }

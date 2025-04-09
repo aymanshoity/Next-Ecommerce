@@ -49,7 +49,7 @@ export default async function Header1() {
       <div className="flex lg:flex-1 h-full">
         <MenuSection />
       </div>
-      {/* <AuthBar /> */}
+      <AuthBar />
 
 
     </nav>

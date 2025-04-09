@@ -11,6 +11,8 @@ import Header5 from "@/components/ecommerce_layouts/headers/header5";
 import Header6 from "@/components/ecommerce_layouts/headers/header6";
 import Header7 from "@/components/ecommerce_layouts/headers/header7";
 import Header8 from "@/components/ecommerce_layouts/headers/header8";
+import SubHeader1 from "@/components/ecommerce_layouts/headers/subheader1";
+import { SubHeader2 } from "@/components/ecommerce_layouts/headers/subheader2";
 import { BasicProductPage } from "@/components/ecommerce_layouts/product/basic_product_page";
 import { ClassicProductPage } from "@/components/ecommerce_layouts/product/classic_product_page";
 import { ModernProductPage } from "@/components/ecommerce_layouts/product/modern_product_page";
@@ -23,7 +25,7 @@ import CardImage2 from "@/components/ecommerce_layouts/shops/_components/_card_i
 import CardImage3 from "@/components/ecommerce_layouts/shops/_components/_card_images/card_image3_zoom";
 import CardImage4 from "@/components/ecommerce_layouts/shops/_components/_card_images/card_image4_hover_flip";
 import CardImage5 from "@/components/ecommerce_layouts/shops/_components/_card_images/card_image5_hover_scale";
-import FilterDrawer from "@/components/ecommerce_layouts/shops/_components/_others/filter-drawer";
+import Filter from "@/components/ecommerce_layouts/shops/_components/_others/filter";
 import FilterDropdown from "@/components/ecommerce_layouts/shops/_components/_others/filter-dropdown";
 import FilterSideBar2 from "@/components/ecommerce_layouts/shops/_components/_others/filter-sidebar2";
 import BasicCard from "@/components/ecommerce_layouts/shops/_components/basic-card";
@@ -40,6 +42,10 @@ export const Headers={
    header6: Header6,
    header7: Header7,
    header8: Header8,
+}
+export const SubHeaders={
+    subheader1:SubHeader1,
+    subheader2:SubHeader2
 }
 
 export const Footers={
@@ -86,6 +92,5 @@ export const CardDescription={
 export const filter={
    filter1: FilterSideBar2,
    filter2: FilterDropdown,
-   filter3: FilterDrawer,
-  
+   filter3: Filter,
 } 

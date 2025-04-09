@@ -1,22 +1,17 @@
 "use client"
 
-import { BasicProductPage } from '@/components/ecommerce_layouts/product/basic_product_page'
-import { ClassicProductPage } from '@/components/ecommerce_layouts/product/classic_product_page'
-import { ModernProductPage } from '@/components/ecommerce_layouts/product/modern_product_page'
-import { SimpleProductPage } from '@/components/ecommerce_layouts/product/simple_product_page'
-import { TilesProductPage } from '@/components/ecommerce_layouts/product/tiles_product_page'
 import React from 'react'
 
-
+import {  ProductPages} from '@/utils/components/component-list'
+import userList from '../../../../../user.json'
 
 function Product() {
+  const email= 'john.doe@gmail.com'
+  const layout=userList[email]
+  const ProductComponent=ProductPages[layout.product];
   return (
     <div >
-      <BasicProductPage/>
-      <ClassicProductPage/>
-      <SimpleProductPage/>
-      <TilesProductPage/>
-      <ModernProductPage/>
+    <ProductComponent/>
     </div>
   )
 }
