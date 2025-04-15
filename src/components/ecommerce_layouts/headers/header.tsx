@@ -3,12 +3,22 @@ import Link from "next/link";
 
 import AuthBar from "./_components/auth_bar";
 import MenuSection from "./_components/menu_section";
-// import { Button } from "@/components/ui/button";
-// import MobileSidebar from "./_components/mobile_sidebar";
-// import { SidebarTrigger } from "@/components/ui/sidebar";
 import MobileMenu from "./_components/mobile_menu";
+import MenuSectionSingle from "./_components/menu_section_single";
 
-export default async function Header1() {
+
+type HeaderProps = {
+  navMenu: {
+    title: string;
+    path: string;
+    children: {
+      title: string;
+      path: string;
+      children: any[]; // or same structure recursively if you want to be strict
+    }[];
+  }[];
+};
+export default async function Header1({navMenu}: HeaderProps) {
 
   return (
     <nav className="bg-white w-full md:px-10 px-5 relative flex flex-row  items-center justify-between  h-20 shadow-md " aria-label="Global">
@@ -47,7 +57,7 @@ export default async function Header1() {
       </div>
 
       <div className="flex lg:flex-1 h-full">
-        <MenuSection />
+        <MenuSection navMenu={navMenu}/>
       </div>
       <AuthBar />
 
