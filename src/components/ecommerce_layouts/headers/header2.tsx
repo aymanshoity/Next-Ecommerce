@@ -3,8 +3,19 @@ import Link from "next/link"
 import MenuSection from "./_components/menu_section"
 import AuthBar from "./_components/auth_bar"
 import MobileMenu from "./_components/mobile_menu"
+type HeaderProps = {
+  navMenu: {
+    title: string;
+    path: string;
+    children: {
+      title: string;
+      path: string;
+      children: any[]; // or same structure recursively if you want to be strict
+    }[];
+  }[];
+};
 
-export default function Header2() {
+export default function Header2({navMenu}: HeaderProps) {
 
   return (
 
@@ -34,7 +45,7 @@ export default function Header2() {
                       </svg>
                     </Button>
                   </SidebarTrigger> */}
-            <MobileMenu />
+            <MobileMenu navMenu={navMenu}/>
           </div>
           <Link className="lg:text-2xl md:text-xl font-semibold" href="/">
             LOGO
@@ -42,7 +53,7 @@ export default function Header2() {
         </div>
         {/* web menu */}
         <div className="flex  h-full mr-8">
-          <MenuSection />
+          <MenuSection navMenu={navMenu}/>
         </div>
       </div>
 

@@ -5,8 +5,18 @@ import Link from "next/link";
 import MenuSection2 from "./_components/menu_section2";
 import MobileMenu from "./_components/mobile_menu";
 import AuthBar from "./_components/auth_bar";
-
-export default async function Header5() {
+type HeaderProps = {
+  navMenu: {
+    title: string;
+    path: string;
+    children: {
+      title: string;
+      path: string;
+      children: any[]; // or same structure recursively if you want to be strict
+    }[];
+  }[];
+};
+export default async function Header5({navMenu}: HeaderProps) {
  
   return (
     <nav className="border bg-white w-full md:px-10 px-5 relative flex flex-row  items-center justify-between  h-20 shadow-md">
@@ -18,7 +28,7 @@ export default async function Header5() {
         
                   <SidebarTrigger>
                   </SidebarTrigger> */}
-          <MobileMenu />
+          <MobileMenu navMenu={navMenu}/>
         </div>
 
         {/* Logo */}
@@ -27,7 +37,7 @@ export default async function Header5() {
         </Link>
         {/* Center - Desktop Menu */}
         <div className="hidden  lg:flex  z-10  h-full  ">
-        <MenuSection2/>
+        <MenuSection2 navMenu={navMenu}/>
       </div>
       </div>
 

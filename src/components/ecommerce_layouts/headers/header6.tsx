@@ -4,6 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import AuthBar from "./_components/auth_bar";
 import MobileMenu from "./_components/mobile_menu";
+import MenuSection4 from "./_components/menu_section4";
 const components: { title: string; href: string; description: string }[] = [
   {
     title: "Modal Window",
@@ -89,7 +90,18 @@ const components: { title: string; href: string; description: string }[] = [
       "A small, attention-grabbing label that highlights statuses, counts, or categories.",
   },
 ];
-export default function Header6() {
+type HeaderProps = {
+  navMenu: {
+    title: string;
+    path: string;
+    children: {
+      title: string;
+      path: string;
+      children: any[]; // or same structure recursively if you want to be strict
+    }[];
+  }[];
+};
+export default function Header6({navMenu}: HeaderProps) {
  
   return (
     <nav className="border bg-white w-full md:px-10 px-5 relative flex flex-row  items-center justify-between  h-20 shadow-md">
@@ -117,7 +129,7 @@ export default function Header6() {
                       </svg>
                     </Button>
                   </SidebarTrigger> */}
-          <MobileMenu />
+          <MobileMenu navMenu={navMenu}/>
         </div>
         <Link className="lg:hidden  lg:text-2xl md:text-xl font-semibold" href="/">
           LOGO
@@ -128,44 +140,7 @@ export default function Header6() {
 
       {/* Center - Desktop Menu */}
       <div className="hidden lg:flex   h-full">
-        <ul className="flex gap-5 text-sm font-medium   ">
-          <li className=" group flex flex-col items-center justify-center ">
-            <Link href="#" className="hover:underline">
-              Item 1
-            </Link>
-          </li>
-          <li className="group flex flex-col items-center justify-center ">
-            <button className="hover:underline  h-full">Parent</button>
-            <div className="absolute left-0 top-full z-50 transition-all duration-2500 ease-linear hidden w-full border rounded-md bg-white p-5 shadow-md group-hover:block">
-              <div className='w-full grid grid-cols-4 gap-10'>
-                {components.map((component) => (
-                  <div key={component.title} className="flex flex-row gap-5 items-center justify-center">
-                    <div className="size-20 bg-amber-200"></div>
-                    <div className="">
-                      <p>{component.title}</p>
-                      <p>{component.description.slice(1, 20)}</p>
-                    </div>
-
-                  </div>
-                ))}
-              </div>
-            </div>
-          </li>
-          {/* Logo */}
-          <Link href="/" className="text-2xl font-semibold flex flex-col items-center justify-center">
-            LOGO
-          </Link>
-          <li className="flex flex-col items-center justify-center ">
-            <Link href="#" className="hover:underline">
-              Item 3
-            </Link>
-          </li>
-          <li className="flex flex-col items-center justify-center ">
-            <Link href="#" className="hover:underline">
-              Item 4
-            </Link>
-          </li>
-        </ul>
+      <MenuSection4 navMenu={navMenu}/>
       </div>
 
       {/* Right Side - Button */}

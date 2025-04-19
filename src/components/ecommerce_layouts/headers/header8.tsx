@@ -6,7 +6,18 @@ import MobileMenu from "./_components/mobile_menu";
 import MenuSection from "./_components/menu_section";
 import AuthBar from "./_components/auth_bar";
 
-export default function Header8() {
+type HeaderProps = {
+  navMenu: {
+    title: string;
+    path: string;
+    children: {
+      title: string;
+      path: string;
+      children: any[]; // or same structure recursively if you want to be strict
+    }[];
+  }[];
+};
+export default function Header8({navMenu}: HeaderProps) {
 
   return (
     <nav className="w-full relative bg-background md:px-10 px-5  h-fit  shadow-md border">
@@ -43,7 +54,7 @@ export default function Header8() {
               </Button>
             </SidebarTrigger> */}
 
-            <MobileMenu />
+            <MobileMenu navMenu={navMenu}/>
           </div>
           <Link href="/" className="lg:hidden lg:text-2xl md:text-xl font-semibold">
             LOGO
@@ -54,7 +65,7 @@ export default function Header8() {
 
         {/* Center - Desktop Menu */}
         <div className="hidden  lg:flex justify-center z-10  h-full">
-          <MenuSection />
+          <MenuSection navMenu={navMenu}/>
         </div>
 
         {/* Right Side - Button */}

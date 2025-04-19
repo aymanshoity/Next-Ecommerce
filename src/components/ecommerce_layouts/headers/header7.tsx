@@ -8,8 +8,18 @@ import { Button } from "@/components/ui/button";
 import AuthBar from './_components/auth_bar';
 import MobileMenu from './_components/mobile_menu';
 import MenuSection3 from './_components/menu_section3';
-
-export default  function Header7() {
+type HeaderProps = {
+  navMenu: {
+    title: string;
+    path: string;
+    children: {
+      title: string;
+      path: string;
+      children: any[]; // or same structure recursively if you want to be strict
+    }[];
+  }[];
+};
+export default  function Header7({navMenu}: HeaderProps) {
  
   return (
     <nav  >
@@ -22,7 +32,7 @@ export default  function Header7() {
                     {/* <MobileSidebar />
                     <SidebarTrigger>
                     </SidebarTrigger> */}
-                    <MobileMenu/>
+                    <MobileMenu  navMenu={navMenu}/>
                   </div>
 
           {/* Logo */}
@@ -43,7 +53,7 @@ export default  function Header7() {
         <AuthBar/>
       </div>
       {/* <SubHeader2 /> */}
-      <MenuSection3/>
+      <MenuSection3 navMenu={navMenu}/>
     </nav>
   );
 }

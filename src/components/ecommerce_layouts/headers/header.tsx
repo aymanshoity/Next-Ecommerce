@@ -47,7 +47,7 @@ export default async function Header1({navMenu}: HeaderProps) {
               </svg>
             </Button>
           </SidebarTrigger> */}
-          <MobileMenu/>
+          <MobileMenu  navMenu={navMenu}/>
         </div>
 
         {/* Logo */}

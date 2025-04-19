@@ -1,130 +1,43 @@
 import * as React from "react";
 import Link from "next/link";
+import SimpleDropdown from "./simple_dropdown";
+import MegaMenu from "./mega_menu";
+type MenuProps = {
+  navMenu: {
+    title: string;
+    path: string;
+    children: {
+      title: string;
+      path: string;
+      children: any[]; // or same structure recursively if you want to be strict
+    }[];
+  }[];
+};
 
 
-// type Props = {}
-const components: { title: string; href: string; description: string }[] = [
-  {
-    title: "Modal Window",
-    href: "/docs/ui/modal-window",
-    description:
-      "A customizable dialog box that captures user attention and requires interaction before continuing.",
-  },
-  {
-    title: "Floating Card",
-    href: "/docs/ui/floating-card",
-    description:
-      "A sleek preview card that provides additional information on hover or focus.",
-  },
-  {
-    title: "Loading Indicator",
-    href: "/docs/ui/loading-indicator",
-    description:
-      "A visual cue that represents the progress of a background operation or data loading.",
-  },
-  {
-    title: "Scrollable Container",
-    href: "/docs/ui/scrollable-container",
-    description: "A content area that allows smooth vertical or horizontal scrolling.",
-  },
-  {
-    title: "Navigation Tabs",
-    href: "/docs/ui/navigation-tabs",
-    description:
-      "A user-friendly navigation system that organizes content into distinct tabbed sections.",
-  },
-  {
-    title: "Info Tooltip",
-    href: "/docs/ui/info-tooltip",
-    description:
-      "A small popup providing extra context or information when hovering over an element.",
-  },
-  {
-    title: "Carousel",
-    href: "/docs/ui/carousel",
-    description:
-      "A rotating slideshow component for displaying multiple images or content items dynamically.",
-  },
-  {
-    title: "Toast Notification",
-    href: "/docs/ui/toast-notification",
-    description:
-      "A brief, auto-dismissable message used to inform users of a system event or action feedback.",
-  },
-  {
-    title: "Accordion",
-    href: "/docs/ui/accordion",
-    description:
-      "A collapsible section that organizes content efficiently in an expandable manner.",
-  },
-  {
-    title: "Command Palette",
-    href: "/docs/ui/command-palette",
-    description:
-      "A quick-access panel for searching and executing commands within an application.",
-  },
-  {
-    title: "Stepper",
-    href: "/docs/ui/stepper",
-    description:
-      "A visual representation of a multi-step process, guiding users through sequential steps.",
-  },
-  {
-    title: "Side Drawer",
-    href: "/docs/ui/side-drawer",
-    description:
-      "A sliding panel that provides additional options or navigation without disrupting the main content.",
-  },
-  {
-    title: "Dropdown Menu",
-    href: "/docs/ui/dropdown-menu",
-    description:
-      "A list of selectable options that appears when clicking or hovering over a trigger element.",
-  },
-  {
-    title: "Badge",
-    href: "/docs/ui/badge",
-    description:
-      "A small, attention-grabbing label that highlights statuses, counts, or categories.",
-  },
-];
-function MenuSection2() {
+function MenuSection2({ navMenu }: MenuProps) {
   return (
 
     <ul className="hidden lg:flex flex-row justify-start gap-5  z-10 w-full  h-full  text-sm font-medium ">
-      <li className=" group flex flex-col items-center justify-center ">
-        <Link href="#" className="hover:underline">
-          Item 1
-        </Link>
-      </li>
-      <li className="group flex flex-col items-center justify-center ">
-        <button className="hover:underline  h-full">Parent</button>
-        <div className="absolute left-0 top-full z-50  transition-all duration-2500 ease-linear hidden w-full border rounded-md bg-white p-5 shadow-md group-hover:block">
-          <div className='w-full grid grid-cols-4 gap-10'>
-            {components.map((component) => (
-              <div key={component.title} className="flex flex-row gap-5 items-center justify-center">
-                <div className="size-20 bg-amber-200"></div>
-                <div className="">
-                  <p>{component.title}</p>
-                  <p>{component.description.slice(1, 20)}</p>
-                </div>
+     {navMenu.map((menu, idx) => (
+        <li key={idx} className=" group flex flex-col items-center justify-center ">
+          {menu?.menuType == 'none' && <Link href='#' className="hover:underline">
+            <p className="hover:underline">
+              {menu.title}</p>
+          </Link>}
+          {menu?.menuType == 'megaMenu' &&  <>
+            <button className="hover:underline  h-full">{menu.title}</button>
+            <MegaMenu components={menu.children} />
+          </>}
+          {menu?.menuType == 'simpleDropdown' && <>
+            <button className="hover:underline  h-full">{menu.title}</button>
+            <SimpleDropdown components={menu.children} />
+          </>}
+        </li>
 
-              </div>
-            ))}
-          </div>
-        </div>
-      </li>
 
-      <li className="flex flex-col items-center justify-center ">
-        <Link href="#" className="hover:underline">
-          Item 3
-        </Link>
-      </li>
-      <li className="flex flex-col items-center justify-center ">
-        <Link href="#" className="hover:underline">
-          Item 4
-        </Link>
-      </li>
+
+      ))}
     </ul>
 
   )

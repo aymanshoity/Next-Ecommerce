@@ -17,7 +17,7 @@ type DropdownProps = {
 function SimpleDropdown({components}: DropdownProps) {
   return (
 
-    <div className="absolute w-fit top-full before:opacity-0 after:opacity-100 transition-opacity  duration-2500 ease-linear hidden  border rounded-md bg-white p-5 shadow-md group-hover:block">
+    <div className="text-black absolute w-fit top-full before:opacity-0 after:opacity-100 transition-opacity  duration-2500 ease-linear hidden  border rounded-md bg-white p-5 shadow-md group-hover:block">
       <div className=' overflow-y-hidden '>
         {components.map((component) => (
           <div key={component.title} className="">

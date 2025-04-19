@@ -1,61 +1,107 @@
 "use client"
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { Button } from "@/components/ui/button";
-import { Menu } from "lucide-react";
-import { Input } from "@/components/ui/input";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import * as React from "react"
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet"
+import { Button } from "@/components/ui/button"
+import { ChevronDown, ChevronUp, Menu } from "lucide-react"
+import { Input } from "@/components/ui/input"
+import Link from "next/link"
+import { usePathname } from "next/navigation"
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible"
 
+type MobileMenuProps = {
+  navMenu: {
+    title: string
+    path: string
+    children: {
+      title: string
+      path: string
+      children: any[]
+    }[]
+  }[]
+}
 
+export default function MobileMenu({ navMenu }: MobileMenuProps) {
+  const path = usePathname()
+  const [active, setActive] = React.useState('')
+  const [activeIndex, setActiveIndex] = React.useState<number | null>(null)
 
-export default function MobileMenu() {
-   const path=usePathname()
-   console.log(path)
-   const [active, setActive] = useState('');
-   useEffect(()=>{
-      setActive(path)
-   },[path])
-   return (
-      <Sheet>
-         {/* Custom Trigger */}
-         <SheetTrigger asChild>
-            <Button variant="ghost" size="icon">
-               <Menu className="w-6 h-6" />
-            </Button>
-         </SheetTrigger>
+  React.useEffect(() => {
+    setActive(path)
+  }, [path])
 
-         {/* Sidebar Content */}
-         <SheetContent side="left" className="w-[250px]">
-            <SheetTitle className="sr-only">Sidebar Menu</SheetTitle>
-            <SheetHeader>
-               <div className="">
-                  <p className='m-2'>Search Product</p>
-                  <Input className="  " type="text" placeholder="Search Product..." />
-               </div>
-            </SheetHeader>
-            {/* <Collapsible>
-               <CollapsibleTrigger className="flex items-center justify-between px-6 w-full">
-               Home
-               <ChevronDown className="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-180" />
-               </CollapsibleTrigger>
-               <CollapsibleContent>
-                  Yes. Free to use for personal and commercial projects. No attribution
-                  required.
-               </CollapsibleContent>
-            </Collapsible> */}
+  return (
+    <Sheet>
+      {/* Custom Trigger */}
+      <SheetTrigger asChild>
+        <Button variant="ghost" size="icon">
+          <Menu className="w-6 h-6" />
+        </Button>
+      </SheetTrigger>
 
+      {/* Sidebar Content */}
+      <SheetContent side="left" className="w-[250px]">
+        <SheetTitle className="sr-only">Sidebar Menu</SheetTitle>
+        <SheetHeader>
+          <div>
+            <p className="m-2">Search Product</p>
+            <Input type="text" placeholder="Search Product..." />
+          </div>
+        </SheetHeader>
 
-            <nav className="flex flex-col space-y-2 px-6">
-               {/* <Link href="#" className="text-lg font-medium   p-2 rounded-md">Home</Link> */}
-               <Link href="/" className={active ==='/'? 'text-red-600  text-lg font-bold   p-2':'text-lg font-medium   p-2'}>Home</Link>
-               <Link href="#" className="text-lg font-medium   p-2 rounded-md">Shop</Link>
-               <Link href="#" className="text-lg font-medium   p-2 rounded-md">Category</Link>
-               <Link href="#" className="text-lg font-medium   p-2 rounded-md">Cart</Link>
-               <Link href="#" className="text-lg font-medium   p-2 rounded-md">My Account</Link>
-              
-            </nav>
-         </SheetContent>
-      </Sheet>
-   );
+        {navMenu?.map((menu, idx) => {
+          const isOpen = activeIndex === idx
+
+          return (
+            <Collapsible
+              key={idx}
+              open={isOpen}
+              onOpenChange={(open) => {
+                setActiveIndex(open ? idx : null)
+              }}
+              className="w-full px-5"
+            >
+              <CollapsibleTrigger className="w-full">
+                <div className="w-full flex flex-row justify-between items-center cursor-pointer  p-2 rounded">
+                  <h1>{menu.title}</h1>
+                  {menu.children.length!==0 && <>
+                     {isOpen ? (
+                    <ChevronUp className="h-4 w-4" />
+                  ) : (
+                    <ChevronDown className="h-4 w-4" />
+                  )}
+                  </>}
+                </div>
+              </CollapsibleTrigger>
+
+              <CollapsibleContent className="pl-4 text-sm">
+                {menu.children.map((child, cIdx) => (
+                  <div key={cIdx} className="py-1">
+                    <Link href={child.path}>
+                      <span
+                        className={`block ${
+                          active === child.path ? "font-bold" : ""
+                        }`}
+                      >
+                        {child.title}
+                      </span>
+                    </Link>
+                  </div>
+                ))}
+              </CollapsibleContent>
+            </Collapsible>
+          )
+        })}
+      </SheetContent>
+    </Sheet>
+  )
 }
