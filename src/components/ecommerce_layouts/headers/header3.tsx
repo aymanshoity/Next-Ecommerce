@@ -1,93 +1,9 @@
 import * as React from "react";
 import Link from "next/link";
 import MobileMenu from "./_components/mobile_menu";
-import AuthBar from "./_components/auth_bar";
 import MenuSection4 from "./_components/menu_section4";
-const components: { title: string; href: string; description: string }[] = [
-  {
-    title: "Modal Window",
-    href: "/docs/ui/modal-window",
-    description:
-      "A customizable dialog box that captures user attention and requires interaction before continuing.",
-  },
-  {
-    title: "Floating Card",
-    href: "/docs/ui/floating-card",
-    description:
-      "A sleek preview card that provides additional information on hover or focus.",
-  },
-  {
-    title: "Loading Indicator",
-    href: "/docs/ui/loading-indicator",
-    description:
-      "A visual cue that represents the progress of a background operation or data loading.",
-  },
-  {
-    title: "Scrollable Container",
-    href: "/docs/ui/scrollable-container",
-    description: "A content area that allows smooth vertical or horizontal scrolling.",
-  },
-  {
-    title: "Navigation Tabs",
-    href: "/docs/ui/navigation-tabs",
-    description:
-      "A user-friendly navigation system that organizes content into distinct tabbed sections.",
-  },
-  {
-    title: "Info Tooltip",
-    href: "/docs/ui/info-tooltip",
-    description:
-      "A small popup providing extra context or information when hovering over an element.",
-  },
-  {
-    title: "Carousel",
-    href: "/docs/ui/carousel",
-    description:
-      "A rotating slideshow component for displaying multiple images or content items dynamically.",
-  },
-  {
-    title: "Toast Notification",
-    href: "/docs/ui/toast-notification",
-    description:
-      "A brief, auto-dismissable message used to inform users of a system event or action feedback.",
-  },
-  {
-    title: "Accordion",
-    href: "/docs/ui/accordion",
-    description:
-      "A collapsible section that organizes content efficiently in an expandable manner.",
-  },
-  {
-    title: "Command Palette",
-    href: "/docs/ui/command-palette",
-    description:
-      "A quick-access panel for searching and executing commands within an application.",
-  },
-  {
-    title: "Stepper",
-    href: "/docs/ui/stepper",
-    description:
-      "A visual representation of a multi-step process, guiding users through sequential steps.",
-  },
-  {
-    title: "Side Drawer",
-    href: "/docs/ui/side-drawer",
-    description:
-      "A sliding panel that provides additional options or navigation without disrupting the main content.",
-  },
-  {
-    title: "Dropdown Menu",
-    href: "/docs/ui/dropdown-menu",
-    description:
-      "A list of selectable options that appears when clicking or hovering over a trigger element.",
-  },
-  {
-    title: "Badge",
-    href: "/docs/ui/badge",
-    description:
-      "A small, attention-grabbing label that highlights statuses, counts, or categories.",
-  },
-];
+import AuthBarPage from "./_components/auth_bar_page";
+
 type HeaderProps = {
   navMenu: {
     title: string;
@@ -110,24 +26,7 @@ export default function Header3({navMenu}: HeaderProps) {
         <div className="lg:hidden  h-auto min-h-[40px] flex items-center">
           {/* <MobileSidebar />
 
-          <SidebarTrigger>
-            <Button variant="ghost" size="icon">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-6 w-6"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M4 6h16M4 12h8m-8 6h16"
-                />
-              </svg>
-            </Button>
-          </SidebarTrigger> */}
+          
           <MobileMenu  navMenu={navMenu}/>
         </div>
 
@@ -143,7 +42,8 @@ export default function Header3({navMenu}: HeaderProps) {
       </div>
 
       {/* right */}
-      <AuthBar/>            
+      <AuthBarPage/>    
+      </div>        
       </nav>
   );
 }

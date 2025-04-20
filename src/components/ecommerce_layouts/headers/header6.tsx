@@ -2,9 +2,9 @@ import { Input } from "@/components/ui/input"
 
 import * as React from "react";
 import Link from "next/link";
-import AuthBar from "./_components/auth_bar";
 import MobileMenu from "./_components/mobile_menu";
 import MenuSection4 from "./_components/menu_section4";
+import AuthBarPage from "./_components/auth_bar_page";
 const components: { title: string; href: string; description: string }[] = [
   {
     title: "Modal Window",
@@ -144,7 +144,7 @@ export default function Header6({navMenu}: HeaderProps) {
       </div>
 
       {/* Right Side - Button */}
-      <AuthBar />
+      <AuthBarPage />
     </nav>
   );
 }

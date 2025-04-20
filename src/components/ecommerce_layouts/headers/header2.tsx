@@ -1,8 +1,8 @@
 import * as React from "react"
 import Link from "next/link"
 import MenuSection from "./_components/menu_section"
-import AuthBar from "./_components/auth_bar"
 import MobileMenu from "./_components/mobile_menu"
+import AuthBarPage from "./_components/auth_bar_page"
 type HeaderProps = {
   navMenu: {
     title: string;
@@ -57,7 +57,7 @@ export default function Header2({navMenu}: HeaderProps) {
         </div>
       </div>
 
-      <AuthBar />
+      <AuthBarPage />
 
     </nav>
 

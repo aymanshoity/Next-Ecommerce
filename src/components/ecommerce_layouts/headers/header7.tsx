@@ -3,11 +3,9 @@ import { Search } from 'lucide-react';
 import * as React from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-
-// import { SubHeader2 } from './subheader2';
-import AuthBar from './_components/auth_bar';
 import MobileMenu from './_components/mobile_menu';
 import MenuSection3 from './_components/menu_section3';
+import AuthBarPage from './_components/auth_bar_page';
 type HeaderProps = {
   navMenu: {
     title: string;
@@ -50,7 +48,7 @@ export default  function Header7({navMenu}: HeaderProps) {
         </div>
 
         {/* Right Side - Button */}
-        <AuthBar/>
+        <AuthBarPage/>
       </div>
       {/* <SubHeader2 /> */}
       <MenuSection3 navMenu={navMenu}/>

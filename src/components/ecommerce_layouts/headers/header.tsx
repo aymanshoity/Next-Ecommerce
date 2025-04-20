@@ -1,10 +1,9 @@
 
 import Link from "next/link";
-
-import AuthBar from "./_components/auth_bar";
 import MenuSection from "./_components/menu_section";
 import MobileMenu from "./_components/mobile_menu";
 import MenuSectionSingle from "./_components/menu_section_single";
+import AuthBarPage from "./_components/auth_bar_page";
 
 
 type HeaderProps = {
@@ -59,7 +58,7 @@ export default async function Header1({navMenu}: HeaderProps) {
       <div className="flex lg:flex-1 h-full">
         <MenuSection navMenu={navMenu}/>
       </div>
-      <AuthBar />
+      <AuthBarPage />
 
 
     </nav>
