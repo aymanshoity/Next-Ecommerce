@@ -11,10 +11,13 @@ import {
    DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Heart, ShoppingCart, UserRound } from "lucide-react";
-import Cart1 from "../../cart/cart1";
+import userList from '../../../../../user.json'
+import { Cart } from "@/utils/components/component-list";
 
-async function AuthBarPage
-() {
+async function AuthBar() {
+   const email = 'john.doe@gmail.com'
+   const layout = userList[email]
+   const CartComponent = Cart[layout.cart];
    const supabase = await createClient();
 
    const {
@@ -26,8 +29,8 @@ async function AuthBarPage
          <div className="flex items-center ">
             <DropdownMenu>
                <DropdownMenuTrigger asChild>
-                  <Button className="cursor-pointer rounded-full" variant={'ghost'}><UserRound className="size-5"/></Button>
-                  
+                  <Button className="cursor-pointer rounded-full" variant={'ghost'}><UserRound className="size-5" /></Button>
+
                </DropdownMenuTrigger>
                <DropdownMenuContent className="w-20">
 
@@ -48,19 +51,13 @@ async function AuthBarPage
                   </DropdownMenuItem>
                </DropdownMenuContent>
             </DropdownMenu>
-            <Button  variant={'ghost'}  className="relative w-fit cursor-pointer rounded-full">
-               <Heart className="size-5 "/>
+            <Link href="/wishlist">
+            <Button variant={'ghost'} className="relative w-fit cursor-pointer rounded-full">
+               <Heart className="size-5 " />
                <span className="absolute -right-3 -top-2 flex size-4 items-center justify-center rounded-full  text-center text-[12px] font-bold ">3</span>
-            </Button >
-            <Link href="/cart">
-            <Button   variant={'ghost'} className="relative w-fit cursor-pointer rounded-full">
-               <ShoppingCart className="size-5"/>
-               <span className="absolute -right-3 -top-2 flex size-4 items-center justify-center rounded-full  text-center text-[12px] font-bold ">7</span>
-            </Button>
-            </Link>
+            </Button ></Link>
+            <CartComponent />
             
-           
-            {/* Hey, {user.email}! */}
 
          </div>
       ) : (
@@ -69,9 +66,9 @@ async function AuthBarPage
                <Link href="/sign-in">Sign in</Link>
             </Button>
 
-            {/* <Button asChild size="sm" variant={"default"}>
+            <Button asChild size="sm" variant={"default"}>
                <Link href="/sign-up">Sign up</Link>
-            </Button> */}
+            </Button>
          </div>
       );
    }
@@ -82,4 +79,4 @@ async function AuthBarPage
    )
 }
 
-export default AuthBarPage
+export default AuthBar

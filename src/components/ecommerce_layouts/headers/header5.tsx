@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import MenuSection2 from "./_components/menu_section2";
 import MobileMenu from "./_components/mobile_menu";
-import AuthBarPage from "./_components/auth_bar_page";
+import AuthBar from "./_components/auth_bar";
 type HeaderProps = {
   navMenu: {
     title: string;
@@ -44,7 +44,7 @@ export default async function Header5({navMenu}: HeaderProps) {
 
 
       {/* Right Side - Button */}
-      <AuthBarPage />
+      <AuthBar />
     </nav>
   );
 }

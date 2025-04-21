@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import MobileMenu from './_components/mobile_menu';
 import MenuSection3 from './_components/menu_section3';
-import AuthBarPage from './_components/auth_bar_page';
+import AuthBar from './_components/auth_bar';
 type HeaderProps = {
   navMenu: {
     title: string;
@@ -48,7 +48,7 @@ export default  function Header7({navMenu}: HeaderProps) {
         </div>
 
         {/* Right Side - Button */}
-        <AuthBarPage/>
+        <AuthBar/>
       </div>
       {/* <SubHeader2 /> */}
       <MenuSection3 navMenu={navMenu}/>

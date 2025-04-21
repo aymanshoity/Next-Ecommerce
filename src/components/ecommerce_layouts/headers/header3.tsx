@@ -2,7 +2,7 @@ import * as React from "react";
 import Link from "next/link";
 import MobileMenu from "./_components/mobile_menu";
 import MenuSection4 from "./_components/menu_section4";
-import AuthBarPage from "./_components/auth_bar_page";
+import AuthBar from "./_components/auth_bar";
 
 type HeaderProps = {
   navMenu: {
@@ -42,7 +42,7 @@ export default function Header3({navMenu}: HeaderProps) {
       </div>
 
       {/* right */}
-      <AuthBarPage/>    
+      <AuthBar/>    
       </div>        
       </nav>
   );

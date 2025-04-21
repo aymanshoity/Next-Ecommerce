@@ -3,13 +3,15 @@
      "header": "header1",
      "footer": "footer5",
      "shop": "shop1",
-     "product": "product2"
+     "product": "product2",
+     "cart":"cart_page"
    },
    "jane.smith@yahoo.com": {
      "header": "header1",
      "footer": "footer2",
      "shop": "shop2",
-     "product": "product1"
+     "product": "product1",
+     "cart":"cart_page"
    }
  }
  

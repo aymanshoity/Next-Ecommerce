@@ -1,3 +1,5 @@
+import CartDrawer from "@/components/ecommerce_layouts/cart/cart_drawer";
+import CartPage from "@/components/ecommerce_layouts/cart/cart_page";
 import Footer1 from "@/components/ecommerce_layouts/footers/footer1";
 import Footer2 from "@/components/ecommerce_layouts/footers/footer2";
 import Footer3 from "@/components/ecommerce_layouts/footers/footer3";
@@ -61,6 +63,7 @@ export const Shops={
    shop2: Shop2,
   
 }
+
 export const ProductPages={
    product1: BasicProductPage,
    product2: ClassicProductPage,
@@ -68,6 +71,11 @@ export const ProductPages={
    product4: SimpleProductPage,
    product5: TilesProductPage,
    
+}
+
+export const Cart={
+   cart_drawer:CartDrawer,
+   cart_page:CartPage,
 }
 
 export const Cards={

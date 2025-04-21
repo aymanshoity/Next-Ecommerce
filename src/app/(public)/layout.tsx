@@ -4,7 +4,7 @@ import { SidebarProvider, } from "@/components/ui/sidebar"
 import Header1 from '@/components/ecommerce_layouts/headers/header'
 import Footer1 from '@/components/ecommerce_layouts/footers/footer1'
 import userList from '../../../user.json'
-import { Headers,Footers } from '@/utils/components/component-list'
+import { Headers,Footers, } from '@/utils/components/component-list'
 
 const navMenu = [
   {
@@ -102,7 +102,7 @@ function PublicLayout({ children }: { children: ReactNode }) {
       <div className='w-full'>
 
         {/* <Header1 /> */}
-         <HeaderComponent navMenu={navMenu}/>
+         <HeaderComponent  navMenu={navMenu}/>
         <div className=' min-h-screen w-full'>
         
           {children}
