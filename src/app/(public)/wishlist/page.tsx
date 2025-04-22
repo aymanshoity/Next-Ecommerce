@@ -10,6 +10,7 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { Button } from '@/components/ui/button'
+import { Trash2 } from 'lucide-react'
 
 
 const invoices = [
@@ -61,32 +62,32 @@ const invoices = [
 
 function Wishlist() {
   return (
-    <div className='w-ful mt-24 flex flex-col items-center justify-center'>
- <Table  className='w-[85%] mx-auto border'>
-    <TableCaption>A list of your recent invoices.</TableCaption>
-    <TableHeader>
-       <TableRow>
-          <TableHead >Image</TableHead>
-          <TableHead>Product Name</TableHead>
-          <TableHead>Price</TableHead>
-          <TableHead className="text-right">Action</TableHead>
-       </TableRow>
-    </TableHeader>
-    <TableBody>
-       {invoices.map((invoice) => (
-          <TableRow key={invoice.invoice}>
-             <TableCell className="font-medium">{invoice.invoice}</TableCell>
-             <TableCell>{invoice.paymentStatus}</TableCell>
-             <TableCell>{invoice.paymentMethod}</TableCell>
-             <TableCell className="text-right">
-                <Button variant={"ghost"} className="cursor-pointer rounded-full">Remove</Button>
-             </TableCell>
-          </TableRow>
-       ))}
-    </TableBody>
-   
- </Table>
-    </div>
+   <div className='w-[85%] mx-auto mt-24'>
+   <h1 className='text-2xl text-center font-semibold mb-10'>My Favorites</h1>
+   <Table >
+            <TableHeader>
+               <TableRow>
+                  <TableHead className="text-center">Item</TableHead>
+                  <TableHead className="text-center">Price</TableHead>
+                  <TableHead className="text-center">Status</TableHead>
+                  <TableHead className="text-center">Action</TableHead>
+               </TableRow>
+            </TableHeader>
+            <TableBody className='text-center'>
+               {invoices.map((invoice, idx) => (
+                  <TableRow key={invoice.invoice}>
+                     <TableCell>{invoice.invoice}</TableCell>
+                     <TableCell>{invoice.totalAmount}</TableCell>
+                     <TableCell>{invoice.paymentStatus}</TableCell>
+                     <TableCell className="text-center  mx-auto cursor-pointer flex gap-5">
+                         <h1>Add to Cart</h1><Trash2 className='text-red-600 size-[16px]  mx-auto' />
+                     </TableCell>
+                  </TableRow>
+               ))}
+            </TableBody>
+
+         </Table>
+</div>
    
   )
 }
