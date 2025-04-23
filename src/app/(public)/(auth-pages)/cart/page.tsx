@@ -11,7 +11,7 @@ import {
    TableRow,
 } from "@/components/ui/table"
 import { Button } from '@/components/ui/button'
-import { Minus, Plus, Trash2, X } from 'lucide-react'
+import { ArrowLeft, Minus, Plus, Trash2, X } from 'lucide-react'
 import { Input } from 'antd'
 
 // You can load this from props or server in real apps
@@ -63,7 +63,10 @@ function CartPage() {
 
    return (
       <div className='w-[85%] mx-auto '>
-         <h1 className='text-2xl text-center font-semibold mb-10'>My Shopping Cart</h1>
+         <div className='flex items-center justify-between '>
+            <h1 className='text-2xl  font-semibold mb-10'>My Shopping Cart</h1>
+            <Button variant={"outline"} className='cursor-pointer'><ArrowLeft /> Continue Shopping</Button>
+         </div>
          <div className=' flex  lg:flex-row flex-col  gap-5 items-start justify-between'>
             <div className='lg:w-[70%]  border'>
                <Table >
