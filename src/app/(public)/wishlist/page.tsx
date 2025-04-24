@@ -63,7 +63,7 @@ const invoices = [
 function Wishlist() {
   return (
    <div className='w-[85%] mx-auto mt-24'>
-   <h1 className='text-2xl text-center font-semibold mb-10'>My Favorites</h1>
+   <h1 className='text-2xl  font-semibold mb-10'>My Favorites</h1>
    <Table >
             <TableHeader>
                <TableRow>

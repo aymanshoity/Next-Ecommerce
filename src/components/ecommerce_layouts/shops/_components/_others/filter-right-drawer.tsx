@@ -109,7 +109,7 @@ const colors = [
 ];
 import { Button } from "@/components/ui/button"
 import CategoryBox from './category-box';
-function Filter() {
+function FilterRightDrawer() {
    const [categories, setCategories] = useState('')
    const [size, setSize] = useState('')
    const [color, setColor] = useState('')
@@ -122,16 +122,22 @@ function Filter() {
          <SheetContent className='overflow-y-auto'>
             <SheetHeader>
                <SheetTitle className='font-bold text-xl'>Filter By</SheetTitle>
-               <SheetDescription>
-                  <div className='grid grid-cols-2  '>
+               <SheetDescription asChild>
+                  <div>
+                  <div className='grid grid-cols-2' >
 
-                     <div className='my-5'>
+                     <div className='my-5' >
 
                         <h1 className='font-bold text-sm  my-3 '>CATEGORIES</h1>
 
                         {
                            lifestyleCategories.map((category, index) => {
-                              return <p onClick={() => setCategories(category?.value)} className={`my-2 w-fit cursor-pointer hover:text-red-600 ${categories === category?.value && 'text-red-600 '}`} key={index}>{category?.label}</p>
+                              return <p onClick={() => setCategories(category?.value)} 
+                              className={`my-2 w-fit cursor-pointer hover:text-red-600 ${categories === category?.value
+                                  && 'text-red-600 '}`}
+                                   key={index}>
+                                    {category?.label}
+                                 </p>
                            })
                         }
 
@@ -172,9 +178,7 @@ function Filter() {
 
                      <div>
                         <h1 className='font-semibold text-sm  my-5 '>PRICE RANGE</h1>
-                        {/* <Slider
-trackStyle={[{ background: "#000000", height: '1px' }]}
-range={{ draggableTrack: true }} defaultValue={[20, 50]} /> */}
+                        
 
 
                      </div>
@@ -183,6 +187,7 @@ range={{ draggableTrack: true }} defaultValue={[20, 50]} /> */}
                         <Button className='mt-5 w-full' variant={'default'}>Filter</Button>
                         <Button className=' w-full' variant={'outline'}>Reset</Button>
                      </div>
+                  </div>
                   </div>
                </SheetDescription>
             </SheetHeader>
@@ -197,4 +202,4 @@ range={{ draggableTrack: true }} defaultValue={[20, 50]} /> */}
    )
 }
 
-export default Filter
+export default FilterRightDrawer

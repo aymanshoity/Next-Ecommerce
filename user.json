@@ -1,17 +1,22 @@
+
+
 {
    "john.doe@gmail.com": {
      "header": "header1",
      "footer": "footer5",
      "shop": "shop1",
+     "filter":"filter_drawer",
      "product": "product2",
      "cart":"cart_page"
    },
    "jane.smith@yahoo.com": {
      "header": "header1",
-     "footer": "footer2",
+     "footer": "footer_dropdown",
      "shop": "shop2",
+     "filter":"filter2",
      "product": "product1",
      "cart":"cart_page"
+     
    }
  }
  

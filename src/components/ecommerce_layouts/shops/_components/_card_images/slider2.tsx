@@ -13,6 +13,7 @@ interface ProductProps {
 
 function ImageSlider({ item }: ProductProps) {
   const [currentSlider, setCurrentSlider] = useState(0);
+  const [arrowOpacity, setArrowOpacity] = useState(0);
   const sliderImages = [item.image, item.hoveredImage];
 
   const prevSlider = () => {
@@ -30,25 +31,27 @@ function ImageSlider({ item }: ProductProps) {
   return (
     <div className="relative mx-auto w-full max-w-[800px]">
       {/* Left Arrow */}
-      <Button
+      <Button onMouseEnter={()=>setArrowOpacity(100)} onMouseLeave={()=>setArrowOpacity(0)}
         variant="ghost"
         onClick={prevSlider}
-        className="absolute left-2 top-1/2 -translate-y-1/2 z-20 bg-white  p-2  shadow-md"
+        style={{ opacity: arrowOpacity }}
+        className={`absolute left-2 top-1/2 -translate-y-1/2 z-20   p-2 bg-white  transition-opacity duration-300`}
       >
-        <ChevronLeft className="text-black/50" />
+        <ChevronLeft className="text-black/50 " />
       </Button>
 
       {/* Right Arrow */}
-      <Button
+      <Button onMouseEnter={()=>setArrowOpacity(100)} onMouseLeave={()=>setArrowOpacity(0)}
         variant="ghost"
         onClick={nextSlider}
-        className="absolute right-2 top-1/2 -translate-y-1/2 z-20 bg-white p-2  shadow-md"
+        style={{ opacity: arrowOpacity }}
+        className={`absolute right-2 top-1/2 -translate-y-1/2 z-20  p-2  bg-white cursor-pointer  transition-opacity duration-300`}
       >
-        <ChevronRight className="text-black/50" />
+        <ChevronRight className="text-black/50 " />
       </Button>
 
        {/* Image Container */}
-       <div className="overflow-hidden border rounded-lg aspect-[2/3]">
+       <div onMouseEnter={()=>setArrowOpacity(100)} onMouseLeave={()=>setArrowOpacity(0)} className="overflow-hidden border  aspect-[2/3]">
         <div
           className="flex w-full h-full transition-transform duration-500 ease-in-out"
           style={{ transform: `translateX(-${currentSlider * 100}%)` }}
@@ -56,7 +59,7 @@ function ImageSlider({ item }: ProductProps) {
           {sliderImages.map((slide, index) => (
             <div
               key={index}
-              className="relative w-full flex-shrink-0 aspect-[2/3]"
+              className="relative w-full flex-shrink-0 aspect-[3/4]"
             >
               <Image
                 src={slide}

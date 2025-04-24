@@ -27,14 +27,14 @@ import CardImage2 from "@/components/ecommerce_layouts/shops/_components/_card_i
 import CardImage3 from "@/components/ecommerce_layouts/shops/_components/_card_images/card_image3_zoom";
 import CardImage4 from "@/components/ecommerce_layouts/shops/_components/_card_images/card_image4_hover_flip";
 import CardImage5 from "@/components/ecommerce_layouts/shops/_components/_card_images/card_image5_hover_scale";
-import Filter from "@/components/ecommerce_layouts/shops/_components/_others/filter";
 import FilterDropdown from "@/components/ecommerce_layouts/shops/_components/_others/filter-dropdown";
+import FilterRightDrawer from "@/components/ecommerce_layouts/shops/_components/_others/filter-right-drawer";
 import FilterSideBar2 from "@/components/ecommerce_layouts/shops/_components/_others/filter-sidebar2";
 import BasicCard from "@/components/ecommerce_layouts/shops/_components/basic-card";
 import SliderCard from "@/components/ecommerce_layouts/shops/_components/slider-card";
 import Shop2 from "@/components/ecommerce_layouts/shops/shop_with_sidebar";
 import Shop1 from "@/components/ecommerce_layouts/shops/shop_without_sidebar";
-
+import type { FC } from "react"
 export const Headers={
    header1: Header1,
    header2: Header2,
@@ -63,6 +63,11 @@ export const Shops={
    shop2: Shop2,
   
 }
+export const ShopPageFilters={
+   filter_sidebar: FilterSideBar2,
+   filter_dropdown: FilterDropdown,
+   filter_drawer: FilterRightDrawer,
+} 
 
 export const ProductPages={
    product1: BasicProductPage,
@@ -97,8 +102,14 @@ export const CardDescription={
    
 }
 
-export const filter={
-   filter1: FilterSideBar2,
-   filter2: FilterDropdown,
-   filter3: Filter,
-} 
+
+
+export type HeaderKey = keyof typeof Headers; 
+export type FooterKey = keyof typeof Footers; 
+export type ShopKey = keyof typeof Shops; 
+export type ProductPagesKey = keyof typeof ProductPages; 
+export type CartKey = keyof typeof Cart; 
+export type CardsKey = keyof typeof Cards; 
+ export type ShopPageFilterkey = keyof typeof ShopPageFilters; 
+export type CardDescriptionKey = keyof typeof CardDescription; 
+export type CardTypeKey = keyof typeof CardType; 

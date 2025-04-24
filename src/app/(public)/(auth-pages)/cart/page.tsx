@@ -13,6 +13,7 @@ import {
 import { Button } from '@/components/ui/button'
 import { ArrowLeft, Minus, Plus, Trash2, X } from 'lucide-react'
 import { Input } from 'antd'
+import Link from 'next/link'
 
 // You can load this from props or server in real apps
 const initialInvoices = [
@@ -65,7 +66,10 @@ function CartPage() {
       <div className='w-[85%] mx-auto '>
          <div className='flex items-center justify-between '>
             <h1 className='text-2xl  font-semibold mb-10'>My Shopping Cart</h1>
-            <Button variant={"outline"} className='cursor-pointer'><ArrowLeft /> Continue Shopping</Button>
+            <Link href='/shop'>
+               <Button variant={"outline"} className='cursor-pointer'><ArrowLeft /> Continue Shopping</Button>
+            </Link>
+
          </div>
          <div className=' flex  lg:flex-row flex-col  gap-5 items-start justify-between'>
             <div className='lg:w-[70%]  border'>
@@ -110,7 +114,7 @@ function CartPage() {
                   </TableFooter>
                </Table>
             </div>
-            <div className='lg:w-[30%]  flex flex-col p-5 gap-5 border'>
+            <div className='lg:w-[30%]  flex flex-col p-5 gap-5 border  shadow-md'>
                <h1 className='font-semibold text-xl'>Order Summary</h1>
                <div className='flex gap-5'>
                   <Input />
@@ -124,7 +128,9 @@ function CartPage() {
                <div className='flex justify-between'><h1>Discounted Amount</h1><h1>2100 BDT</h1></div>
                <hr />
                <div className='flex justify-between font-bold'><h1>Total Amount</h1><h1>2100 BDT</h1></div>
+               <Link href={`/cart/${1}`}>
                <Button variant={"default"} className='w-full cursor-pointer'>Checkout</Button>
+               </Link>
             </div>
          </div>
       </div>
