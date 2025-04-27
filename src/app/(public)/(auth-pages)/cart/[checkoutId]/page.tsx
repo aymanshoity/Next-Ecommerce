@@ -73,7 +73,9 @@ function CartCheckout({ }: Props) {
                   <div className='grid lg:grid-cols-2 grid-cols-1 gap-5 mt-5'>
                      {
                         [1, 2, 3].map((item, idx) => (
-                           <div key={idx} onClick={() => setBorderColor('border-amber-700')} className={`h-32 border rounded-md p-5 cursor-pointer ${borderColor}`}>
+                           <div key={idx} onClick={() => setItemIndex(idx)} className={`h-32
+                            border rounded-md p-5 cursor-pointer ${ itemIndex===idx? 'border-red-600':
+                              'border-gray-300'}`}>
                               <h1 className='text-sm mb-3'>Email: </h1>
 
                            </div>
