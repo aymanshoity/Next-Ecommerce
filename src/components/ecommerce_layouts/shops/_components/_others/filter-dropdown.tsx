@@ -125,13 +125,9 @@ function FilterDropdown() {
       return () => document.removeEventListener("click", handleClickOutside);
    }, [isOpen])
    return (
-      <div className='relative  w-full my-5'>
+      <div className='relative  w-full my-5 '>
 
-         {/* <div className='flex justify-end  w-fit '>
-            <Button onClick={() => setIsOpen(true)} className="cursor-pointer" variant={"outline"}><SlidersHorizontal />
-            </Button>
-         </div> */}
-         <div onClick={() => setIsOpen(true)} className="flex justify-end cursor-pointer items-center">
+         <div onClick={() => setIsOpen(true)} className="flex justify-end cursor-pointer items-center ">
             <SlidersHorizontal className='mr-3'/> Filter
 
          </div>

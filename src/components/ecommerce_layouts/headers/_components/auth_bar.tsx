@@ -37,7 +37,7 @@ async function AuthBar() {
                   <DropdownMenuGroup>
                      <DropdownMenuItem>
                         <Button variant={"ghost"}>
-                           Profile
+                           <Link href="/customer_dashboard">Dashboard</Link>
                         </Button>
                      </DropdownMenuItem>
                   </DropdownMenuGroup>

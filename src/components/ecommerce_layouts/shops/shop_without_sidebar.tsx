@@ -1,73 +1,6 @@
 "use client"
 import React, { useState } from 'react'
-// import CategoryBox from './_components/_others/category-box';
-import CategoryTree from './_components/_others/category-tree';
-import { Button } from '@/components/ui/button';
-import TabBar from './_components/_others/tabbar';
-import Filter from './_components/_others/filter';
-import FilterTop from './_components/_others/filter-top';
 import SliderCard from './_components/slider-card';
-import FilterDropdown from './_components/_others/filter-dropdown';
-
-
-const treeData = [
-   {
-      key: 'parent 1',
-      value: 'parent 1',
-      title: 'parent 1',
-      children: [
-         {
-            key: 'parent 1-0',
-            value: 'parent 1-0',
-            title: 'parent 1-0',
-            children: [
-               {
-                  key: 'leaf1',
-                  value: 'leaf1',
-                  title: 'leaf1',
-               },
-               {
-                  key: 'leaf2',
-                  value: 'leaf2',
-                  title: 'leaf2',
-               },
-               {
-                  key: 'leaf3',
-                  value: 'leaf3',
-                  title: 'leaf3',
-               },
-               {
-                  key: 'leaf4',
-                  value: 'leaf4',
-                  title: 'leaf4',
-               },
-               {
-                  key: 'leaf5',
-                  value: 'leaf5',
-                  title: 'leaf5',
-               },
-               {
-                  key: 'leaf6',
-                  value: 'leaf6',
-                  title: 'leaf6',
-               },
-            ],
-         },
-         {
-            key: 'parent 1-1',
-            value: 'parent 1-1',
-            title: 'parent 1-1',
-            children: [
-               {
-                  key: 'leaf11',
-                  value: 'leaf11',
-                  title: <b style={{ color: '#08c' }}>leaf11</b>,
-               },
-            ],
-         },
-      ],
-   },
-];
 
 const products = [
    {
@@ -120,40 +53,20 @@ const products = [
       hoveredImage: "/product_image/model.png",
    },
 ];
-const categories = [
-   {
-      key: "everything",
-      value: "everything",
-      title: "everything",
-   },
-   {
-      key: "best selling",
-      value: "best selling",
-      title: "best selling",
-   },
-   {
-      key: "Top",
-      value: "Top",
-      title: "Top",
-   },
-];
+
       
 function Shop1() {
+   
  
    return (
-      <div className='bg-white my-10 px-8 lg:px-10'>
+      <div className='bg-white  px-8 lg:px-10  '>
         
-         <div className=' flex flex-row justify-end my-10'>
-            
-           <Filter/>
-            
-
-         </div>
          
-            <FilterDropdown/>
+         
+          
 
       
-         <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5'>
+         <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8'>
             {
                products.map(item => {
                   return <SliderCard key={item?.id} item={item} />

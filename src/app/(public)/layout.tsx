@@ -1,8 +1,6 @@
 
 import React from 'react'
 import { SidebarProvider, } from "@/components/ui/sidebar"
-import Header1 from '@/components/ecommerce_layouts/headers/header'
-import Footer1 from '@/components/ecommerce_layouts/footers/footer1'
 import userList from '../../../user.json'
 import { Headers,Footers, } from '@/utils/components/component-list'
 
@@ -10,12 +8,14 @@ const navMenu = [
   {
     title: "Home",
     path: "/",
+    icon:'House',
     menuType: "none",
     children: [],
   },
   {
     title: "Shop",
     path: "/shop",
+    icon:'Store',
     menuType: "megaMenu",
     children: [
       {
@@ -55,6 +55,7 @@ const navMenu = [
   {
     title: "Categories",
     path: "/categories",
+    icon:'List',
     menuType: "simpleDropdown",
     children: [
       {
@@ -77,12 +78,14 @@ const navMenu = [
   {
     title: "Blog",
     path: "/blog",
+    icon:'FileText',
     menuType: "none",
     children: [],
   },
   {
     title: "Contact",
     path: "/contact",
+    icon:'Phone',
     menuType: "none",
     children: [],
   },
@@ -91,6 +94,7 @@ const navMenu = [
 
 
 import { ReactNode } from 'react';
+import BottomBar from '@/components/ecommerce_layouts/bottom_bar/bottom_bar';
 
 function PublicLayout({ children }: { children: ReactNode }) {
   const email= 'john.doe@gmail.com'
@@ -107,6 +111,7 @@ function PublicLayout({ children }: { children: ReactNode }) {
         
           {children}
         </div>
+        <BottomBar navMenu={navMenu}/>
         <FooterComponent/>
         {/* <Footer1 /> */}
 
