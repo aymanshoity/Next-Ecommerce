@@ -59,12 +59,8 @@ function Shop1() {
    
  
    return (
-      <div className='bg-white  px-8 lg:px-10  '>
-        
-         
-         
-          
-
+      <div className='bg-white  '>
+      
       
          <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8'>
             {

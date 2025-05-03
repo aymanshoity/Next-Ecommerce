@@ -53,7 +53,7 @@ async function AuthBar() {
                </DropdownMenuContent>
             </DropdownMenu>
             <Link href="/wishlist">
-               <Button variant={'ghost'} className="relative w-fit cursor-pointer rounded-full">
+               <Button variant={'ghost'} className="relative w-fit cursor-pointer rounded-full mr-0">
                   <Heart className="size-5 " />
                   <span className="absolute -right-3 -top-2 flex size-4 items-center justify-center rounded-full  text-center text-[12px] font-bold ">3</span>
                </Button ></Link>
@@ -62,9 +62,9 @@ async function AuthBar() {
 
          </div>
       ) : (
-         <div className="flex gap-3">
+         <div className="flex  gap-3">
 
-            <div className="flex gap-4">
+            <div className="hidden lg:flex items-center gap-4">
                <Link href="/sign-in">Sign in</Link>
                <Separator orientation="vertical"/>
                <Link href="/sign-up">Sign up</Link>
@@ -72,7 +72,7 @@ async function AuthBar() {
             <Link href="/wishlist">
                <Button variant={'ghost'} className="relative w-fit cursor-pointer rounded-full">
                   <Heart className="size-5 " />
-                  <span className="absolute -right-2 -top-2 flex size-4 items-center justify-center rounded-full  text-center text-[12px] font-bold ">3</span>
+                  <span className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full  text-center text-[12px] font-bold ">3</span>
                </Button ></Link>
             <CartComponent />
 

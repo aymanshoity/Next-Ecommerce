@@ -10,8 +10,8 @@ function Shop() {
   const ShopComponent = Shops[layout.shop];
   const ShopPageFilterComponent = ShopPageFilters[layout.filter]
   return (
-    <div className='mt-44'>
-
+    <div className='mt-24 px-8 lg:px-10  '>
+      <h1 className=' text-2xl  font-semibold mb-10'>Our Shop</h1>
       <div className=' px-8 lg:px-10 h-fit flex flex-row justify-end my-5'>
 
         <ShopPageFilterComponent />
