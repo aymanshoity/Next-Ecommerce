@@ -6,15 +6,22 @@ import React, { JSX, useState } from 'react'
 import * as lucideIcons from 'lucide-react';
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+// type BottomBarProps = {
+//   navMenu: {
+//     title: string;
+//     path: string;
+//     children: {
+//       title: string;
+//       path: string;
+//       children: any[]; // or same structure recursively if you want to be strict
+//     }[];
+//   }[];
+// };
+
 type BottomBarProps = {
   navMenu: {
     title: string;
     path: string;
-    children: {
-      title: string;
-      path: string;
-      children: any[]; // or same structure recursively if you want to be strict
-    }[];
   }[];
 };
 

@@ -37,7 +37,8 @@ function CustomerProfile() {
   // console.log(watch("example"))
   return (
     <div className='w-full'>
-      <form onSubmit={handleSubmit(onSubmit)} className='grid grid-cols-2 gap-5'>
+      <h1 className='text-center lg:hidden my-10 font-semibold text-2xl'> My Profile</h1>
+      <form onSubmit={handleSubmit(onSubmit)} className='grid lg:grid-cols-2 grid-cols-1 gap-5'>
         {/* register your input into the hook by invoking the "register" function */}
         <div className="grid w-full  items-center gap-4">
           <Label >User Name</Label>

@@ -4,7 +4,8 @@ type Props = {}
 
 function ReturnPolicy({}: Props) {
   return (
-    <div>
+    <div className='w-full'>
+      <h1 className='text-center lg:hidden my-10 font-semibold text-2xl'> Return Policy</h1>
       <p>
   Thank you for shopping with <strong>Anzara Bangladesh Limited</strong>, your trusted destination for exclusive bridal and party wears. We strive to provide you with the highest quality products and exceptional customer service. Please read our return policy carefully to ensure a smooth and satisfactory shopping experience.
 </p>

@@ -5,6 +5,7 @@ type Props = {}
 function TermsCondition({}: Props) {
   return (
     <div>
+      <h1 className='text-center lg:hidden my-10 font-semibold text-2xl'> Terms & Conditions</h1>
 
 <p>
   Welcome to <strong>Anzara Bangladesh Limited's</strong> e-commerce website. These Terms and Conditions govern your use of our website, including all transactions and interactions that occur on or through the website. By accessing or using our website, you agree to be bound by these Terms and Conditions. If you do not agree with any part of these Terms and Conditions, please refrain from using our website.
