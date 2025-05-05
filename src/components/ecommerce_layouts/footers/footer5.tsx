@@ -7,8 +7,13 @@ import Footer1 from './footer1';
 import Subscription from './_components/subscription';
 import FooterBanner from './_components/footer_banner';
 import NavItems from './_components/nav_items';
-
-const Footer5: React.FC = () => {
+type FooterProps = {
+  footerData: {
+    type: string;
+    [key: string]: any;
+  }[];
+};
+const Footer5: React.FC<FooterProps> = ({footerData}) => {
   return (
     <footer className=" pt-8">
       <FooterBanner />
@@ -16,10 +21,10 @@ const Footer5: React.FC = () => {
 
         <Subscription />
       </div>
-      <NavItems/>
+      <NavItems footerData={footerData}/>
       <hr />
       {/* Copyright */}
-      <Footer1 />
+      <Footer1 footerData={footerData}/>
     </footer>
   );
 };

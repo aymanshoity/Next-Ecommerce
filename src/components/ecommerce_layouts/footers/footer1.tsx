@@ -1,26 +1,19 @@
 import React from "react";
-
-const Footer1: React.FC = () => {
+import NavItemFlat from "./_components/nav_item_flat";
+import CopyRight from "./_components/copyright";
+type FooterProps = {
+  footerData: {
+    type: string;
+    [key: string]: any;
+  }[];
+};
+const Footer1: React.FC<FooterProps> = ({ footerData }) => {
   return (
-    <footer className="border text-gray-400  px-10">
+    <footer className="border text-gray-400  lg:px-10 px-8">
       {/* Copyright */}
-      <div className=" flex lg:flex-row flex-col-reverse items-center justify-center lg:justify-between text-sm gap-4  my-8 ">
-        <p className='text-center'>© {new Date().getFullYear()} Your Brand. All Rights Reserved.</p>
-        <div className="flex md:flex-row lg:gap-4 md:gap-5 flex-col items-center gap-5">
-          <a href="#" className="hover:text-white">
-            Privacy Policy
-          </a>
-          <a href="#" className="hover:text-white">
-            Help
-          </a>
-          <a href="#" className="hover:text-white">
-            FAQ&apos;s
-          </a>
-          <a href="#" className="hover:text-white">
-            Contact
-          </a>
-        </div>
-
+      <div className=" flex lg:flex-row flex-col items-center justify-center lg:justify-between text-sm gap-4  my-8 ">
+        <CopyRight footerData={footerData} />
+        <NavItemFlat footerData={footerData} />
       </div>
     </footer>
   );

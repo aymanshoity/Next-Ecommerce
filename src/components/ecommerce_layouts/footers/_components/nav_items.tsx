@@ -1,58 +1,52 @@
 import React from 'react'
+import Subscription2 from './subscription2';
+type FooterProps = {
+  footerData: {
+    type: string;
+    [key: string]: any;
+  }[];
+};
 
 
-
-function NavItems() {
+function NavItems({ footerData }: FooterProps) {
   return (
-   <div className='grid grid-cols-1 md:grid-cols-2 gap-5 lg:grid-cols-4 px-10 items-start'>
-   <div className="flex flex-col md:items-start items-center justify-center">
-     <h1 className="text-2xl font-bold">SAASEco</h1>
-     <p className="md:text-left text-center my-5">Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
-     <p>saasecommercerce@icthub.com</p>
-     <p>+8801874715232</p>
-   </div>
-   <div className="flex lg:gap-4 md:gap-5 flex-col md:items-start items-center gap-5">
-     <a href="#" className="">
-       Privacy Policy
-     </a>
-     <a href="#" className="">
-       Help
-     </a>
-     <a href="#" className="">
-       FAQ&apos;s
-     </a>
-     <a href="#" className="">
-       Contact
-     </a>
-   </div>
-   <div className="flex lg:gap-4 md:gap-5 flex-col md:items-start items-center gap-5">
-     <a href="#" className="">
-       Privacy Policy
-     </a>
-     <a href="#" className="">
-       Help
-     </a>
-     <a href="#" className="">
-       FAQ&apos;s
-     </a>
-     <a href="#" className="">
-       Contact
-     </a>
-   </div>
-   <div className="flex flex-col md:items-start items-center justify-center">
-     <h1 className="text-2xl ">Join Our List</h1>
-     <p className="md:text-left text-center my-5">Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
-     <div className="my-5 flex flex-row items-end justify-between lg:w-[70%]">
-       <div className="relative w-full flex-1">
-         <input className="peer h-[50px] border-b w-full  px-2 pt-4  focus:outline-none dark:bg-blue-500/20" type="text" id="navigate_ui_input_55" placeholder="" />
-         <label className="absolute left-2 top-0.5 text-xs  duration-300 peer-placeholder-shown:left-2 peer-placeholder-shown:top-[50%] peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-500 peer-focus:left-2 peer-focus:top-0.5 peer-focus:-translate-y-0 peer-focus:text-xs peer-focus:text-black" htmlFor="navigate_ui_input_55">
-           Enter Email
-         </label>
-       </div>
-       <button className="group relative z-10  p-2 overflow-hidden bg-black  text-white"><span className="absolute -inset-8 origin-left rotate-12 scale-x-0 transform bg-white transition-transform duration-700 group-hover:scale-x-100 group-hover:duration-300"></span><span className="absolute -inset-8 origin-left rotate-12 scale-x-0 transform bg-gray-700 transition-transform duration-500 group-hover:scale-x-100 group-hover:duration-700"></span><span className="absolute -inset-8 origin-left rotate-12 scale-x-0 transform  transition-transform duration-300 group-hover:scale-x-50 group-hover:duration-500"></span><span className="absolute z-10 text-center text-white opacity-0 duration-100 ease-out group-hover:opacity-100 group-hover:duration-700">Newsletter</span>Subscribe</button>
-     </div>
-   </div>
-   </div>
+    <div className='grid grid-cols-1 md:grid-cols-2 gap-5 lg:grid-cols-3 px-10 items-start my-14'>
+      <div className="flex flex-col md:items-start items-center justify-center">
+        {footerData.map((section, index) => (
+          <div key={index}>
+            {section.type === 'companyInfo' && (
+              <div className='flex flex-col md:items-start items-center gap-2 '>
+                <h1 className="text-2xl font-bold">{section.companyName}</h1>
+                <p className="md:text-left text-center">{section.address}</p>
+                <p>{section.email}</p>
+                <p>{section.phone}</p>
+              </div>
+            )}
+          </div>
+
+        )
+        )}
+
+      </div>
+      <div className="w-full mx-auto">
+        {footerData.map((section, index) => (
+          <div key={index}>
+            {section.type === 'pageRoutes' && (
+              <ul className="grid grid-cols-2 lg:grid-cols-3 md:justify-between justify-center md:items-start items-center   border mx-auto">
+                {section.routes.map((route: any, idx: number) => (
+                  <li className='mb-2' key={idx}>
+                    <a href={route.url}>{route.name}</a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+
+        )
+        )}
+      </div>
+      <Subscription2/>
+    </div>
   )
 }
 

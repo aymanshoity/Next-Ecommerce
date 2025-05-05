@@ -91,6 +91,48 @@ const navMenu = [
   },
 ];
 
+const footerData = [
+  {
+    type: "socialLinks",
+    links: [
+      { name: "Facebook", url: "https://facebook.com/yourcompany" },
+      { name: "Youtube", url: "https://youtube.com/yourcompany" },
+      { name: "Instagram", url: "https://instagram.com/yourcompany" },
+      { name: "Linkedin", url: "https://linkedin.com/company/yourcompany" },
+    ],
+  },
+  {
+    type: "pageRoutes",
+    routes: [
+      { name: "Home", url: "/" },
+      { name: "About Us", url: "/about" },
+      { name: "Services", url: "/services" },
+      { name: "Blog", url: "/blog" },
+      { name: "Privacy Policy", url: "/privacy-policy" },
+      { name: "Help", url: "/help" },
+      { name: "FAQ's", url: "/faqs" },
+      { name: "Contact", url: "/contact" },
+    ],
+  },
+  {
+    type: "subscription",
+    placeholder: "Enter your email",
+    buttonText: "Subscribe",
+    actionUrl: "/subscribe", // endpoint where the form submits
+  },
+  {
+    type: "companyInfo",
+    companyName: "YourCompany Inc.",
+    address: "123 Main Street, City, Country",
+    email: "info@yourcompany.com",
+    phone: "+1 (123) 456-7890",
+  },
+  {
+    type: "text",
+    content: `© ${new Date().getFullYear()} YourCompany Inc. All rights reserved`,
+  },
+];
+
 
 
 import { ReactNode } from 'react';
@@ -112,7 +154,7 @@ function PublicLayout({ children }: { children: ReactNode }) {
           {children}
         </div>
         <BottomBar navMenu={navMenu}/>
-        <FooterComponent/>
+        <FooterComponent footerData={footerData}/>
         {/* <Footer1 /> */}
 
       </div>
