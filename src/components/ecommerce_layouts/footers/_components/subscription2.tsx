@@ -15,13 +15,13 @@ function Subscription2() {
    } = useForm<Inputs>()
    const onSubmit: SubmitHandler<Inputs> = (data) => console.log(data)
    return (
-      <div className=" flex flex-col md:items-start items-center justify-center">
+      <div className="w-full flex flex-col md:items-start gap-3 items-center justify-center">
          <h1 className="text-2xl ">Join Our List</h1>
-         <p className="md:text-left text-center my-5">Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
-         <div className=" flex flex-row items-end justify-between w-full">
-            <form onSubmit={handleSubmit(onSubmit)}>
+         <p className="md:text-left text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+         <div className='w-full'>
+            <form onSubmit={handleSubmit(onSubmit)} className="w-full flex flex-row items-end justify-between">
                <div className="relative w-full flex-1">
-                  <input type="text" {...register("email", { required: true })} className="peer h-[50px] border-b w-full  px-2 pt-4  focus:outline-none dark:bg-blue-500/20" type="text" id="navigate_ui_input_55" placeholder="" />
+                  <input type="text" {...register("email", { required: true })} className="peer h-[50px] border-b w-full  px-2 pt-4  focus:outline-none dark:bg-blue-500/20"  id="navigate_ui_input_55" placeholder="" />
                   <label className="absolute left-2 top-0.5 text-xs  duration-300 peer-placeholder-shown:left-2 peer-placeholder-shown:top-[50%] peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-500 peer-focus:left-2 peer-focus:top-0.5 peer-focus:-translate-y-0 peer-focus:text-xs peer-focus:text-black" htmlFor="navigate_ui_input_55">
                      Enter Email
                   </label>

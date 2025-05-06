@@ -23,7 +23,7 @@ const Footer3: React.FC<FooterProps> = ({ footerData }) => {
       </div>
       <hr />
       {/* Copyright */}
-      <div className="w-full px-10 mt-8 flex lg:flex-row flex-col-reverse items-center justify-center lg:justify-between text-sm   gap-5 ">
+      <div className="w-full text-gray-400 px-10 mt-8 flex xl:flex-row flex-col-reverse items-center justify-center lg:justify-between text-sm   gap-5 ">
         <CopyRight footerData={footerData} />
         <NavItemFlat footerData={footerData} />
         <Socials footerData={footerData} />

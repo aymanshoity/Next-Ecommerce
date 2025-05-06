@@ -3,7 +3,7 @@ import { Linkedin } from 'lucide-react';
 import { Youtube } from 'lucide-react';
 import React from "react";
 import Footer1 from './footer1';
-import NavItems from './_components/nav_items';
+import NavItemsSubscription from './_components/nav_items_subscription';
 type FooterProps = {
   footerData: {
     type: string;
@@ -12,9 +12,9 @@ type FooterProps = {
 };
 const Footer4: React.FC<FooterProps> = ({footerData}) => {
   return (
-    <footer className=" pt-8 lg:mb-0 md:mb-[64px]">
+    <footer className=" pt-8 ">
       <hr />
-      <NavItems footerData={footerData}/>
+      <NavItemsSubscription footerData={footerData}/>
       <hr />
       {/* Copyright */}
       <Footer1 footerData={footerData}/>

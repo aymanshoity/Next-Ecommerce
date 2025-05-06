@@ -16,8 +16,8 @@ function Subscription() {
       } = useForm<Inputs>()
       const onSubmit: SubmitHandler<Inputs> = (data) => console.log(data)
    return (
-      <div className="my-10 flex flex-row items-end justify-between  lg:w-[600px] mx-auto ">
-         <form onSubmit={handleSubmit(onSubmit)}>
+      <div className="my-10  mx-auto flex flex-col items-center justify-center gap-5 lg:gap-0">
+         <form onSubmit={handleSubmit(onSubmit)} className='flex flex-row items-end justify-between  lg:w-[600px]'>
          <div className="relative w-full flex-1">
             <input type="text" className="peer h-[50px] border-b w-full  px-2 pt-4  focus:outline-none dark:bg-blue-500/20" type="text" id="navigate_ui_input_55" placeholder="" />
             <label className="absolute left-2 top-0.5 text-xs  duration-300 peer-placeholder-shown:left-2 peer-placeholder-shown:top-[50%] peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-500 peer-focus:left-2 peer-focus:top-0.5 peer-focus:-translate-y-0 peer-focus:text-xs peer-focus:text-black" htmlFor="navigate_ui_input_55">

@@ -1,5 +1,6 @@
 import React from 'react'
 import Subscription2 from './subscription2';
+import Socials from './socials';
 type FooterProps = {
   footerData: {
     type: string;
@@ -10,12 +11,13 @@ type FooterProps = {
 
 function NavItems({ footerData }: FooterProps) {
   return (
-    <div className='grid grid-cols-1 md:grid-cols-2 gap-5 lg:grid-cols-3 px-10 items-start my-14'>
-      <div className="flex flex-col md:items-start items-center justify-center">
+    <div className='grid grid-cols-1  gap-8 lg:grid-cols-4  px-10 items-start my-14'>
+      <div className="flex-1  w-full flex flex-col  gap-2  lg:items-start  lg:justify-between  items-center justify-center">
+        <div>
         {footerData.map((section, index) => (
-          <div key={index}>
+          <div className="" key={index}>
             {section.type === 'companyInfo' && (
-              <div className='flex flex-col md:items-start items-center gap-2 '>
+              <div className='flex flex-col lg:items-start items-center gap-2 '>
                 <h1 className="text-2xl font-bold">{section.companyName}</h1>
                 <p className="md:text-left text-center">{section.address}</p>
                 <p>{section.email}</p>
@@ -26,16 +28,18 @@ function NavItems({ footerData }: FooterProps) {
 
         )
         )}
-
+        </div>
+        <Socials footerData={footerData} />
       </div>
-      <div className="w-full mx-auto">
+      
+      <div className="w-full lg:text-md text-sm mx-auto col-span-1 lg:col-span-3">
         {footerData.map((section, index) => (
           <div key={index}>
             {section.type === 'pageRoutes' && (
-              <ul className="grid grid-cols-2 lg:grid-cols-3 md:justify-between justify-center md:items-start items-center   border mx-auto">
+              <ul className="grid grid-cols-2 md:grid-cols-3    mx-auto">
                 {section.routes.map((route: any, idx: number) => (
-                  <li className='mb-2' key={idx}>
-                    <a href={route.url}>{route.name}</a>
+                  <li className='flex flex-col   items-center justify-center lg:items-start mb-2' key={idx}>
+                    <a className='md:text-left text-center' href={route.url}>{route.name}</a>
                   </li>
                 ))}
               </ul>
@@ -45,7 +49,9 @@ function NavItems({ footerData }: FooterProps) {
         )
         )}
       </div>
-      <Subscription2/>
+
+      
+     
     </div>
   )
 }

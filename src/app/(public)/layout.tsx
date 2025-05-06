@@ -153,9 +153,9 @@ function PublicLayout({ children }: { children: ReactNode }) {
         
           {children}
         </div>
-        <BottomBar navMenu={navMenu}/>
+        
         <FooterComponent footerData={footerData}/>
-        {/* <Footer1 /> */}
+        <BottomBar navMenu={navMenu}/>
 
       </div>
     </SidebarProvider>

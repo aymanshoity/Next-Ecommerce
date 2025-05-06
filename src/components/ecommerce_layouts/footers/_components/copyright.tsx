@@ -8,11 +8,11 @@ type FooterProps = {
 };
 function CopyRight({ footerData }: FooterProps) {
    return (
-      <div>
+      <div className='lg:mb-0  mb-[64px]'>
          {footerData.map((section, index) => (
-            <div key={index}>
+            <div  key={index}>
                {section.type === 'text' && (
-                  <p>{section.content}</p>
+                  <p className='lg:text-left text-center'>{section.content}</p>
                )}
             </div>
 
