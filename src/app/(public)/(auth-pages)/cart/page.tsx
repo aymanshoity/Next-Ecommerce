@@ -16,6 +16,7 @@ import { ArrowLeft, Minus, Plus, Trash2, X } from 'lucide-react'
 import { Input } from 'antd'
 import Link from 'next/link'
 import Image from 'next/image'
+import { useCartStore } from '@/store/cart_store';
 
 // You can load this from props or server in real apps
 const initialInvoices = [
@@ -64,6 +65,15 @@ function CartPage() {
       }, 0)
    }
 
+   const cart=useCartStore((state)=>state.cart)
+   const increment=useCartStore((state)=>state.incrementCartItem)
+   const decrement=useCartStore((state)=>state.decrementCartItem)
+   const removeItem=useCartStore((state)=>state.removeFromCart)
+   const getTotalPrice=useCartStore((state)=>state.getTotalPrice)
+   const countTotal=getTotalPrice()
+   console.log(cart,countTotal)
+
+
    return (
       <div className='w-[85%] mx-auto my-24'>
          <div className='flex md:flex-row flex-col md:items-start  justify-between '>
@@ -87,7 +97,30 @@ function CartPage() {
                      </TableRow>
                   </TableHeader>
                   <TableBody className='text-center'>
-                     {invoices.map((invoice, idx) => (
+                     {cart.map((invoice, idx) => (
+                        <TableRow key={invoice.name}>
+                           <TableCell>{invoice.name}</TableCell>
+                           <TableCell>{invoice.price}</TableCell>
+                           <TableCell>
+                              <>
+                              <div className='flex items-center gap-3 justify-center'>
+                                 <Button variant="ghost" onClick={() => decrement(invoice?.id)}>
+                                    <Minus />
+                                 </Button>
+                                 <span>{invoice.quantity}</span>
+                                 <Button variant="ghost" onClick={() => increment(invoice?.id)}>
+                                    <Plus />
+                                 </Button>
+                              </div>
+                              </>
+                           </TableCell>
+                           <TableCell>{invoice.quantity*invoice.price}</TableCell>
+                           <TableCell className="text-center  mx-auto cursor-pointer ">
+                              <Trash2 onClick={()=>removeItem(invoice.id)} className='text-red-600 size-[16px]  mx-auto' />
+                           </TableCell>
+                        </TableRow>
+                     ))}
+                     {/* {cart.map((invoice, idx) => (
                         <TableRow key={invoice.invoice}>
                            <TableCell>{invoice.invoice}</TableCell>
                            <TableCell>{invoice.totalAmount}</TableCell>
@@ -107,12 +140,12 @@ function CartPage() {
                               <Trash2 className='text-red-600 size-[16px]  mx-auto' />
                            </TableCell>
                         </TableRow>
-                     ))}
+                     ))} */}
                   </TableBody>
                   <TableFooter>
                      <TableRow>
                         <TableCell className="text-center" colSpan={3}>Total</TableCell>
-                        <TableCell className="text-center">${getTotal().toFixed(2)}</TableCell>
+                        <TableCell className="text-center">${countTotal}</TableCell>
                      </TableRow>
                   </TableFooter>
                </Table>
