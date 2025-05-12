@@ -75,7 +75,7 @@ type Inputs = {
    paymentMethod: number;
 };
 
-function CartCheckout({ }: Props) {
+function CartCheckout() {
    const [itemIndex, setItemIndex] = useState(0);
    // const selectedShippingMethod = watch("shippingMethod");
    const form = useForm<Inputs>({
