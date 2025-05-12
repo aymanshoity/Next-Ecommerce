@@ -114,6 +114,6 @@ export type ShopKey = keyof typeof Shops;
 export type ProductPagesKey = keyof typeof ProductPages; 
 export type CartKey = keyof typeof Cart; 
 export type CardsKey = keyof typeof Cards; 
- export type ShopPageFilterkey = keyof typeof ShopPageFilters; 
+export type ShopPageFilterKey = keyof typeof ShopPageFilters; 
 export type CardDescriptionKey = keyof typeof CardDescription; 
 export type CardTypeKey = keyof typeof CardType; 

@@ -2,7 +2,7 @@
 import React from 'react'
 import { SidebarProvider, } from "@/components/ui/sidebar"
 import userList from '../../../user.json'
-import { Headers,Footers, } from '@/utils/components/component-list'
+import { Headers,Footers,HeaderKey, FooterKey} from '@/utils/components/component-list'
 
 const navMenu = [
   {
@@ -141,8 +141,8 @@ import BottomBar from '@/components/ecommerce_layouts/bottom_bar/bottom_bar';
 function PublicLayout({ children }: { children: ReactNode }) {
   const email= 'john.doe@gmail.com'
   const layout=userList[email]
-  const HeaderComponent=Headers[layout.header];
-  const FooterComponent=Footers[layout.footer];
+  const HeaderComponent=Headers[layout.header as HeaderKey];
+  const FooterComponent=Footers[layout.footer as FooterKey];
   return (
     <SidebarProvider defaultOpen={false} >
       <div className='w-full'>

@@ -12,13 +12,13 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Heart, ShoppingCart, UserRound } from "lucide-react";
 import userList from '../../../../../user.json'
-import { Cart } from "@/utils/components/component-list";
+import { Cart ,CartKey} from "@/utils/components/component-list";
 import { Separator } from "@/components/ui/separator";
 
 async function AuthBar() {
    const email = 'john.doe@gmail.com'
    const layout = userList[email]
-   const CartComponent = Cart[layout.cart];
+   const CartComponent = Cart[layout.cart as CartKey];
    const supabase = await createClient();
 
    const {

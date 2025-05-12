@@ -1,4 +1,4 @@
-import { Shops, ShopPageFilters } from '@/utils/components/component-list'
+import { Shops, ShopPageFilters,ShopKey,ShopPageFilterKey } from '@/utils/components/component-list'
 import userList from '../../../../user.json'
 import React from 'react'
 
@@ -7,8 +7,8 @@ import React from 'react'
 function Shop() {
   const email = 'john.doe@gmail.com'
   const layout = userList[email]
-  const ShopComponent = Shops[layout.shop];
-  const ShopPageFilterComponent = ShopPageFilters[layout.filter]
+  const ShopComponent = Shops[layout.shop as ShopKey];
+  const ShopPageFilterComponent = ShopPageFilters[layout.filter as ShopPageFilterKey];
   return (
     <div className='mt-24 px-8 lg:px-10  '>
       <h1 className=' text-2xl  font-semibold mb-10'>Our Shop</h1>
