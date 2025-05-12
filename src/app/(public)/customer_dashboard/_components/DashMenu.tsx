@@ -34,7 +34,7 @@ export default function DashMenu() {
         )}
       >
         {navItems.map((item) => {
-          const Icon = lucideIcons[item.icon as keyof typeof lucideIcons];
+          const icon = lucideIcons[item.icon as keyof typeof lucideIcons];
           return (
             <button
               key={item.title}
@@ -42,7 +42,7 @@ export default function DashMenu() {
               onClick={() => handleNavigation(item.path)}
               className="w-16 h-16 flex flex-col items-center justify-center shadow-2xl text-gray-500 bg-white rounded-full border border-gray-200 dark:border-gray-600 hover:text-gray-900 dark:hover:text-white dark:text-gray-400 hover:bg-gray-50 dark:bg-gray-700 dark:hover:bg-gray-600 focus:ring-4 focus:ring-gray-300 dark:focus:ring-gray-400 focus:outline-none"
             >
-              {Icon && <Icon size={24} />}
+              {/* {icon && <Icon size={24} />} */}
               <p className="text-[8px] font-semibold">{item.title}</p>
             </button>
           );
