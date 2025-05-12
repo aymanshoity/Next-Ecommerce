@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/select"
 import { Button } from '@/components/ui/button'
 import { Divide } from 'lucide-react'
-import ChangePhoneNumber from './_components/ChangePhoneNumber'
+
 
 type Inputs = {
   address1: string,
