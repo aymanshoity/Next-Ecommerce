@@ -23,7 +23,7 @@ function SliderCard({ item }: ProductProps) {
         
       >
          <ImageSlider item={item} />
-         <AnimatedSlider item={{ ...item, id: item.id.toString() }} />
+         <AnimatedSlider item={{ ...item, id: item.id }} />
          <Badge className='absolute top-6 left-6 size-12 rounded-full'>20%</Badge>
       </div>
    )
