@@ -5,14 +5,14 @@ import Link from 'next/link';
 // import Link from 'next/link'
 import React from 'react'
 
-interface Item {
-  name: string;
-  price: number;
-  hoveredImage: string; // Added hoveredImage property
-}
-
-interface ProductProps {
-  item: Item;
+type ProductProps ={
+   item :{
+       id: number;
+   image: string;
+   name: string;
+   price: number;
+   hoveredImage: string;
+   }
 }
 function Animated({ item }: ProductProps) {
   const addToCart = useCartStore((state) => state.addToCart)
