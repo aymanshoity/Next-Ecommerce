@@ -4,14 +4,14 @@ import { Heart } from 'lucide-react'
 import Link from 'next/link'
 import React from 'react'
 
-interface Product {
-  name: string
-  price: number
-  hoveredImage: string
-}
-
-interface ProductProps {
-  item: Product
+type ProductProps ={
+   item :{
+       id: number;
+   image: string;
+   name: string;
+   price: number;
+   hoveredImage: string;
+   }
 }
 
 function Basic({ item }: ProductProps) {
