@@ -25,7 +25,7 @@ function AnimatedSlider({ item }: ProductProps) {
     }
   return (
     <div className='p-2  details bg-white'>
-      <Link href={`http://localhost:3000/shop/${item.id}`}>
+      <Link href={`/shop/${item.id}`}>
         <span className=''>
           <p className='my-2  lg:text-lg font-bold'>{item?.name}</p>
           <p className='text-2xl'>{item?.price} $</p>
