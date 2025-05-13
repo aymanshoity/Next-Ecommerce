@@ -6,16 +6,14 @@ import { cn } from "@/lib/utils"; // Shadcn's cn utility
 import { Menu } from "lucide-react";
 import * as lucideIcons from "lucide-react";
 
-// Updated navItems with icon names directly
-const navItems = [
-  { title: "Profile", path: "/customer_dashboard/profile", icon: "User" },
-  { title: "Address", path: "/customer_dashboard/address", icon: "MapPin" },
-  { title: "Order History", path: "/customer_dashboard/order_history", icon: "Package" },
-  { title: "Return Policy", path: "/customer_dashboard/return_policy", icon: "RotateCcw" },
-  { title: "Terms & Conditions", path: "/customer_dashboard/terms&condition", icon: "FileCheck2" },
-];
+type NavItemsProps = {
+  navMenu: {
+    title: string;
+    path: string;
+  }[];
+};
 
-export default function DashMenu() {
+export default function DashMenu({ navMenu }: NavItemsProps) {
   const [open, setOpen] = useState(false);
   const router = useRouter();
 
@@ -33,8 +31,8 @@ export default function DashMenu() {
           open ? "opacity-100 visible translate-y-0" : "opacity-0 invisible translate-y-5"
         )}
       >
-        {navItems.map((item) => {
-          const icon = lucideIcons[item.icon as keyof typeof lucideIcons];
+        {navMenu?.map((item) => {
+          // const icon = lucideIcons[item.icon as keyof typeof lucideIcons];
           return (
             <button
               key={item.title}

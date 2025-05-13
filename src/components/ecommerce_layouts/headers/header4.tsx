@@ -7,10 +7,11 @@ import Link from "next/link";
 import MobileMenu from "./_components/mobile_menu";
 import MenuSection2 from "./_components/menu_section2";
 import AuthBar from "./_components/auth_bar";
-type HeaderProps = {
+type HeaderProps ={
   navMenu: {
     title: string;
     path: string;
+    menuType:string;
     children: {
       title: string;
       path: string;

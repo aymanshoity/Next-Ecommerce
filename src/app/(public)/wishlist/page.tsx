@@ -70,7 +70,7 @@ function Wishlist() {
                      <div className=' flex flex-row items-start justify-between w-full'>
                         <p className='font-semibold w-1/2'>{invoice?.name} </p> <Trash2 className='text-red-600 size-[20px]  cursor-pointer  ' />
                      </div>
-                     <span className='text-gray-400 text-xs w-full flex gap-2'><h1>Color:</h1> | <h1>Item: {invoice.invoice}</h1></span>
+                     <span className='text-gray-400 text-xs w-full flex gap-2'><h1>Color:</h1> | <h1>Item: </h1></span>
                      <span className='text-xs'>{invoice?.availability === "In Stock" && <p className='text-green-500'>{invoice?.availability}</p>} {invoice?.availability === "Out of Stock" && <p className='text-red-500'>{invoice?.availability}</p>} {invoice?.availability === "Limited Stock" && <p className='text-blue-500'>{invoice?.availability}</p>}</span>
                      <p className='text-sm'>{invoice?.price} BDT</p>
                      <span className='md:w-fit w-full cursor-pointer text-center bg-black text-white  hover:bg-stone-500 px-4 py-2 rounded-md text-xs'>Add to Cart</span>
