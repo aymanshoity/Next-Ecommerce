@@ -15,13 +15,16 @@ type ProductProps ={
    }
 }
 function Animated({ item }: ProductProps) {
+  // console.log(item)
   const addToCart = useCartStore((state) => state.addToCart)
-  const cartItemSend = {
-    id: item?.name,
-    name: item?.name,
-    price: item?.price,
-    quantity: 1
-  }
+ const cartItemSend = {
+  id: item?.name,
+  name: item?.name,
+  price: item?.price,
+  quantity: 1,
+  vat: 0,
+  discount: 0
+}
   item.hoveredImage = item.hoveredImage || 'default-hovered-image.jpg'; // Provide a default value if missing
   return (
     
@@ -32,7 +35,11 @@ function Animated({ item }: ProductProps) {
           <p className='text-2xl'>{item?.price} $</p>
         </span>
         <Link href={`/shop/${item.id}`}>
-        <span onClick={() => addToCart(cartItemSend)} className='flex justify-between cart mt-3'><span>Add to Cart</span><span>
+        <span onClick={() =>{
+          console.log(item)
+          console.log(cartItemSend)
+           addToCart(cartItemSend)
+        }} className='flex justify-between cart mt-3'><span>Add to Cart</span><span>
           <span className='flex gap-5'><Heart /> <Modal1 item={item} /></span>
         </span></span></Link>
 
