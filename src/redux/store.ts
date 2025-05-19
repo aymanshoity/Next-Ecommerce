@@ -37,8 +37,11 @@ const store = configureStore({
       }).concat(listenerMiddleware.middleware,logger),
 })
 
-const persist = persistStore(store)
+let persistor: ReturnType<typeof persistStore> | undefined = undefined;
+if (typeof window !== 'undefined') {
+  persistor = persistStore(store);
+}
+export { persistor };
 export default store;
-export { persist };
 export type RootState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;
