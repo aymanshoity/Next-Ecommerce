@@ -139,7 +139,7 @@ const footerData = [
 
 import { ReactNode } from 'react';
 import BottomBar from '@/components/ecommerce_layouts/bottom_bar/bottom_bar';
-import store, { persistor } from '@/redux/store';
+import store, { persist } from '@/redux/store';
 import CartSync from './_components/cart_sync'
 
 function PublicLayout({ children }: { children: ReactNode }) {
@@ -151,8 +151,8 @@ function PublicLayout({ children }: { children: ReactNode }) {
 
     <SidebarProvider defaultOpen={false} >
       <Provider store={store}>
-        {typeof window !== 'undefined' && persistor ? (
-          <PersistGate loading={null} persistor={persistor}>
+        {typeof window !== 'undefined' && persist ? (
+          <PersistGate loading={null} persistor={persist}>
             <div className='w-full'>
 
               <div className=' min-h-screen w-full'>
