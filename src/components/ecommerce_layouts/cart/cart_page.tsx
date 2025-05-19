@@ -12,7 +12,7 @@ function CartPage() {
    if (typeof window == 'undefined') {
      return null
    }else{
-      const cart = useSelector((state:RootState) =>state.cart.cart)
+      // const cart = useSelector((state:RootState) =>state.cart.cart)
 
       return (
       <Link href="/cart">
