@@ -1,21 +1,23 @@
-
+"use client"
 import React from 'react'
 import { SidebarProvider, } from "@/components/ui/sidebar"
 import userList from '../../../user.json'
-import { Headers,Footers,HeaderKey, FooterKey} from '@/utils/components/component-list'
+import { Headers, Footers, HeaderKey, FooterKey } from '@/utils/components/component-list'
+import { Provider } from 'react-redux';
 
+import { PersistGate } from "redux-persist/integration/react";
 const navMenu = [
   {
     title: "Home",
     path: "/",
-    icon:'House',
+    icon: 'House',
     menuType: "none",
     children: [],
   },
   {
     title: "Shop",
     path: "/shop",
-    icon:'Store',
+    icon: 'Store',
     menuType: "megaMenu",
     children: [
       {
@@ -55,7 +57,7 @@ const navMenu = [
   {
     title: "Categories",
     path: "/categories",
-    icon:'List',
+    icon: 'List',
     menuType: "simpleDropdown",
     children: [
       {
@@ -78,14 +80,14 @@ const navMenu = [
   {
     title: "Blog",
     path: "/blog",
-    icon:'FileText',
+    icon: 'FileText',
     menuType: "none",
     children: [],
   },
   {
     title: "Contact",
     path: "/contact",
-    icon:'Phone',
+    icon: 'Phone',
     menuType: "none",
     children: [],
   },
@@ -137,28 +139,40 @@ const footerData = [
 
 import { ReactNode } from 'react';
 import BottomBar from '@/components/ecommerce_layouts/bottom_bar/bottom_bar';
+import store, { persist } from '@/redux/store';
+import CartSync from './_components/cart_sync'
 
 function PublicLayout({ children }: { children: ReactNode }) {
-  const email= 'john.doe@gmail.com'
-  const layout=userList[email]
-  const HeaderComponent=Headers[layout.header as HeaderKey];
-  const FooterComponent=Footers[layout.footer as FooterKey];
+  const email = 'john.doe@gmail.com'
+  const layout = userList[email]
+  const HeaderComponent = Headers[layout.header as HeaderKey];
+  const FooterComponent = Footers[layout.footer as FooterKey];
   return (
+
     <SidebarProvider defaultOpen={false} >
-      <div className='w-full'>
+      <Provider store={store}>
+        <PersistGate loading={null} persistor={persist}>
+          <div className='w-full'>
 
-        {/* <Header1 /> */}
-         <HeaderComponent  navMenu={navMenu}/>
-        <div className=' min-h-screen w-full'>
-        
-          {children}
-        </div>
-        
-        <FooterComponent footerData={footerData}/>
-        <BottomBar navMenu={navMenu}/>
+            {/* <Header1 /> */}
+            {/* <HeaderComponent navMenu={navMenu} /> */}
 
-      </div>
-    </SidebarProvider>
+
+            <div className=' min-h-screen w-full'>
+              <CartSync />
+              {children}
+            </div>
+
+
+
+            <FooterComponent footerData={footerData} />
+            <BottomBar navMenu={navMenu} />
+
+
+          </div>
+        </PersistGate>
+      </Provider>
+    </SidebarProvider >
 
   )
 }

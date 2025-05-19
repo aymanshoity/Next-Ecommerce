@@ -1,9 +1,11 @@
 import Modal1 from '@/components/ecommerce_layouts/shops/_components/_others/modal1'
+import { addToCart } from '@/redux/features/cart/cartSlice';
 import { useCartStore } from '@/store/cart_store';
 import { Heart } from 'lucide-react'
 import Link from 'next/link';
 // import Link from 'next/link'
 import React from 'react'
+import { useDispatch } from 'react-redux';
 
 type ProductProps ={
    item :{
@@ -15,8 +17,7 @@ type ProductProps ={
    }
 }
 function Animated({ item }: ProductProps) {
-  // console.log(item)
-  const addToCart = useCartStore((state) => state.addToCart)
+  const dispatch=useDispatch()
  const cartItemSend = {
   id: item?.name,
   name: item?.name,
@@ -38,7 +39,7 @@ function Animated({ item }: ProductProps) {
         <span onClick={() =>{
           console.log(item)
           console.log(cartItemSend)
-           addToCart(cartItemSend)
+           dispatch(addToCart(cartItemSend))
         }} className='flex justify-between cart mt-3'><span>Add to Cart</span><span>
           <span className='flex gap-5'><Heart /> <Modal1 item={item} /></span>
         </span></span></Link>

@@ -1,6 +1,6 @@
 "use client"
 import React, { use, useRef, useState } from 'react'
-import { Rating } from "@smastrom/react-rating";
+import { RootState } from '@/redux/store';
 import {
    Table,
    TableBody,
@@ -18,6 +18,9 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useCartStore } from '@/store/cart_store';
 import { count } from 'console';
+import { useDispatch, useSelector } from 'react-redux';
+import { decrementCartItem, incrementCartItem, removeItemFromCart } from '@/redux/features/cart/cartSlice';
+import store from '@/redux/store';
 
 // You can load this from props or server in real apps
 const initialInvoices = [
@@ -38,6 +41,7 @@ const initialInvoices = [
 
 function CartPage() {
    const totalPrice = useRef(0)
+   const dispatch=useDispatch()
    const [invoices, setInvoices] = useState(
       initialInvoices.map((item) => ({ ...item, quantity: 1 }))
    )
@@ -66,29 +70,22 @@ function CartPage() {
       }, 0)
    }
 
-   const cart = useCartStore((state) => state.cart)
-   const cartItemsCalculation = useCartStore((state) => state.calculationResult)
-   const increment = useCartStore((state) => state.incrementCartItem)
-   const decrement = useCartStore((state) => state.decrementCartItem)
-   const removeItem = useCartStore((state) => state.removeFromCart)
-   const [countTotal,setCountTotal]= useState<number>(
-      cartItemsCalculation?.totalPrice ||0-cartItemsCalculation?.product_totalDiscount||0+cartItemsCalculation?.product_totalVat||0)
-  console.log( cartItemsCalculation?.totalPrice-cartItemsCalculation?.product_totalDiscount+cartItemsCalculation?.product_totalVat)
-   // discount
+   const cart = useSelector((state:RootState) =>state.cart.cart)
+   const calculationResult = useSelector((state:RootState) =>state.cart.calculationResult);
    const couponCode = "DISCOUNT10"
    const couponCodeInput = useRef(' ')
-   const handleCouponValidation = () => {
-      if (couponCodeInput.current === couponCode) {
-         const couponDiscount = parseFloat(((cartItemsCalculation?.totalPrice - cartItemsCalculation?.product_totalDiscount + cartItemsCalculation?.product_totalVat) * 0.1).toFixed(2));
-         console.log(couponDiscount)
-          setCountTotal((cartItemsCalculation?.totalPrice - cartItemsCalculation?.product_totalDiscount + cartItemsCalculation?.product_totalVat) -couponDiscount)
-         alert("Coupon code applied successfully")
+   // const handleCouponValidation = () => {
+   //    if (couponCodeInput.current === couponCode) {
+   //       const couponDiscount = parseFloat(((calculationResult?.totalPrice - calculationResult?.product_totalDiscount + calculationResult?.product_totalVat) * 0.1).toFixed(2));
+   //       console.log(couponDiscount)
+   //        setCountTotal((calculationResult?.totalPrice - calculationResult?.product_totalDiscount + calculationResult?.product_totalVat) -couponDiscount)
+   //       alert("Coupon code applied successfully")
 
-      } else {
-         alert("Invalid coupon code")
-      }
+   //    } else {
+   //       alert("Invalid coupon code")
+   //    }
 
-   }
+   // }
 
 
 
@@ -117,17 +114,17 @@ function CartPage() {
                   </TableHeader>
                   <TableBody className='text-center'>
                      {cart.map((invoice, idx) => (
-                        <TableRow key={invoice.name}>
+                        <TableRow key={idx}>
                            <TableCell>{invoice.name}</TableCell>
                            <TableCell>{invoice.price}</TableCell>
                            <TableCell>
                               <>
                                  <div className='flex items-center gap-3 justify-center'>
-                                    <Button variant="ghost" onClick={() => decrement(invoice?.id)}>
+                                    <Button className='cursor-pointer' variant="ghost" onClick={() => dispatch(decrementCartItem(invoice))}>
                                        <Minus />
                                     </Button>
                                     <span>{invoice.quantity}</span>
-                                    <Button variant="ghost" onClick={() => increment(invoice?.id)}>
+                                    <Button className='cursor-pointer' variant="ghost" onClick={() => dispatch(incrementCartItem(invoice))}>
                                        <Plus />
                                     </Button>
                                  </div>
@@ -135,7 +132,7 @@ function CartPage() {
                            </TableCell>
                            <TableCell>{(invoice.quantity * invoice.price).toFixed(2)}</TableCell>
                            <TableCell className="text-center  mx-auto cursor-pointer ">
-                              <Trash2 onClick={() => removeItem(invoice.id)} className='text-red-600 size-[16px]  mx-auto' />
+                              <Trash2 onClick={() => dispatch(removeItemFromCart(invoice))} className='text-red-600 size-[16px]  mx-auto' />
                            </TableCell>
                         </TableRow>
                      ))}
@@ -164,7 +161,7 @@ function CartPage() {
                   <TableFooter>
                      <TableRow>
                         <TableCell className="text-center" colSpan={3}>Total</TableCell>
-                        <TableCell className="text-center">${cartItemsCalculation?.totalPrice}</TableCell>
+                        <TableCell className="text-center">${calculationResult?.totalPrice}</TableCell>
                      </TableRow>
                   </TableFooter>
                </Table>
@@ -217,15 +214,15 @@ function CartPage() {
                   <h1 className='font-semibold text-xl'>Order Summary</h1>
                   <div className='flex gap-5'>
                      <Input onChange={(e) => couponCodeInput.current = e.target.value} />
-                     <Button onClick={handleCouponValidation} variant={"default"} className='cursor-pointer'>Apply</Button>
+                     {/* <Button onClick={handleCouponValidation} variant={"default"} className='cursor-pointer'>Apply</Button> */}
                   </div>
-                  <div className='flex justify-between'><h1>SubTotal</h1><h1>$ {cartItemsCalculation?.totalPrice} </h1></div>
+                  <div className='flex justify-between'><h1>SubTotal</h1><h1>$ {calculationResult?.totalPrice} </h1></div>
                   <hr />
-                  <div className='flex justify-between'><h1>Vat Included</h1><h1>$ {cartItemsCalculation?.single_product_totalVat}</h1></div>
+                  <div className='flex justify-between'><h1>Vat Included</h1><h1>$ {calculationResult?.single_product_totalVat}</h1></div>
                   <hr />
-                  <div className='flex justify-between'><h1>Discounted Amount</h1><h1>{cartItemsCalculation?.single_product_totalDiscount}</h1></div>
+                  <div className='flex justify-between'><h1>Discounted Amount</h1><h1>{calculationResult?.single_product_totalDiscount}</h1></div>
                   <hr />
-                  <div className='flex justify-between font-bold'><h1>Total Amount</h1><h1>$ {cartItemsCalculation?.product_sum_without_delivery_charge}</h1></div>
+                  <div className='flex justify-between font-bold'><h1>Total Amount</h1><h1>$ {calculationResult?.product_sum_without_delivery_charge}</h1></div>
                   <Link href={`/cart/${1}`}>
                      <Button variant={"default"} className='w-full cursor-pointer'>Checkout</Button>
                   </Link>
@@ -233,18 +230,18 @@ function CartPage() {
                <div className='lg:hidden flex flex-col  gap-3'>
 
 
-                  <div className='flex justify-between'><h1>SubTotal</h1><h1>{cartItemsCalculation?.totalPrice} $</h1></div>
+                  <div className='flex justify-between'><h1>SubTotal</h1><h1>{calculationResult?.totalPrice} $</h1></div>
                   <hr />
-                  <div className='flex justify-between'><h1>Vat Included</h1><h1>{cartItemsCalculation?.single_product_totalVat}</h1></div>
+                  <div className='flex justify-between'><h1>Vat Included</h1><h1>{calculationResult?.single_product_totalVat}</h1></div>
                   <hr />
-                  <div className='flex justify-between'><h1>Discounted Amount</h1><h1>{cartItemsCalculation?.single_product_totalDiscount}</h1></div>
+                  <div className='flex justify-between'><h1>Discounted Amount</h1><h1>{calculationResult?.single_product_totalDiscount}</h1></div>
                   <hr />
                   <div className='flex gap-10 '>
                      <Input className='w-[150px]' />
                      <Button variant={"secondary"} className='cursor-pointer'>Apply</Button>
                   </div>
                   <hr />
-                  <div className='flex justify-between font-bold'><h1>Total Amount</h1><h1>$ {cartItemsCalculation?.product_sum_without_delivery_charge}</h1></div>
+                  <div className='flex justify-between font-bold'><h1>Total Amount</h1><h1>$ {calculationResult?.product_sum_without_delivery_charge}</h1></div>
                   <Link className='mt-5' href={`/cart/${1}`}>
                      <Button variant={"default"} className='w-full cursor-pointer'>CHECKOUT</Button>
                   </Link>
