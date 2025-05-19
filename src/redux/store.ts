@@ -37,7 +37,7 @@ const store = configureStore({
       }).concat(listenerMiddleware.middleware,logger),
 })
 
-let persist: ReturnType<typeof persistStore> | null = null;
+let persist: ReturnType<typeof persistStore> | undefined = undefined;
 if (typeof window !== 'undefined') {
   persist = persistStore(store);
 }
