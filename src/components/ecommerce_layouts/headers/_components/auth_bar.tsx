@@ -16,6 +16,7 @@ import userList from '../../../../../user.json'
 import { Cart, CartKey } from "@/utils/components/component-list";
 import { Separator } from "@/components/ui/separator";
 import { useEffect, useState } from "react";
+import type { User } from "@supabase/supabase-js";
 
 function AuthBar() {
    const email = 'john.doe@gmail.com'
