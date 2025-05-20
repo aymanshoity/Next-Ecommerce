@@ -19,7 +19,7 @@ type HeaderProps ={
     }[];
   }[];
 };
-export default async function Header4({navMenu}: HeaderProps) {
+export default function Header4({navMenu}: HeaderProps) {
 
   return (
     <nav className="border bg-white w-full md:px-10 px-5 relative flex flex-row  items-center justify-between  h-20 shadow-md">

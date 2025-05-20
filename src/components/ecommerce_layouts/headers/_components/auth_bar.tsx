@@ -1,6 +1,7 @@
+"use client"
 import { signOutAction } from "@/features/auth/actions/actions";
 import Link from "next/link";
-import { createClient } from "@/utils/supabase/server";
+import { createClient } from "@/utils/supabase/client";
 import { Button } from "@/components/ui/button";
 import {
    DropdownMenu,
@@ -12,19 +13,27 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Heart, ShoppingCart, UserRound } from "lucide-react";
 import userList from '../../../../../user.json'
-import { Cart ,CartKey} from "@/utils/components/component-list";
+import { Cart, CartKey } from "@/utils/components/component-list";
 import { Separator } from "@/components/ui/separator";
+import { useEffect, useState } from "react";
 
-async function AuthBar() {
+function AuthBar() {
    const email = 'john.doe@gmail.com'
    const layout = userList[email]
    const CartComponent = Cart[layout.cart as CartKey];
-   const supabase = await createClient();
+   const supabase = createClient();
+   const [user, setUser] = useState<User | null>(null)
+   const [loading, setLoading] = useState<boolean>(true)
+ 
 
-   const {
-      data: { user },
-   } = await supabase.auth.getUser();
-
+   useEffect(() => {
+      const lookUser = async () => {
+         const {data: { user },} = await supabase.auth.getUser();
+         setUser(user)
+         setLoading(!loading)
+      }
+      lookUser()
+   }, [loading])
    const auth = () => {
       return user ? (
          <div className=" ">
@@ -66,7 +75,7 @@ async function AuthBar() {
 
             <div className="hidden lg:flex items-center gap-4">
                <Link href="/sign-in">Sign in</Link>
-               <Separator orientation="vertical"/>
+               <Separator orientation="vertical" />
                <Link href="/sign-up">Sign up</Link>
             </div>
             <Link href="/wishlist">

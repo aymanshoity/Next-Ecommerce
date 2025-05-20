@@ -1,4 +1,5 @@
 
+
 import QueryProvider from "@/components/QueryProvider";
 import "./globals.css";
 import { AntdRegistry } from '@ant-design/nextjs-registry';
@@ -93,9 +94,9 @@ const navMenu = [
 ];
 export default function RootLayout({ children,}: Readonly<{children: React.ReactNode;}>) {
   
-  const email = 'john.doe@gmail.com'
-  const layout = userList[email]
-  const HeaderComponent = Headers[layout.header as HeaderKey];
+  // const email = 'john.doe@gmail.com'
+  // const layout = userList[email]
+  // const HeaderComponent = Headers[layout.header as HeaderKey];
   return (
 
     <html lang="en">
@@ -105,7 +106,7 @@ export default function RootLayout({ children,}: Readonly<{children: React.React
         
             <QueryProvider >
               <AntdRegistry>
-                <HeaderComponent navMenu={navMenu} />
+                {/* <HeaderComponent navMenu={navMenu} /> */}
                 {children}</AntdRegistry>
             </QueryProvider>
         

@@ -1,14 +1,14 @@
-"use client"
+// "use client"
 import { Button } from '@/components/ui/button'
-import { RootState } from '@/redux/store'
+// import { RootState } from '@/redux/store'
 import { ShoppingCart } from 'lucide-react'
 import Link from 'next/link'
 import React from 'react'
-import { useSelector } from 'react-redux'
+// import { useSelector } from 'react-redux'
 
 
 function CartPage() {
-      const cart = useSelector((state:RootState) =>state.cart.cart)
+      // const cart = useSelector((state:RootState) =>state.cart.cart)
 
       return (
       <Link href="/cart">

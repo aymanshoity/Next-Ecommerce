@@ -154,7 +154,7 @@ function PublicLayout({ children }: { children: ReactNode }) {
         {typeof window !== 'undefined' && persist ? (
           <PersistGate loading={null} persistor={persist}>
             <div className='w-full'>
-
+              <HeaderComponent navMenu={navMenu} />
               <div className=' min-h-screen w-full'>
                 <CartSync />
                 {children}

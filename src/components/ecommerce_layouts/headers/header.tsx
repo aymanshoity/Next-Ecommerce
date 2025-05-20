@@ -1,4 +1,4 @@
-
+"use client"
 import Link from "next/link";
 import MenuSection from "./_components/menu_section";
 import MobileMenu from "./_components/mobile_menu";
@@ -17,7 +17,7 @@ type HeaderProps ={
     }[];
   }[];
 };
-export default async function Header1({navMenu}: HeaderProps) {
+export default  function Header1({navMenu}: HeaderProps) {
 
   return (
     <nav className="bg-white w-full md:px-10 px-5 relative flex flex-row  items-center justify-between  h-20 shadow-md " aria-label="Global">
