@@ -17,12 +17,10 @@ import CardImage5 from './_card_images/card_image5_hover_scale'
 
 
 type ProductProps ={
-   item :{
-       id: number;
-   image: string;
-   name: string;
-   price: number;
-   hoveredImage: string;
+  item: {
+      id: number;
+      title: string;
+      selling_price: number;
    }
 }
 

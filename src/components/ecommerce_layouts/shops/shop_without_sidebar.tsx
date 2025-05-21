@@ -1,6 +1,7 @@
 "use client"
-import React, { useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import SliderCard from './_components/slider-card';
+import { getAllProducts } from '@/actions/prductActions/productActions';
 
 const products = [
    {
@@ -54,14 +55,29 @@ const products = [
    },
 ];
 
-      
+
 function Shop1() {
-   
- 
+   const [reload, setReload] = useState<boolean>(true);
+   const [products,setProducts]=useState([])
+   const productprops = useRef({
+      page: 1,
+      pageSize: 12
+   })
+   useEffect(() => {
+      getAllProducts(productprops.current)
+         .then(result => {
+             console.log(result)
+            if(result.data){
+               setProducts(result.data)
+            }
+          
+         })
+
+   }, [reload])
    return (
       <div className='bg-white  '>
-      
-      
+
+
          <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8'>
             {
                products.map(item => {

@@ -135,13 +135,11 @@ const footerData = [
   },
 ];
 
-
-
 import { ReactNode } from 'react';
 import BottomBar from '@/components/ecommerce_layouts/bottom_bar/bottom_bar';
 import store, { persist } from '@/redux/store';
 import CartSync from './_components/cart_sync'
-
+import { Toaster } from "@/components/ui/sonner"
 function PublicLayout({ children }: { children: ReactNode }) {
   const email = 'john.doe@gmail.com'
   const layout = userList[email]
@@ -158,6 +156,7 @@ function PublicLayout({ children }: { children: ReactNode }) {
               <div className=' min-h-screen w-full'>
                 <CartSync />
                 {children}
+                  <Toaster />
               </div>
               <FooterComponent footerData={footerData} />
               <BottomBar navMenu={navMenu} />

@@ -5,7 +5,11 @@ import React from 'react'
 import Magnify from './magnify'
 
 interface ProductProps {
-   item: { image: string }
+   item: {
+      id: number;
+      title: string;
+      selling_price: number;
+   }
 }
 
 function CardImage3({ item }: ProductProps) {

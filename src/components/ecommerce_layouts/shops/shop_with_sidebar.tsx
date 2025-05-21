@@ -1,5 +1,5 @@
 "use client"
-import React, { useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 // import CategoryBox from './_components/_others/category-box';
 // import FilterSideBar from './_components/_others/filter-sidebar';
 import FilterDrawer from './_components/_others/filter-drawer';
@@ -12,65 +12,9 @@ import { Button } from '@/components/ui/button';
 import SliderCard from './_components/slider-card';
 import BasicCard from './_components/basic-card';
 import FilterDropdown from './_components/_others/filter-dropdown';
+import { getAllProducts } from '@/actions/prductActions/productActions';
 
-const products = [
-   {
-      id: 1,
-      name: "Wireless Headphones",
-      price: 99.99,
-      image: "/product_image/bag.png",
-      hoveredImage: "/product_image/electronic.png",
-   },
-   {
-      id: 2,
-      name: "Smartwatch",
-      price: 149.99,
-      image: "/product_image/electronic.png",
-      hoveredImage: "/product_image/shirt.png",
-   },
-   {
-      id: 3,
-      name: "Gaming Mouse",
-      price: 49.99,
-      image: "/product_image/shirt.png",
-      hoveredImage: "/product_image/model.png",
-   },
-   {
-      id: 4,
-      name: "Mechanical Keyboard",
-      price: 89.99,
-      image: "/product_image/model.png",
-      hoveredImage: "/product_image/bag.png",
-   },
-   {
-      id: 5,
-      name: "4K Monitor",
-      price: 299.99,
-      image: "/product_image/bag.png",
-      hoveredImage: "/product_image/electronic.png",
-   },
-   {
-      id: 6,
-      name: "Bluetooth Speaker",
-      price: 79.99,
-      image: "/product_image/electronic.png",
-      hoveredImage: "/product_image/shirt.png",
-   },
-   {
-      id: 7,
-      name: "Portable SSD",
-      price: 129.99,
-      image: "/product_image/shirt.png",
-      hoveredImage: "/product_image/model.png",
-   },
-   {
-      id: 8,
-      name: "Smartphone",
-      price: 699.99,
-      image: "/product_image/model.png",
-      hoveredImage: "/product_image/bag.png",
-   },
-];
+
 
 const categories = [
    {
@@ -89,12 +33,30 @@ const categories = [
 ]
 function Shop2() {
    const [gridNum, setGridNum] = useState(4)
+   const [reload, setReload] = useState<boolean>(true);
+   const [products,setProducts]=useState([])
+   const productprops=useRef({
+      page:1,
+      pageSize:12
+   })
+
    console.log(gridNum)
    const gridClasses: Record<number, string> = {
       2: "xl:grid-cols-2",
       3: "xl:grid-cols-3",
       4: "xl:grid-cols-4",
    };
+   useEffect(()=>{
+      getAllProducts(productprops.current)
+      .then(result=>{
+         console.log(result)
+         if(result.data){
+               setProducts(result.data)
+            }
+        
+      })
+
+   },[reload])
    return (
       <div className='bg-white my-10 w-full  px-8 lg:px-10'>
        

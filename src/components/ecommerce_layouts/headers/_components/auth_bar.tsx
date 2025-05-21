@@ -31,7 +31,7 @@ function AuthBar() {
       const lookUser = async () => {
          const {data: { user },} = await supabase.auth.getUser();
          setUser(user)
-         setLoading(!loading)
+         // setLoading(!loading)
       }
       lookUser()
    }, [loading])

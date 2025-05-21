@@ -8,32 +8,30 @@ import React from 'react'
 import { useDispatch } from 'react-redux';
 
 type ProductProps ={
-   item :{
-       id: number;
-   image: string;
-   name: string;
-   price: number;
-   hoveredImage: string;
-   }
+    item: {
+    id: number;
+    title: string;
+    selling_price: number;
+  }
 }
 function Animated({ item }: ProductProps) {
   const dispatch=useDispatch()
- const cartItemSend = {
-  id: item?.name,
-  name: item?.name,
-  price: item?.price,
-  quantity: 1,
-  vat: 0,
-  discount: 0
-}
-  item.hoveredImage = item.hoveredImage || 'default-hovered-image.jpg'; // Provide a default value if missing
+const cartItemSend = {
+    id: item?.title,
+    name: item?.title,
+    price: item?.selling_price,
+    quantity: 1,
+    vat: 0,
+    discount: 0
+  }
+  // item.hoveredImage = item.hoveredImage || 'default-hovered-image.jpg'; // Provide a default value if missing
   return (
     
       <div className='p-2  details bg-white'>
 
         <span className=''>
-          <p className='my-2  lg:text-lg font-bold'>{item?.name}</p>
-          <p className='text-2xl'>{item?.price} $</p>
+          <p className='my-2  lg:text-lg font-bold'>{item?.title}</p>
+          <p className='text-2xl'>{item?.selling_price} $</p>
         </span>
         <Link href={`/shop/${item.id}`}>
         <span onClick={() =>{
