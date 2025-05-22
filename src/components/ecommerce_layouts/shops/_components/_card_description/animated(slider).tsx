@@ -1,6 +1,7 @@
 "use client"
 import Modal1 from '@/components/ecommerce_layouts/shops/_components/_others/modal1'
 import { addToCart } from '@/redux/features/cart/cartSlice';
+import { addToWishBucket } from '@/redux/features/wishList/wishListSlice';
 import store from '@/redux/store';
 import { useCartStore } from '@/store/cart_store';
 import { Heart } from 'lucide-react'
@@ -33,22 +34,18 @@ function AnimatedSlider({ item }: ProductProps) {
         <Link href={`/shop/${item.id}`}><p className='my-2  lg:text-lg font-semibold'>{item?.title}</p></Link>
         <Link href={`/shop/${item.id}`}> <p className='text-2xl'>{item?.selling_price} $</p></Link>
       </span>
-      <span onClick={() => {
-        // alert('hi')
-        console.log(item)
-        console.log(cartItemSend)
+      <span  className='flex justify-between  cart mt-3'><span 
+      onClick={() => {
         dispatch(addToCart(cartItemSend))
-
-        toast("New In to Cart", {
-          description: `${item.title} Added to the Cart`,
-          // action: {
-          //   label: "Undo",
-          //   onClick: () => console.log("Undo"),
-          // },
-        })
+        return toast("New In to Cart", {description: `${item.title} Added to the Cart`,})
       }
-      } className='flex justify-between  cart mt-3'><span>Add to Cart</span><span>
-        <span className='flex gap-5'><Heart /> <Modal1 item={item} /></span>
+      } className='cursor-pointer'
+      >Add to Cart</span><span>
+        <span className='flex gap-5'><Heart onClick={()=> 
+         { dispatch(addToWishBucket(cartItemSend))
+          return toast("New In to WishList", {description: `${item.title} Added to the Wish Bucket`,})}
+          
+          }  /> <Modal1 item={item} /></span>
       </span></span>
 
 

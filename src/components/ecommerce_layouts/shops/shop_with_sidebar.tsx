@@ -12,7 +12,7 @@ import { Button } from '@/components/ui/button';
 import SliderCard from './_components/slider-card';
 import BasicCard from './_components/basic-card';
 import FilterDropdown from './_components/_others/filter-dropdown';
-import { getAllProducts } from '@/actions/prductActions/productActions';
+import { getAllProducts } from '@/actions/productActions/productActions';
 
 
 

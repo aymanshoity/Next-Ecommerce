@@ -42,34 +42,6 @@ const initialInvoices = [
 function CartPage() {
    const totalPrice = useRef(0)
    const dispatch=useDispatch()
-   const [invoices, setInvoices] = useState(
-      initialInvoices.map((item) => ({ ...item, quantity: 1 }))
-   )
-
-   const handleQuantityChange = (index: number, type: 'inc' | 'dec') => {
-      setInvoices((prev) =>
-         prev.map((item, idx) => {
-            if (idx === index) {
-               const newQty = type === 'inc' ? item.quantity + 1 : Math.max(1, item.quantity - 1)
-               return { ...item, quantity: newQty }
-            }
-            return item
-         })
-      )
-   }
-
-   const getAmount = (price: string, quantity: number) => {
-      const amount = parseFloat(price.replace(/[^0-9.]/g, ''))
-      return `$${(amount * quantity).toFixed(2)}`
-   }
-
-   const getTotal = () => {
-      return invoices.reduce((sum, item) => {
-         const price = parseFloat(item.totalAmount.replace(/[^0-9.]/g, ''))
-         return sum + price * item.quantity
-      }, 0)
-   }
-
    const cart = useSelector((state:RootState) =>state.cart.cart)
    const calculationResult = useSelector((state:RootState) =>state.cart.calculationResult);
    const couponCode = "DISCOUNT10"
@@ -136,27 +108,7 @@ function CartPage() {
                            </TableCell>
                         </TableRow>
                      ))}
-                     {/* {cart.map((invoice, idx) => (
-                        <TableRow key={invoice.invoice}>
-                           <TableCell>{invoice.invoice}</TableCell>
-                           <TableCell>{invoice.totalAmount}</TableCell>
-                           <TableCell>
-                              <div className='flex items-center gap-3 justify-center'>
-                                 <Button variant="ghost" onClick={() => handleQuantityChange(idx, 'dec')}>
-                                    <Minus />
-                                 </Button>
-                                 <span>{invoice.quantity}</span>
-                                 <Button variant="ghost" onClick={() => handleQuantityChange(idx, 'inc')}>
-                                    <Plus />
-                                 </Button>
-                              </div>
-                           </TableCell>
-                           <TableCell>{getAmount(invoice.totalAmount, invoice.quantity)}</TableCell>
-                           <TableCell className="text-center  mx-auto cursor-pointer ">
-                              <Trash2 className='text-red-600 size-[16px]  mx-auto' />
-                           </TableCell>
-                        </TableRow>
-                     ))} */}
+                    
                   </TableBody>
                   <TableFooter>
                      <TableRow>
@@ -169,16 +121,16 @@ function CartPage() {
             <div className='lg:hidden w-full '>
 
                <hr />
-               {invoices.map((invoice, idx) => (
+               {cart.map((invoice, idx) => (
                   <div key={idx} className='flex flex-row items-start gap-5 my-5 border-b-2 p-2'>
 
                      <Image style={{ height: '100%' }} className='rounded-md' width={120} height={180} src='/product_image/bag.png' alt='dress' />
                      <div className='flex-1 flex flex-col gap-2 w-full'>
                         <div className=' flex flex-row items-center justify-between w-full'>
-                           <h1 className='font-semibold '>BackPack</h1> <Trash2 className='text-red-600 size-[20px]  cursor-pointer  ' />
+                           <h1 className='font-semibold '>{invoice.name}</h1> <Trash2 onClick={() => dispatch(removeItemFromCart(invoice))} className='text-red-600 size-[20px]  cursor-pointer  ' />
                         </div>
 
-                        <span className='text-gray-400 text-xs w-full flex gap-2'><h1>Color:</h1> | <h1>Item: {invoice.invoice}</h1></span>
+                        <span className='text-gray-400 text-xs w-full flex gap-2'><h1>Color:</h1> | <h1>Item: </h1></span>
                         {/* <span className='text-gray-400 text-xs w-full flex flex-row items-center gap-5'>Ratings:  <Rating className=''
                                        style={{ maxWidth: 60 }}
                                        value={4}
@@ -186,15 +138,15 @@ function CartPage() {
                                     /></span> */}
                         <div className='flex flex-col-reverse gap-3 w-full'>
                            <>
-                              <span className='text-sm'>{getAmount(invoice.totalAmount, invoice.quantity)} </span>
+                              <span className='text-sm'>{(invoice.quantity * invoice.price).toFixed(2)} </span>
                            </>
 
                            <div className='flex gap-2 items-center w-fit  justify-center '>
-                              <Button size={'sm'} variant={'secondary'} onClick={() => handleQuantityChange(idx, 'dec')}>
+                              <Button size={'sm'} variant={'secondary'} onClick={() => dispatch(decrementCartItem(invoice))}>
                                  <Minus />
                               </Button>
                               <span className='text-sm text-black'>{invoice.quantity}</span>
-                              <Button size={'sm'} variant={'secondary'} onClick={() => handleQuantityChange(idx, 'inc')}>
+                              <Button size={'sm'} variant={'secondary'} onClick={() => dispatch(incrementCartItem(invoice))}>
                                  <Plus />
                               </Button>
                            </div>

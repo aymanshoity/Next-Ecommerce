@@ -44,6 +44,7 @@ type GetSingleProductsProps = {
 
 export const getSingleProduct = async (props: GetSingleProductsProps): Promise<any | false> => {
   const { id } = props;
+  console.log(id)
 
   try {
     const config = await getConfig();

@@ -1,7 +1,7 @@
 "use client"
 import React, { useEffect, useRef, useState } from 'react'
 import SliderCard from './_components/slider-card';
-import { getAllProducts } from '@/actions/prductActions/productActions';
+import { getAllProducts } from '@/actions/productActions/productActions';
 
 const products = [
    {

@@ -1,11 +1,12 @@
 import Modal1 from '@/components/ecommerce_layouts/shops/_components/_others/modal1'
 import { addToCart } from '@/redux/features/cart/cartSlice'
+import { addToWishBucket } from '@/redux/features/wishList/wishListSlice'
 import { useCartStore } from '@/store/cart_store'
 import { Heart } from 'lucide-react'
 import Link from 'next/link'
 import React from 'react'
 import { useDispatch } from 'react-redux'
-
+import { toast } from "sonner"
 type ProductProps ={
       item: {
     id: number;
@@ -32,12 +33,16 @@ function Basic({ item }: ProductProps) {
         <p className=''>{item?.selling_price} $</p>
       </span>
       <Link href={`/shop/${item.id}`}>
-      <span onClick={() =>{
-          console.log(item)
-          console.log(cartItemSend)
-          dispatch(addToCart(cartItemSend))
-        }} className='flex justify-between cart'><span>Add to Cart</span><span>
-        <span className='flex gap-5'><Heart /> <Modal1 item={item} /></span>
+      <span onClick={() => {
+              dispatch(addToCart(cartItemSend))
+              return toast("New In to Cart", {description: `${item.title} Added to the Cart`,})
+            }
+            }  className='flex justify-between cart'><span>Add to Cart</span><span>
+        <span className='flex gap-5'><Heart onClick={()=> 
+                 { dispatch(addToWishBucket(cartItemSend))
+                  return toast("New In to WishList", {description: `${item.title} Added to the Wish Bucket`,})}
+                  
+                  } /> <Modal1 item={item} /></span>
       </span></span></Link>
     </div>
      

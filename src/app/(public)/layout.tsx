@@ -146,9 +146,9 @@ function PublicLayout({ children }: { children: ReactNode }) {
   const HeaderComponent = Headers[layout.header as HeaderKey];
   const FooterComponent = Footers[layout.footer as FooterKey];
   return (
+    <Provider store={store}>
+      <SidebarProvider defaultOpen={false} >
 
-    <SidebarProvider defaultOpen={false} >
-      <Provider store={store}>
         {typeof window !== 'undefined' && persist ? (
           <PersistGate loading={null} persistor={persist}>
             <div className='w-full'>
@@ -156,7 +156,7 @@ function PublicLayout({ children }: { children: ReactNode }) {
               <div className=' min-h-screen w-full'>
                 <CartSync />
                 {children}
-                  <Toaster />
+                <Toaster />
               </div>
               <FooterComponent footerData={footerData} />
               <BottomBar navMenu={navMenu} />
@@ -175,9 +175,9 @@ function PublicLayout({ children }: { children: ReactNode }) {
           </div>
         )}
 
-      </Provider>
-    </SidebarProvider >
 
+      </SidebarProvider >
+    </Provider>
   )
 }
 

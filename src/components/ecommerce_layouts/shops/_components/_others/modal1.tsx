@@ -1,8 +1,8 @@
 'use client'
 import { Rating } from '@smastrom/react-rating'
-import { Eye, Minus, Plus ,Loader2, Share2, Heart} from 'lucide-react';
+import { Eye, Minus, Plus, Loader2, Share2, Heart } from 'lucide-react';
 import '@smastrom/react-rating/style.css'
-import React, { useState } from 'react'
+import React, { useRef, useState } from 'react'
 import {
    Dialog,
    DialogContent,
@@ -15,12 +15,15 @@ import {
 // import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { ImageSlider } from '@/components/ecommerce_layouts/shops/_components/_others/slider';
-
+import { useDispatch } from 'react-redux';
+import { addToCart } from '@/redux/features/cart/cartSlice';
+import { toast } from "sonner"
+import { addToWishBucket } from '@/redux/features/wishList/wishListSlice';
 
 
 
 interface ProductProps {
-  item: {
+   item: {
       id: number;
       title: string;
       selling_price: number;
@@ -28,18 +31,28 @@ interface ProductProps {
 }
 
 function Modal1({ item }: ProductProps) {
-   const [count,setCount]=useState(1)
-   const [content,setContent]=useState('Add to Cart')
-   const [disabled,setDisabled]=useState(false)
+   const [count, setCount] = useState(1)
+   const [content, setContent] = useState<React.ReactNode>('Add to Cart')
+   const [open, setOpen] = React.useState(false);
+   const [disabled, setDisabled] = useState(false)
+   const dispatch = useDispatch()
+   let cartItemSend = useRef({
+      id: item?.title,
+      name: item?.title,
+      price: item?.selling_price,
+      quantity: 1,
+      vat: 0,
+      discount: 0
+   })
    return (
       <div>
-         <Dialog>
+         <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
                <Eye />
             </DialogTrigger>
             <DialogContent className="lg:max-w-[1024px] md:max-w-[800px] max-w-[300px]  ">
                <DialogHeader>
-                 <DialogTitle>Edit profile</DialogTitle>
+                  <DialogTitle>Edit profile</DialogTitle>
                   <DialogDescription>
                      Make changes to your profile here. Click save when you're done.
                   </DialogDescription>
@@ -60,32 +73,53 @@ function Modal1({ item }: ProductProps) {
                      <p className='mb-5 text-xs text-gray-400'>4 Reviews</p>
                      <p className='mb-5 text-3xl'>{item?.selling_price} $</p>
                      <div className='flex gap-5 mb-5'>
-                      <div className='flex items-center gap-5 border rounded-md'>
-                      <Button variant="ghost" size="icon" onClick={()=>{
-                        if(count===1) return setCount(1)
-                           else return setCount(count-1)
-                      }}>
-                        <Minus />
+                        <div className='flex items-center gap-5 border rounded-md'>
+                           <Button variant="ghost" size="icon" onClick={() => {
+                              if (count === 1) return setCount(1)
+                              else return setCount(count - 1)
+                           }}>
+                              <Minus />
+                           </Button>
+                           <span>{count}</span>
+                           <Button variant="ghost" size="icon" onClick={() => {
+                              return setCount(count + 1)
+                           }}>
+                              <Plus />
+                           </Button>
+                        </div>
+                        <Button
+                           disabled={disabled}
+                           onClick={() => {
+                              setDisabled(true);
+                              setContent(
+                                 <>
+                                    <Loader2 className="animate-spin mr-2" />
+                                    Please Wait
+                                 </>
+                              );
+                              cartItemSend.current.quantity = count;
+                              setTimeout(() => {
+                                 dispatch(addToCart(cartItemSend.current));
+                                 setContent('Add to Cart');
+                                 setDisabled(false);
+                                 toast("New In to Cart", {description: `${item.title} Added to the Cart`,})
+                                 return  setOpen(false);
+                              }, 2000); // 2 seconds for demo, adjust as needed
+                           }}
+                        >
+                           {content}
                         </Button>
-                        <span>{count}</span>
-                        <Button variant="ghost" size="icon" onClick={()=>{
-                         return setCount(count+1)
-                      }}>
-                        <Plus />
-                        </Button>
-                      </div>
-                        <Button disabled={disabled} onClick={()=>{
-                           setDisabled(true)
-                           setTimeout(() => setContent('Please wait'), 3000)
-                           
-                        }}>{content}</Button>
                      </div>
                      <p className='mb-1 text-xs text-gray-400'>SKU:</p>
                      <p className='mb-1 text-xs text-gray-400'>Category:</p>
                      <p className='mb-5 text-xs text-gray-400'>Tag:</p>
                      <Button className='rounded-full p-5 mr-3'><Share2 className='text-2xl' /></Button>
-                     <Button className='rounded-full p-5'> <Heart/></Button>
-                     
+                     <Button className='rounded-full p-5'> <Heart  onClick={()=> 
+                              { dispatch(addToWishBucket(cartItemSend.current))
+                               return toast("New In to WishList", {description: `${item.title} Added to the Wish Bucket`,})}
+                               
+                               }/></Button>
+
                   </div>
 
                </div>
@@ -95,7 +129,7 @@ function Modal1({ item }: ProductProps) {
                </DialogFooter>
             </DialogContent>
          </Dialog>
-      </div>
+      </div >
    )
 }
 
