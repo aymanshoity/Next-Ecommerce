@@ -1,6 +1,6 @@
 "use client"
 
-import { usePathname } from "next/navigation";
+import { useParams, usePathname } from "next/navigation";
 // import ProductImageSlider1 from "./components/image/image-slider";
 import ProductImageSlider2 from "./components/image/image-slider2";
 import CartAction_DropdownVertical from "./components/product-description/cart-action_dropdown_vertical";
@@ -14,18 +14,15 @@ import { getSingleProduct } from "@/actions/productActions/productActions";
 
 
 export const ClassicProductPage = () => {
-   const path = usePathname()
-   const [product, setProduct] = useState(null)
-   const id_string = path.split('/').pop()
-   const id = parseFloat(id_string)
-   console.log(id)
-
+   const [product,setProduct]=useState(null)
+   const param = useParams()
+   const id=param['product-id']
    useEffect(() => {
       getSingleProduct({ id: id })
          .then(result => {
-            console.log(result)
+            // console.log(result)
             if (result !== undefined || result !== null) {
-               setProduct(product)
+               setProduct(result)
             }
 
          })
@@ -35,15 +32,15 @@ export const ClassicProductPage = () => {
    return (
       <div className="my-20 px-10">
          <div className="xl:grid  hidden  xl:grid-cols-3  gap-10 w-full">
-            <Description />
+            <Description product={product}/>
             <ProductImageSlider2 />
-            <CartAction_DropdownVertical />
+            <CartAction_DropdownVertical product={product}/>
 
          </div>
          <div className="xl:hidden grid lg:grid-cols-2 grid-cols-1 gap-10 w-full ">
             <ProductImageSlider2 />
             {/* Description */}
-            <ProductDescription_ButtonSelect />
+            <ProductDescription_ButtonSelect product={product}/>
          </div>
       </div>
 

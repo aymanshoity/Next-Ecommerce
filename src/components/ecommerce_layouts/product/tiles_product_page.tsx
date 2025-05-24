@@ -6,23 +6,20 @@ import RelatedProduct from "./components/relatedProducts";
 import FloatingCart from "./components/floating_cart";
 import ProductDetail2 from "./components/product-details/product_detail2";
 import ProductTab2 from "./components/product-description/others/productTab2";
-import { usePathname } from "next/navigation";
+import { useParams, usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { getSingleProduct } from "@/actions/productActions/productActions";
 
 export const TilesProductPage = () => {
-const path = usePathname()
-   const [product, setProduct] = useState(null)
-   const id_string = path.split('/').pop()
-   const id = parseFloat(id_string)
-   console.log(id)
-
+ const [product,setProduct]=useState(null)
+   const param = useParams()
+   const id=param['product-id']
    useEffect(() => {
       getSingleProduct({ id: id })
          .then(result => {
-            console.log(result)
+            // console.log(result)
             if (result !== undefined || result !== null) {
-               setProduct(product)
+               setProduct(result)
             }
 
          })
@@ -30,16 +27,16 @@ const path = usePathname()
 
    return (
       <div className="w-full my-20 px-10  ">
-         <ProductDetail2 />
+         <ProductDetail2 product={product}/>
 
          {/* tab */}
          <div className="w-full my-10">
             <ProductTab2 />
 
          </div>
-         <RelatedProduct />
+         <RelatedProduct id={id}/>
 
-         <FloatingCart />
+         <FloatingCart product={product}/>
       </div>
    )
 };
