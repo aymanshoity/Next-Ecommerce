@@ -8,6 +8,7 @@ type MenuProps = {
   navMenu: {
     title: string;
     path: string;
+    menuType:string;
     children: {
       title: string;
       path: string;

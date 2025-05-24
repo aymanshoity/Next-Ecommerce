@@ -14,16 +14,14 @@ import CardImage4 from './_card_images/card_image4_hover_flip'
 import CardImage2 from './_card_images/card_image2_basic'
 import CardImage5 from './_card_images/card_image5_hover_scale'
 
-interface ProductItem {
-   id: string;
-   image: string;
-   name: string;
-   price: number;
-   hoveredImage: string;
-}
 
-interface ProductProps {
-   item: ProductItem;
+
+type ProductProps ={
+  item: {
+      id: number;
+      title: string;
+      selling_price: number;
+   }
 }
 
 function BasicCard({ item }: ProductProps): JSX.Element {

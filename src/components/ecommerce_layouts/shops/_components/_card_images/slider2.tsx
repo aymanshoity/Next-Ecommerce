@@ -3,18 +3,20 @@ import React, { useCallback, useState } from "react";
 import Image from "next/image"; // Import Next.js Image component
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
 interface ProductProps {
-  item: {
-    image: string;
-    hoveredImage: string;
-  };
+   item: {
+      id: number;
+      title: string;
+      selling_price: number;
+   }
 }
 
 function ImageSlider({ item }: ProductProps) {
   const [currentSlider, setCurrentSlider] = useState(0);
   const [arrowOpacity, setArrowOpacity] = useState(0);
-  const sliderImages = [item.image, item.hoveredImage];
+  const sliderImages = ['/product_image/electronic.png', '/product_image/bag.png'];
 
   const prevSlider = () => {
     setCurrentSlider((prev) =>
@@ -51,6 +53,7 @@ function ImageSlider({ item }: ProductProps) {
       </Button>
 
        {/* Image Container */}
+       <Link href={`/shop/${item.id}`}> 
        <div onMouseEnter={()=>setArrowOpacity(100)} onMouseLeave={()=>setArrowOpacity(0)} className="overflow-hidden border  aspect-[2/3]">
         <div
           className="flex w-full h-full transition-transform duration-500 ease-in-out"
@@ -72,6 +75,7 @@ function ImageSlider({ item }: ProductProps) {
           ))}
         </div>
       </div>
+      </Link>
     </div>
   );
 }

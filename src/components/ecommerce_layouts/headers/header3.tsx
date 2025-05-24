@@ -4,10 +4,11 @@ import MobileMenu from "./_components/mobile_menu";
 import MenuSection4 from "./_components/menu_section4";
 import AuthBar from "./_components/auth_bar";
 
-type HeaderProps = {
+type HeaderProps ={
   navMenu: {
     title: string;
     path: string;
+    menuType:string;
     children: {
       title: string;
       path: string;

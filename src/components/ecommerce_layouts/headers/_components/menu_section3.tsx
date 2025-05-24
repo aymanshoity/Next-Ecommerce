@@ -3,10 +3,11 @@ import Link from "next/link";
 import SimpleDropdown from "./simple_dropdown";
 import MegaMenu from "./mega_menu";
 
-type MenuProps = {
+type MenuProps ={
   navMenu: {
     title: string;
     path: string;
+    menuType:string;
     children: {
       title: string;
       path: string;

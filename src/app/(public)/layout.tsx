@@ -1,21 +1,23 @@
-
+"use client"
 import React from 'react'
 import { SidebarProvider, } from "@/components/ui/sidebar"
 import userList from '../../../user.json'
-import { Headers,Footers, } from '@/utils/components/component-list'
+import { Headers, Footers, HeaderKey, FooterKey } from '@/utils/components/component-list'
+import { Provider } from 'react-redux';
 
+import { PersistGate } from "redux-persist/integration/react";
 const navMenu = [
   {
     title: "Home",
     path: "/",
-    icon:'House',
+    icon: 'House',
     menuType: "none",
     children: [],
   },
   {
     title: "Shop",
     path: "/shop",
-    icon:'Store',
+    icon: 'Store',
     menuType: "megaMenu",
     children: [
       {
@@ -55,7 +57,7 @@ const navMenu = [
   {
     title: "Categories",
     path: "/categories",
-    icon:'List',
+    icon: 'List',
     menuType: "simpleDropdown",
     children: [
       {
@@ -78,46 +80,104 @@ const navMenu = [
   {
     title: "Blog",
     path: "/blog",
-    icon:'FileText',
+    icon: 'FileText',
     menuType: "none",
     children: [],
   },
   {
     title: "Contact",
     path: "/contact",
-    icon:'Phone',
+    icon: 'Phone',
     menuType: "none",
     children: [],
   },
 ];
 
-
+const footerData = [
+  {
+    type: "socialLinks",
+    links: [
+      { name: "Facebook", url: "https://facebook.com/yourcompany" },
+      { name: "Youtube", url: "https://youtube.com/yourcompany" },
+      { name: "Instagram", url: "https://instagram.com/yourcompany" },
+      { name: "Linkedin", url: "https://linkedin.com/company/yourcompany" },
+    ],
+  },
+  {
+    type: "pageRoutes",
+    routes: [
+      { name: "Home", url: "/" },
+      { name: "About Us", url: "/about" },
+      { name: "Services", url: "/services" },
+      { name: "Blog", url: "/blog" },
+      { name: "Privacy Policy", url: "/privacy-policy" },
+      { name: "Help", url: "/help" },
+      { name: "FAQ's", url: "/faqs" },
+      { name: "Contact", url: "/contact" },
+    ],
+  },
+  {
+    type: "subscription",
+    placeholder: "Enter your email",
+    buttonText: "Subscribe",
+    actionUrl: "/subscribe", // endpoint where the form submits
+  },
+  {
+    type: "companyInfo",
+    companyName: "YourCompany Inc.",
+    address: "123 Main Street, City, Country",
+    email: "info@yourcompany.com",
+    phone: "+1 (123) 456-7890",
+  },
+  {
+    type: "text",
+    content: `© ${new Date().getFullYear()} YourCompany Inc. All rights reserved`,
+  },
+];
 
 import { ReactNode } from 'react';
 import BottomBar from '@/components/ecommerce_layouts/bottom_bar/bottom_bar';
-
+import store, { persist } from '@/redux/store';
+import CartSync from './_components/cart_sync'
+import { Toaster } from "@/components/ui/sonner"
 function PublicLayout({ children }: { children: ReactNode }) {
-  const email= 'john.doe@gmail.com'
-  const layout=userList[email]
-  const HeaderComponent=Headers[layout.header];
-  const FooterComponent=Footers[layout.footer];
+  const email = 'john.doe@gmail.com'
+  const layout = userList[email]
+  const HeaderComponent = Headers[layout.header as HeaderKey];
+  const FooterComponent = Footers[layout.footer as FooterKey];
   return (
-    <SidebarProvider defaultOpen={false} >
-      <div className='w-full'>
+    <Provider store={store}>
+      <SidebarProvider defaultOpen={false} >
 
-        {/* <Header1 /> */}
-         <HeaderComponent  navMenu={navMenu}/>
-        <div className=' min-h-screen w-full'>
-        
-          {children}
-        </div>
-        <BottomBar navMenu={navMenu}/>
-        <FooterComponent/>
-        {/* <Footer1 /> */}
+        {typeof window !== 'undefined' && persist ? (
+          <PersistGate loading={null} persistor={persist}>
+            <div className='w-full'>
+              <HeaderComponent navMenu={navMenu} />
+              <div className=' min-h-screen w-full'>
+                <CartSync />
+                {children}
+                <Toaster />
+              </div>
+              <FooterComponent footerData={footerData} />
+              <BottomBar navMenu={navMenu} />
+            </div>
+          </PersistGate>
+        ) : (
+          <div className='w-full'>
+            <div className=' min-h-screen w-full'>
+              <CartSync />
+              {children}
+            </div>
+            <FooterComponent footerData={footerData} />
+            <BottomBar navMenu={navMenu} />
 
-      </div>
-    </SidebarProvider>
 
+          </div>
+        )}
+
+
+      </SidebarProvider >
+    </Provider>
   )
 }
 

@@ -3,7 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import React, { useEffect, useState,useRef } from 'react'
 import Modal1 from '../../shops/_components/_others/modal1';
-import { Heart } from 'lucide-react';
+import { ChartNoAxesColumnDecreasing, Heart } from 'lucide-react';
 // Import Swiper React components
 import { Swiper, SwiperSlide } from 'swiper/react';
 
@@ -15,72 +15,26 @@ import 'swiper/css/pagination';
 
 // import required modules
 import { FreeMode, Pagination,Navigation } from 'swiper/modules';
-const products = [
-   {
-      id: 1,
-      name: "Wireless Headphones",
-      price: 99.99,
-      image: "/product_image/bag.png",
-      hoveredImage: "/product_image/electronic.png",
-   },
-   {
-      id: 2,
-      name: "Smartwatch",
-      price: 149.99,
-      image: "/product_image/electronic.png",
-      hoveredImage: "/product_image/shirt.png",
-   },
-   {
-      id: 3,
-      name: "Gaming Mouse",
-      price: 49.99,
-      image: "/product_image/shirt.png",
-      hoveredImage: "/product_image/model.png",
-   },
-   {
-      id: 4,
-      name: "Mechanical Keyboard",
-      price: 89.99,
-      image: "/product_image/model.png",
-      hoveredImage: "/product_image/bag.png",
-   },
-   {
-      id: 5,
-      name: "4K Monitor",
-      price: 299.99,
-      image: "/product_image/bag.png",
-      hoveredImage: "/product_image/electronic.png",
-   },
-   {
-      id: 6,
-      name: "Bluetooth Speaker",
-      price: 79.99,
-      image: "/product_image/electronic.png",
-      hoveredImage: "/product_image/shirt.png",
-   },
-   {
-      id: 7,
-      name: "Portable SSD",
-      price: 129.99,
-      image: "/product_image/shirt.png",
-      hoveredImage: "/product_image/model.png",
-   },
-   {
-      id: 8,
-      name: "Smartphone",
-      price: 699.99,
-      image: "/product_image/model.png",
-      hoveredImage: "/product_image/bag.png",
-   },
-];
+import { getAllProducts } from '@/actions/productActions/productActions';
+type ItemIdProps = {
+  id: number;
+};
+
+
+
 
 
 
 //console.log(products);
 
 
-function RelatedProduct() {
+function RelatedProduct({id}:ItemIdProps) {
    const [hover, setHover] = useState<number | null>(null)
+   console.log(id)
+
+   useEffect(()=>{
+      getAllProducts()
+   },[])
    return (
       <div className='w-full my-10 '>
          <h1 className="text-3xl my-5">Related Product</h1>

@@ -90,10 +90,11 @@ const components: { title: string; href: string; description: string }[] = [
       "A small, attention-grabbing label that highlights statuses, counts, or categories.",
   },
 ];
-type HeaderProps = {
+type HeaderProps ={
   navMenu: {
     title: string;
     path: string;
+    menuType:string;
     children: {
       title: string;
       path: string;

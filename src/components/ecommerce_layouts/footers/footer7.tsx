@@ -1,0 +1,31 @@
+import { Facebook } from 'lucide-react';
+import { Linkedin } from 'lucide-react';
+import { Youtube } from 'lucide-react';
+import React from "react";
+import Subscription from './_components/subscription';
+import FooterBanner from './_components/footer_banner';
+import NavItemFlat from './_components/nav_item_flat';
+import CopyRight from './_components/copyright';
+import Socials from './_components/socials';
+type FooterProps = {
+  footerData: {
+    type: string;
+    [key: string]: any;
+  }[];
+};
+const Footer7: React.FC<FooterProps> = ({footerData}) => {
+  return (
+    <footer className="border py-8 ">
+     
+      {/* Copyright */}
+      <div className="px-10 flex lg:flex-row flex-col-reverse items-center justify-center lg:justify-between text-sm  border-gray-700 gap-5 ">
+        <CopyRight footerData={footerData} />
+        <NavItemFlat footerData={footerData} />
+        <Socials footerData={footerData}/>
+
+      </div>
+    </footer>
+  );
+};
+
+export default Footer7;

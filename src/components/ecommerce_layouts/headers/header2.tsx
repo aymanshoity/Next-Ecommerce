@@ -1,12 +1,14 @@
+"use client";
 import * as React from "react"
 import Link from "next/link"
 import MenuSection from "./_components/menu_section"
 import MobileMenu from "./_components/mobile_menu"
 import AuthBar from "./_components/auth_bar"
-type HeaderProps = {
+type HeaderProps ={
   navMenu: {
     title: string;
     path: string;
+    menuType:string;
     children: {
       title: string;
       path: string;

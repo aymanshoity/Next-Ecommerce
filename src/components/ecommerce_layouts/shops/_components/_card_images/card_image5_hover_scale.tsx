@@ -18,7 +18,7 @@ function CardImage5({ item }: ProductProps) {
 
          <Image
             fill
-            loading="lazy" src={item?.image}
+            loading="lazy" src={'/product_image/electronic.png'}
             alt='image1'
             className='w-full aspect-[2/3] object-cover transition-transform duration-2000 ease-in-out transform hover:scale-110 hover:opacity-80'
          />

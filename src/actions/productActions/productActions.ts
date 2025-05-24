@@ -1,0 +1,59 @@
+import Axios from "@/utils/Axios/axios";
+import { createClient } from "@/utils/supabase/client";
+
+ const supabase = createClient();
+// Add types for config and response
+const getConfig = async (): Promise<{ headers: { Authorization: string } }> => {
+  const { data: { session } } = await supabase.auth.getSession();
+  const token = session?.access_token;
+  return {
+    headers: {
+      Authorization: `Token ${token}`,
+    },
+  };
+};
+
+type GetAllProductsProps = {
+  page?: number;
+  pageSize?: number;
+  [key: string]: any; // for any additional query params
+};
+
+
+
+// If you know the response type, replace `any` with your type/interface
+export const getAllProducts = async (
+  props: GetAllProductsProps = {}
+): Promise<any | false> => {const { page = 1, pageSize = 3,  } = props;
+ 
+  try {
+    const config = await getConfig();
+    const response = await Axios.get<any>(`/api/v1/products/all?page=${page}&pageSize=${pageSize}}`, config);
+    if (response?.status === 200) {
+      return response.data;
+    }
+  } catch (error) {
+   console.log(error)
+    return false;
+  }
+};
+
+type GetSingleProductsProps = {
+  id: number;
+};
+
+export const getSingleProduct = async (props: GetSingleProductsProps): Promise<any | false> => {
+  const { id } = props;
+  console.log(id)
+
+  try {
+    const config = await getConfig();
+    const response = await Axios.get<any>(`/api/v1/products/${id}`, config);
+    if (response?.status === 200) {
+      return response.data;
+    }
+  } catch (error) {
+    console.log(error);
+    return false;
+  }
+};

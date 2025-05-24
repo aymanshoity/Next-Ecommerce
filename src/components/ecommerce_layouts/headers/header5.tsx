@@ -5,10 +5,11 @@ import Link from "next/link";
 import MenuSection2 from "./_components/menu_section2";
 import MobileMenu from "./_components/mobile_menu";
 import AuthBar from "./_components/auth_bar";
-type HeaderProps = {
+type HeaderProps ={
   navMenu: {
     title: string;
     path: string;
+    menuType:string;
     children: {
       title: string;
       path: string;
@@ -16,7 +17,7 @@ type HeaderProps = {
     }[];
   }[];
 };
-export default async function Header5({navMenu}: HeaderProps) {
+export default function Header5({navMenu}: HeaderProps) {
  
   return (
     <nav className="border bg-white w-full md:px-10 px-5 relative flex flex-row  items-center justify-between  h-20 shadow-md">

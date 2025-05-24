@@ -3,8 +3,13 @@ import React from "react";
 import FooterBanner from "./_components/footer_banner";
 import Footer1 from "./footer1";
 import Subscription from "./_components/subscription";
-
-const Footer2: React.FC = () => {
+type FooterProps = {
+  footerData: {
+    type: string;
+    [key: string]: any;
+  }[];
+};
+const Footer2: React.FC<FooterProps> = ({footerData}) => {
   return (
     <footer className="pt-8 ">
        <FooterBanner/>
@@ -13,7 +18,7 @@ const Footer2: React.FC = () => {
       </div>
       <hr />
       {/* Copyright */}
-      <Footer1/>
+      <Footer1 footerData={footerData}/>
     </footer>
   );
 };

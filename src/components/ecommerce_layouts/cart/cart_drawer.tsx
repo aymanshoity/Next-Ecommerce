@@ -15,6 +15,8 @@ import { Minus, Plus, Section, ShoppingCart, Trash2 } from 'lucide-react'
 import Image from 'next/image';
 import { Input } from 'antd';
 import Link from 'next/link';
+import { useSelector } from 'react-redux';
+import { RootState } from '@/redux/store';
 const initialInvoices = [
    {
       invoice: "INV001",
@@ -62,14 +64,14 @@ function CartDrawer() {
          return sum + price * item.quantity
       }, 0)
    }
-
+const cart = useSelector((state:RootState) =>state.cart.cart)
    return (
       
 
          <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger className="relative ml-5 w-fit cursor-pointer rounded-full">
                <ShoppingCart onClick={()=>setOpen(true)} className="size-5" />
-               <span className="absolute -right-3 -top-2 flex size-4 items-center justify-center rounded-full  text-center text-[12px] font-bold ">7</span>
+               <span className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full  text-center text-[12px] font-bold ">{cart.length}</span>
 
             </SheetTrigger>
             <SheetContent className='overflow-y-auto '>
@@ -104,9 +106,6 @@ function CartDrawer() {
                            </div>)
                         )}
                      </div>
-
-
-
                   </SheetDescription>
                </SheetHeader>
                <SheetFooter>
