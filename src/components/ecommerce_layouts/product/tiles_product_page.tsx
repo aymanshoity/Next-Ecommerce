@@ -11,7 +11,7 @@ import { useEffect, useState } from "react";
 import { getSingleProduct } from "@/actions/productActions/productActions";
 
 export const TilesProductPage = () => {
- const [product,setProduct]=useState(null)
+ const [product,setProduct]=useState<any | null>(null)
    const param = useParams()
    const id=param['product-id']
    useEffect(() => {

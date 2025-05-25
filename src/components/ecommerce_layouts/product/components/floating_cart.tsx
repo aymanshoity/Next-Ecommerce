@@ -1,22 +1,73 @@
 "use client"
 import { Button } from '@/components/ui/button'
+import { addToCart } from '@/redux/features/cart/cartSlice'
 import { Loader2, Minus, Plus } from 'lucide-react'
 import Image from 'next/image'
-import React, { JSX, useState } from 'react'
+import React, { JSX, useEffect, useState } from 'react'
+import { useDispatch } from 'react-redux'
+import { toast } from "sonner"
+type Category = {
+  id: number;
+  title: string;
+  slug: string;
+  description: string;
+  parent_id: number | null;
+  createdAt?: string;
+  updatedAt?: string;
+};
+
+interface ProductProps {
+   product: {
+      id: number;
+      title: string;
+      slug: string;
+      description: string;
+      brand: string | null;
+      brand_id: number | null;
+      category: Category;
+      category_id: number;
+      images: string[]; // or a more specific type if images are objects
+      purchase_price: number;
+      selling_price: number;
+      discount: number;
+      createdAt: string;
+      updatedAt: string;
+      variations: any[]; // replace 'any' with a specific type if you know it
+   };
+}
 
 
-
-function FloatingCart() {
-  const [count, setCount] = useState(1)
-  const [content, setContent] = useState<string | JSX.Element>('Add to Cart')
-  const [disabled, setDisabled] = useState(false)
+function FloatingCart({ product }: ProductProps) {
+   // console.log(product)
+   const [count, setCount] = useState<number>(1)
+   const [content, setContent] = useState<React.ReactNode>('Add to Cart')
+   const [disabled, setDisabled] = useState<boolean>(false)
+   const dispatch = useDispatch()
+   let cartItemSend = React.useRef({
+      id: product?.title,
+      name: product?.title,
+      price: product?.selling_price,
+      quantity: 1,
+      vat: 0,
+      discount: 0
+   })
+   useEffect(() => {
+      cartItemSend.current = {
+         id: product?.title,
+         name: product?.title,
+         price: product?.selling_price,
+         quantity: 1,
+         vat: 0,
+         discount: 0
+      }
+   }, [product])
   return (
-    <div className='hidden bg-white shadow-2xl border h-20 w-full fixed bottom-0 left-0  z-30 flex  items-center justify-between px-10'>
+    <div className='hidden bg-white shadow-2xl border h-20 w-full fixed bottom-0 left-0  z-30 lg:flex  items-center justify-between px-10'>
       <div className='flex items-center gap-5'>
         <Image className='border border-white' src="/product_image/bag.png" width={50} height={60} alt="cart" />
         <div>
-          <p className=''>Product name</p>
-          <p className=''>34 $</p>
+          <p className=''>{product.title}</p>
+          <p className=''>{product.selling_price}</p>
         </div>
       </div>
    
@@ -35,12 +86,23 @@ function FloatingCart() {
               <Plus />
             </Button>
           </div>
-          <Button disabled={disabled} onClick={() => {
-            setDisabled(true)
-            setTimeout(() => setContent(<span className='flex gap-3'><Loader2 className="animate-spin" />
-              Please wait</span>), 3000)
-
-          }}>{content}</Button>
+          <Button  disabled={disabled}
+               onClick={() => {
+                  setDisabled(true);
+                  setContent(
+                     <>
+                        <Loader2 className="animate-spin mr-2" />
+                        Please Wait
+                     </>
+                  );
+                  cartItemSend.current.quantity = count;
+                  setTimeout(() => {
+                     dispatch(addToCart(cartItemSend.current));
+                     setContent('Add to Cart');
+                     setDisabled(false);
+                     toast("New In to Cart", { description: `${product.title} Added to the Cart`, })
+                  }, 2000); // 2 seconds for demo, adjust as needed
+               }}>{content}</Button>
         </div>
 
      

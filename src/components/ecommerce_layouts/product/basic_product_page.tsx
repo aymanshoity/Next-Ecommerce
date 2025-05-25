@@ -11,10 +11,11 @@ import { useEffect, useState } from "react";
 import { getSingleProduct } from "@/actions/productActions/productActions";
 
 export const BasicProductPage = () => {
-    const [product,setProduct]=useState(null)
+    const [product,setProduct]=useState<any | null>(null)
    const param = useParams()
    const id=param['product-id']
    useEffect(() => {
+      if (!id) return;
       getSingleProduct({ id: id })
          .then(result => {
             // console.log(result)
@@ -23,7 +24,7 @@ export const BasicProductPage = () => {
             }
 
          })
-   }, [])
+   }, [id])
 
    return (
       <div className="w-full  ">
