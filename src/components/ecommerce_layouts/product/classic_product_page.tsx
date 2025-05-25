@@ -15,8 +15,8 @@ import { getSingleProduct } from "@/actions/productActions/productActions";
 
 export const ClassicProductPage = () => {
    const [product,setProduct]=useState<any | null>(null)
-   const param = useParams()
-   const id=param['product-id']
+    const idParam = useParams()
+   const id = Array.isArray(idParam) ? Number(idParam[0]) : Number(idParam);
    useEffect(() => {
       getSingleProduct({ id: id })
          .then(result => {

@@ -12,8 +12,9 @@ import { getSingleProduct } from "@/actions/productActions/productActions";
 
 export const BasicProductPage = () => {
     const [product,setProduct]=useState<any | null>(null)
-   const param = useParams()
-   const id=param['product-id']
+   const idParam = useParams()
+   const id = Array.isArray(idParam) ? Number(idParam[0]) : Number(idParam);
+
    useEffect(() => {
       if (!id) return;
       getSingleProduct({ id: id })
@@ -36,7 +37,7 @@ export const BasicProductPage = () => {
             {/* <ProductTabs /> */}
             <RelatedProduct id={id}/>
 
-            <FloatingCart />
+            <FloatingCart product={product}/>
          </div>
 
       </div>

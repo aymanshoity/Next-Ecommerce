@@ -4,13 +4,21 @@ import Image from 'next/image';
 import { getAllProducts } from '@/actions/productActions/productActions';
 import Link from 'next/link';
 type ItemIdProps = {
-  id: string;
+  id: number;
 };
 
 
 
+type Product = {
+  id: number;
+  image: string;
+  title: string;
+  selling_price: number;
+  // add other fields as needed
+};
+
 function SideProducts({id}:ItemIdProps) {
-   const [restProducts,setRestproducts]=useState([])
+   const [restProducts,setRestProducts]=useState<Product[]>([])
       // console.log(id)
    
       useEffect(()=>{
@@ -18,7 +26,7 @@ function SideProducts({id}:ItemIdProps) {
          .then(result=>{
             // console.log(result)
             if(result!==undefined || result !==null){
-              return  setRestproducts(result?.data?.filter((product)=> product.id !==id))
+              return  setRestProducts(result?.data?.filter((product: Product)=> product.id !== id))
             }
          })
       },[])
