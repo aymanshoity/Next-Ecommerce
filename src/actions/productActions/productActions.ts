@@ -1,7 +1,7 @@
 import Axios from "@/utils/Axios/axios";
 import { createClient } from "@/utils/supabase/client";
 
- const supabase = createClient();
+const supabase = createClient();
 // Add types for config and response
 const getConfig = async (): Promise<{ headers: { Authorization: string } }> => {
   const { data: { session } } = await supabase.auth.getSession();
@@ -24,8 +24,9 @@ type GetAllProductsProps = {
 // If you know the response type, replace `any` with your type/interface
 export const getAllProducts = async (
   props: GetAllProductsProps = {}
-): Promise<any | false> => {const { page = 1, pageSize = 3,  } = props;
- 
+): Promise<any | false> => {
+  const { page = 1, pageSize = 3, } = props;
+
   try {
     const config = await getConfig();
     const response = await Axios.get<any>(`/api/v1/products/all?page=${page}&pageSize=${pageSize}}`, config);
@@ -33,9 +34,22 @@ export const getAllProducts = async (
       return response.data;
     }
   } catch (error) {
-   console.log(error)
+    console.log(error)
     return false;
   }
+};
+
+
+
+export const get_all_products = async ({ queryKey }: { queryKey: [string, { page: number; pageSize: number }] }) => {
+  const [, { page, pageSize }] = queryKey;
+  const config = await getConfig();
+  const response = await Axios.get(process.env.NEXT_PUBLIC_BACKEND_API_URL + `api/v1/products/all?page=${page}&pageSize=${pageSize}`, config);
+  // console.log(response)
+  if (response.status === 200) {
+    return response?.data?.data;
+  }
+
 };
 
 type GetSingleProductsProps = {
@@ -56,4 +70,15 @@ export const getSingleProduct = async (props: GetSingleProductsProps): Promise<a
     console.log(error);
     return false;
   }
+};
+
+export const get_single_products = async ({ queryKey }: { queryKey: [string, { id: number;}] }) => {
+  const [, { id }] = queryKey;
+  const config = await getConfig();
+  const response = await Axios.get(process.env.NEXT_PUBLIC_BACKEND_API_URL + `api/v1/products/${id}`, config);
+  // console.log(response)
+  if (response.status === 200) {
+    return response?.data;
+  }
+
 };

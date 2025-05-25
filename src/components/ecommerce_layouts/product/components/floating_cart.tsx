@@ -66,8 +66,8 @@ function FloatingCart({ product }: ProductProps) {
       <div className='flex items-center gap-5'>
         <Image className='border border-white' src="/product_image/bag.png" width={50} height={60} alt="cart" />
         <div>
-          <p className=''>{product.title}</p>
-          <p className=''>{product.selling_price}</p>
+          <p className=''>{product?.title}</p>
+          <p className=''>{product?.selling_price}</p>
         </div>
       </div>
    

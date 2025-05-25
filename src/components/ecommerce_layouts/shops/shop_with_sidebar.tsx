@@ -12,7 +12,8 @@ import { Button } from '@/components/ui/button';
 import SliderCard from './_components/slider-card';
 import BasicCard from './_components/basic-card';
 import FilterDropdown from './_components/_others/filter-dropdown';
-import { getAllProducts } from '@/actions/productActions/productActions';
+import { get_all_products, getAllProducts } from '@/actions/productActions/productActions';
+import { useQuery } from '@tanstack/react-query';
 
 
 
@@ -33,8 +34,8 @@ const categories = [
 ]
 function Shop2() {
    const [gridNum, setGridNum] = useState(4)
-   const [reload, setReload] = useState<boolean>(true);
-   const [products,setProducts]=useState<any[]>([])
+   // const [reload, setReload] = useState<boolean>(true);
+   // const [products,setProducts]=useState<any[]>([])
    const productprops=useRef({
       page:1,
       pageSize:12
@@ -46,17 +47,23 @@ function Shop2() {
       3: "xl:grid-cols-3",
       4: "xl:grid-cols-4",
    };
-   useEffect(()=>{
-      getAllProducts(productprops.current)
-      .then(result=>{
-         console.log(result)
-         if(result.data){
-               setProducts(result.data)
-            }
-        
-      })
 
-   },[reload])
+    const { data: products, isLoading  } = useQuery({ 
+       queryKey: ['getAllProducts', { page: productprops.current.page, pageSize: productprops.current.pageSize }], 
+       queryFn: get_all_products,
+    });
+   
+   // useEffect(()=>{
+   //    getAllProducts(productprops.current)
+   //    .then(result=>{
+   //       console.log(result)
+   //       if(result.data){
+   //             setProducts(result.data)
+   //          }
+        
+   //    })
+
+   // },[reload])
    return (
       <div className='bg-white my-10 w-full  px-8 lg:px-10'>
        
@@ -82,7 +89,7 @@ function Shop2() {
             <div className={clsx("md:w-4/5  h-fit  grid gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3",
                `${gridClasses[gridNum]}`)}>
                {
-                  products.map(item => {
+                  products?.map(item => {
                      return <BasicCard key={item?.id} item={item} />
                      // return <SliderCard key={item?.id} item={item} />
                   })

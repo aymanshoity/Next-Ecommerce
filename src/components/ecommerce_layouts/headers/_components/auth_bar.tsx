@@ -27,8 +27,8 @@ function AuthBar() {
    const supabase = createClient();
    const [user, setUser] = useState<User | null>(null)
    const [loading, setLoading] = useState<boolean>(true)
-  const wishBucket=useSelector((state:RootState) =>state.wishList.wishBucket)
-
+   const wishBucket=useSelector((state:RootState) =>state.wishList.wishBucket)
+   // console.log(wishBucket?.length)
    useEffect(() => {
       const lookUser = async () => {
          const {data: { user },} = await supabase.auth.getUser();
@@ -84,7 +84,7 @@ function AuthBar() {
             <Link href="/wishlist">
                <Button variant={'ghost'} className="relative w-fit cursor-pointer rounded-full">
                   <Heart className="size-5 " />
-                  <span className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full  text-center text-[12px] font-bold ">3</span>
+                  <span className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full  text-center text-[12px] font-bold ">{wishBucket?.length}</span>
                </Button ></Link>
             <CartComponent />
 

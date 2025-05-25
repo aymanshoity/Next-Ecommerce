@@ -1,7 +1,8 @@
 "use client"
 import React, { useEffect, useRef, useState } from 'react'
 import SliderCard from './_components/slider-card';
-import { getAllProducts } from '@/actions/productActions/productActions';
+import { get_all_products, getAllProducts } from '@/actions/productActions/productActions';
+import { useQuery } from '@tanstack/react-query';
 
 const products = [
    {
@@ -58,29 +59,33 @@ const products = [
 
 function Shop1() {
    const [reload, setReload] = useState<boolean>(true);
-   const [products,setProducts]=useState<any[]>([])
-   const productprops = useRef({
+   // const [products,setProducts]=useState<any[]>([])
+   const productProps = useRef({
       page: 1,
       pageSize: 12
    })
-   useEffect(() => {
-      getAllProducts(productprops.current)
-         .then(result => {
-             console.log(result)
-            if(result.data){
-               setProducts(result.data)
-            }
+     const { data: products, isLoading  } = useQuery({ 
+       queryKey: ['getAllProducts', { page: productProps.current.page, pageSize: productProps.current.pageSize }], 
+       queryFn: get_all_products,
+    });
+   // useEffect(() => {
+   //    getAllProducts(productprops.current)
+   //       .then(result => {
+   //           console.log(result)
+   //          if(result.data){
+   //             setProducts(result.data)
+   //          }
           
-         })
+   //       })
 
-   }, [reload])
+   // }, [reload])
    return (
       <div className='bg-white  '>
 
 
          <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8'>
             {
-               products.map(item => {
+               products?.map(item => {
                   return <SliderCard key={item?.id} item={item} />
                })
             }
