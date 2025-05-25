@@ -22,19 +22,32 @@ type ItemIdProps = {
 
 
 
-
+type Product = {
+  id: number;
+  image: string;
+  title: string;
+  selling_price: number;
+  // add other fields as needed
+};
 
 
 //console.log(products);
 
 
 function RelatedProduct({id}:ItemIdProps) {
-   const [hover, setHover] = useState<number | null>(null)
-   console.log(id)
-
-   useEffect(()=>{
-      getAllProducts()
-   },[])
+  const [hover, setHover] = useState<number | null>(null)
+    const [restProducts,setRestProducts]=useState<Product[]>([])
+         // console.log(id)
+      
+         useEffect(()=>{
+            getAllProducts()
+            .then(result=>{
+               // console.log(result)
+               if(result!==undefined || result !==null){
+                 return  setRestProducts(result?.data?.filter((product: Product)=> product.id !==id))
+               }
+            })
+         },[])
    return (
       <div className='w-full my-10 '>
          <h1 className="text-3xl my-5">Related Product</h1>
@@ -64,16 +77,16 @@ function RelatedProduct({id}:ItemIdProps) {
           className="mySwiper "
         >
           {
-                products.map(item => <SwiperSlide style={{width:'250'}} className='border ' key={item.id}>
+                restProducts.map(item => <SwiperSlide style={{width:'250'}} className='border ' key={item.id}>
                   
-                   <Link href='#'  className=' relative product_card hover:shadow-2xl'
-                   onMouseEnter={() => setHover(item.id)}
+                   <Link href={`/shop/${item.id}`}  className=' relative product_card hover:shadow-2xl'
+                   onMouseEnter={() => setHover(item?.id)}
                    onMouseLeave={() => setHover(null)}
                    >
 
                       <Image
                        height={350} width={250}  style={{width:'100%'}}
-                        loading="lazy" src={ hover === item.id? item?.hoveredImage : item?.image}
+                        loading="lazy" src={ hover === item?.id ? '/product_image/electronic.png': '/product_image/bag.png'}
                          alt='image1' 
                          className=''
                          />
@@ -81,11 +94,12 @@ function RelatedProduct({id}:ItemIdProps) {
 
                       <div className='p-2 details bg-white'>
                          <span className=''>
-                            <p className='my-2 text-xl font-semibold'>{item?.name}</p>
-                            <p className=''>{item?.price} $</p>
+                            <p className='my-2 text-xl font-semibold'>{item?.title}</p>
+                            <p className=''>{item?.selling_price} $</p>
                          </span>
-                         <span className='flex justify-between cart'><span>Add to Cart</span><span>
-                            <span className='flex gap-5'><Heart /> <Modal1 item={item} /></span>
+                         <Link href={`/shop/${item?.id}`}></Link>
+                         <span className='flex justify-between cart'><span>Details</span><span>
+                            {/* <span className='flex gap-5'><Heart /> <Modal1 item={item} /></span> */}
                          </span></span>
                       </div>
                    </Link>

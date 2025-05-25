@@ -14,7 +14,9 @@ import CardImage4 from './_card_images/card_image4_hover_flip'
 import CardImage2 from './_card_images/card_image2_basic'
 import CardImage5 from './_card_images/card_image5_hover_scale'
 
-
+type ItemIdProps = {
+  id: number;
+};
 
 type ProductProps ={
   item: {

@@ -17,6 +17,8 @@ import { Cart, CartKey } from "@/utils/components/component-list";
 import { Separator } from "@/components/ui/separator";
 import { useEffect, useState } from "react";
 import type { User } from "@supabase/supabase-js";
+import { useSelector } from "react-redux";
+import { RootState } from "@/redux/store";
 
 function AuthBar() {
    const email = 'john.doe@gmail.com'
@@ -25,7 +27,7 @@ function AuthBar() {
    const supabase = createClient();
    const [user, setUser] = useState<User | null>(null)
    const [loading, setLoading] = useState<boolean>(true)
- 
+  const wishBucket=useSelector((state:RootState) =>state.wishList.wishBucket)
 
    useEffect(() => {
       const lookUser = async () => {
@@ -65,7 +67,7 @@ function AuthBar() {
             <Link href="/wishlist">
                <Button variant={'ghost'} className="relative w-fit cursor-pointer rounded-full mr-0">
                   <Heart className="size-5 " />
-                  <span className="absolute -right-3 -top-2 flex size-4 items-center justify-center rounded-full  text-center text-[12px] font-bold ">3</span>
+                  <span className="absolute -right-3 -top-2 flex size-4 items-center justify-center rounded-full  text-center text-[12px] font-bold ">{wishBucket.length}</span>
                </Button ></Link>
             <CartComponent />
 

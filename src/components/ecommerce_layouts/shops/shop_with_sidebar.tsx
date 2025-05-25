@@ -34,7 +34,7 @@ const categories = [
 function Shop2() {
    const [gridNum, setGridNum] = useState(4)
    const [reload, setReload] = useState<boolean>(true);
-   const [products,setProducts]=useState([])
+   const [products,setProducts]=useState<any[]>([])
    const productprops=useRef({
       page:1,
       pageSize:12
