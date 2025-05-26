@@ -7,7 +7,7 @@
      "shop": "shop1",
      "filter":"filter_drawer",
      "product": "product1",
-     "cart":"cart_page"
+     "cart":"cart_drawer"
    },
    "jane.smith@yahoo.com": {
      "header": "header1",
