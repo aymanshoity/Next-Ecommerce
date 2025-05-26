@@ -17,7 +17,7 @@ const rootReducer = combineReducers({
 
 const persistConfig = {
    key: 'Saas-Ecommerce',
-   storage
+   storage,
 
 }
 const persistedReducer = persistReducer(persistConfig, rootReducer)

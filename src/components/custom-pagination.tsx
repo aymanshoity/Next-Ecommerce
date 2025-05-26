@@ -8,7 +8,6 @@ import {
 import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
-// import { useRouter } from "next/router";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useCallback } from "react";
 
@@ -50,7 +49,7 @@ const CustomPagination = ({
           {currentPage > 1 && (
             <PaginationItem>
               <Link href={`${pathname}?${createQueryString('page', (currentPage - 1).toString())}`} passHref>
-                <Button size="sm" variant="ghost"><ChevronLeft /></Button>
+                <Button className="cursor-pointer" size="sm" variant="ghost"><ChevronLeft /></Button>
               </Link>
             </PaginationItem>
           )}
@@ -58,12 +57,12 @@ const CustomPagination = ({
             <PaginationItem key={page}>
                 {page == currentPage ? 
               <Link href={`${pathname}?${createQueryString('page', page.toString())}`} passHref>
-                <Button size="sm">
+                <Button className="cursor-pointer" size="sm">
                   {page}
                 </Button>
               </Link> :
               <Link href={`${pathname}?${createQueryString('page', page.toString())}`} passHref>
-                <Button  size="sm" variant="ghost">
+                <Button className="cursor-pointer"  size="sm" variant="ghost">
                   {page}
                 </Button>
               </Link>
@@ -77,7 +76,7 @@ const CustomPagination = ({
               </PaginationItem>
               <PaginationItem>
               <Link href={`${pathname}?${createQueryString('page', totalPages.toString())}`} passHref>
-                <Button size="sm" variant="outline">
+                <Button size="sm"  className="cursor-pointer" variant="outline">
                   {totalPages}
                 </Button>
               </Link>
@@ -87,7 +86,7 @@ const CustomPagination = ({
           {currentPage < totalPages && (
             <PaginationItem>
               <Link href={`${pathname}?${createQueryString('page', (currentPage + 1).toString())}`} passHref>
-              <Button size="sm" variant="ghost" ><ChevronRight /></Button>
+              <Button className="cursor-pointer" size="sm" variant="ghost" ><ChevronRight /></Button>
               </Link>
             </PaginationItem>
           )}
