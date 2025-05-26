@@ -7,35 +7,32 @@ import FloatingCart from "./components/floating_cart";
 import ProductDetail3 from "./components/product-details/product_detail3";
 import { useParams, usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { getSingleProduct } from "@/actions/productActions/productActions";
+import { get_single_products, getSingleProduct } from "@/actions/productActions/productActions";
+import { useQuery } from "@tanstack/react-query";
 
 export const ModernProductPage = () => {
-    const [product,setProduct]=useState<any | null>(null)
-       const idParam = useParams()
-   const id = Array.isArray(idParam) ? Number(idParam[0]) : Number(idParam);
-      useEffect(() => {
-         getSingleProduct({ id: id })
-            .then(result => {
-               // console.log(result)
-               if (result !== undefined || result !== null) {
-                  setProduct(result)
-               }
-   
-            })
-      }, [])
+   const idParam = useParams()
+   const id = idParam['product-id'];
+   console.log(idParam,id)
+
+     const { data: singleProduct, isLoading  } = useQuery({ 
+       queryKey: ['getSingleProduct', { id:Number(id)}], 
+       queryFn: get_single_products,
+      //  enabled: !isNaN(id),
+    });
 
    return (
       <div className="w-full my-20 px-10  ">
-         <ProductDetail3 product={product}/>
+         <ProductDetail3 product={singleProduct}/>
 
          {/* tab */}
          <div className="w-full my-10">
             {/* <ProductTabs /> */}
 
          </div>
-         <RelatedProduct id={id}/>
+         <RelatedProduct id={Number(id)}/>
 
-         <FloatingCart product={product}/>
+         <FloatingCart product={singleProduct}/>
       </div>
    )
 };
