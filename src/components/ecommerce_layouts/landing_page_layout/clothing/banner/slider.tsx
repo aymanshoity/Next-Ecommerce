@@ -1,7 +1,11 @@
 "use client"
 import Image from 'next/image';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-
+type Slide = {
+  id: number | string;
+  src: string;
+  alt: string;
+};
 const InfiniteCarousel = ({ 
   images = [],
   mobileImages = [],
@@ -10,6 +14,14 @@ const InfiniteCarousel = ({
   showDots = true,
   showArrows = true,
   className = ""
+}: {
+  images?: Slide[];
+  mobileImages?: Slide[];
+  autoPlay?: boolean;
+  autoPlayInterval?: number;
+  showDots?: boolean;
+  showArrows?: boolean;
+  className?: string;
 }) => {
   // Default images if none provided
   const defaultImages = [
@@ -41,7 +53,8 @@ const InfiniteCarousel = ({
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [isAutoPlaying, setIsAutoPlaying] = useState(autoPlay);
   const trackRef = useRef<HTMLDivElement>(null);
-  const autoPlayRef = useRef(null);
+  // For timers, use NodeJS.Timeout (for Node) or number (for browser)
+  const autoPlayRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   // Handle transition end to create seamless loop
   const handleTransitionEnd = useCallback(() => {
