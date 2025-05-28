@@ -84,10 +84,10 @@ const cartSlice = createSlice({
       calculation: (state) => {
          const cart = state.cart;
          const totalPrice = parseFloat(
-            cart.reduce((sum, item) => sum + item.price * item.quantity, 0).toFixed(2)
+            cart?.reduce((sum, item) => sum + item.price * item.quantity, 0).toFixed(2)
          );
          const single_product_totalVat = parseFloat(
-            cart.reduce((sum, item) =>
+            cart?.reduce((sum, item) =>
                sum + (item.quantity * item.price - (item.quantity * item.price / (1 + 7.5 / 100)))
                , 0).toFixed(2)
          );

@@ -47,7 +47,7 @@ function Shop2() {
    };
 
     const { data: products, isLoading  } = useQuery({ 
-       queryKey: ['getAllProducts', { page: productprops.current.page, pageSize: productprops.current.pageSize }], 
+       queryKey: ['getAllProducts', { page: page, pageSize: pageSize }], 
        queryFn: get_all_products,
     });
    
