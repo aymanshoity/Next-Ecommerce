@@ -1,22 +1,18 @@
-
-
 {
-   "john.doe@gmail.com": {
-     "header": "header1",
-     "footer": "footer5",
-     "shop": "shop1",
-     "filter":"filter_drawer",
-     "product": "product1",
-     "cart":"cart_drawer"
-   },
-   "jane.smith@yahoo.com": {
-     "header": "header1",
-     "footer": "footer_dropdown",
-     "shop": "shop2",
-     "filter":"filter2",
-     "product": "product1",
-     "cart":"cart_page"
-     
-   }
- }
- 
+  "john.doe@gmail.com": {
+    "header": "header1",
+    "footer": "footer5",
+    "shop": "shop2",
+    "filter": "filter_drawer",
+    "product": "product1",
+    "cart": "cart_drawer"
+  },
+  "jane.smith@yahoo.com": {
+    "header": "header1",
+    "footer": "footer_dropdown",
+    "shop": "shop2",
+    "filter": "filter2",
+    "product": "product1",
+    "cart": "cart_page"
+  }
+}
