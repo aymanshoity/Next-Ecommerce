@@ -40,7 +40,7 @@ const InfiniteCarousel = ({
   const [currentIndex, setCurrentIndex] = useState(1); // Start at first real slide
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [isAutoPlaying, setIsAutoPlaying] = useState(autoPlay);
-  const trackRef = useRef(null);
+  const trackRef = useRef<HTMLDivElement>(null);
   const autoPlayRef = useRef(null);
 
   // Handle transition end to create seamless loop
@@ -69,28 +69,24 @@ const InfiniteCarousel = ({
       }
     }
   }, [currentIndex, totalSlides]);
-
   // Go to specific slide
-  const goToSlide = useCallback((index) => {
+  const goToSlide = useCallback((index: number) => {
     if (isTransitioning) return;
     setIsTransitioning(true);
     setCurrentIndex(index + 1); // Add 1 because of clone at beginning
   }, [isTransitioning]);
-
   // Next slide
   const nextSlide = useCallback(() => {
     if (isTransitioning) return;
     setIsTransitioning(true);
     setCurrentIndex(prev => prev + 1);
   }, [isTransitioning]);
-
   // Previous slide
   const prevSlide = useCallback(() => {
     if (isTransitioning) return;
     setIsTransitioning(true);
     setCurrentIndex(prev => prev - 1);
   }, [isTransitioning]);
-
   // Auto play functionality
   useEffect(() => {
     if (isAutoPlaying) {
