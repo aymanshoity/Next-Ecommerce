@@ -1,7 +1,7 @@
-import { Shops, ShopPageFilters,ShopKey,ShopPageFilterKey } from '@/utils/components/component-list'
+import { Shops, ShopPageFilters, ShopKey, ShopPageFilterKey } from '@/utils/components/component-list'
 import userList from '../../../../user.json'
 import React from 'react'
-
+import { Suspense } from 'react'
 
 
 function Shop() {
@@ -9,17 +9,20 @@ function Shop() {
   const layout = userList[email]
   const ShopComponent = Shops[layout.shop as ShopKey];
   const ShopPageFilterComponent = ShopPageFilters[layout.filter as ShopPageFilterKey];
+
   return (
-    <div className='mt-8 px-8 lg:px-10  '>
-      {/* <h1 className=' text-2xl  font-semibold mb-10'>Our Shop</h1> */}
-      {/* <div className=' px-8 lg:px-10 h-fit flex flex-row justify-end my-5'>
+    <Suspense>
+      <div className='mt-8 px-8 lg:px-10  '>
+        {/* <h1 className=' text-2xl  font-semibold mb-10'>Our Shop</h1> */}
+        {/* <div className=' px-8 lg:px-10 h-fit flex flex-row justify-end my-5'>
 
-        <ShopPageFilterComponent />
+          <ShopPageFilterComponent />
 
 
-      </div> */}
-      <ShopComponent />
-    </div>
+        </div> */}
+        <ShopComponent />
+      </div>
+    </Suspense>
   )
 }
 
