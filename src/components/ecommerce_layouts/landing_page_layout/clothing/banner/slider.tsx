@@ -1,4 +1,5 @@
 "use client"
+import Image from 'next/image';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 
 const InfiniteCarousel = ({ 
@@ -156,7 +157,9 @@ const InfiniteCarousel = ({
               key={`${slide.id}-${index}`}
               className="min-w-full md:aspect-3/1 hidden lg:flex  relative"
             >
-              <img
+              <Image
+                width={800}
+                height={400}
                 src={slide.src}
                 alt={slide.alt}
                 className="w-full h-full object-cover"
@@ -168,7 +171,9 @@ const InfiniteCarousel = ({
               key={`${slide?.id}-${index}`}
               className="min-w-full lg:hidden aspect-3/4 relative"
             >
-              <img
+              <Image
+              width={300}
+              height={250}
                 src={slide?.src}
                 alt={slide?.alt}
                 className="w-full h-full object-cover"
