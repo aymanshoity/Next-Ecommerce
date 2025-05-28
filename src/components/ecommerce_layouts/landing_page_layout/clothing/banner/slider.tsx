@@ -169,6 +169,7 @@ const InfiniteCarousel = ({
               <Image
                 width={800}
                 height={400}
+                priority
                 src={slide.src}
                 alt={slide.alt}
                 className="w-full h-full object-cover"
@@ -183,6 +184,7 @@ const InfiniteCarousel = ({
               <Image
               width={300}
               height={250}
+              priority
                 src={slide?.src}
                 alt={slide?.alt}
                 className="w-full h-full object-cover"
@@ -220,7 +222,7 @@ const InfiniteCarousel = ({
       {/* Dots Indicators */}
       {/* mobile */}
       {showDots && (
-        <div className="absolute bottom-1 md:hidden  left-1/2 -translate-x-1/2 flex justify-center items-center py-6 space-x-2">
+        <div className="absolute bottom-1 lg:hidden  left-1/2 -translate-x-1/2 flex justify-center items-center py-6 space-x-2">
           {mobileSlides.map((_, index) => (
             <button
               key={index}
@@ -237,7 +239,7 @@ const InfiniteCarousel = ({
       )}
       {/* tab+laptop */}
       {showDots && (
-        <div className="absolute bottom-1 hidden left-1/2 -translate-x-1/2 md:flex md:justify-center md:items-center py-6 space-x-2">
+        <div className="absolute bottom-1 hidden left-1/2 -translate-x-1/2 md:flex lg:justify-center md:items-center py-6 space-x-2">
           {slides.map((_, index) => (
             <button
               key={index}
@@ -276,18 +278,39 @@ const BannerSlider = () => {
     { id: 3, src: 'https://anzaraltd.s3.amazonaws.com/ecommerce/Last-9-1-copy.jpg', alt: 'Forest Path' },
     { id: 4, src: 'https://anzaraltd.s3.amazonaws.com/ecommerce/Last-9-3-copy.jpg', alt: 'Desert Sunset' }
   ];
-  const customMobileImages = [
-     { id: 1, src: 'https://i.ibb.co/yBfVLFT7/himal-rana-sh0v-Vbb1-Ck-unsplash.jpg', alt: 'Mountain Landscape' },
-    { id: 2, src: 'https://i.ibb.co/WNxSp064/angela-bailey-tu-Jtzgh-Mu-Ew-unsplash-1.jpg', alt: 'Forest Path' },
-    { id: 3, src: 'https://i.ibb.co/8nZmQ9QX/element5-digital-ce-Wg-SMd8rv-Q-unsplash.jpg', alt: 'Desert Sunset' },
-    { id: 4, src: 'https://i.ibb.co/Xr4pF9RR/feey-qoeg-ZJ3yb-OY-unsplash.jpg', alt: 'Desert Sunset' },
-    { id: 5, src: 'https://i.ibb.co/vCpNFwsF/eaters-collective-12e-HC6-Fx-Pyg-unsplash.jpg', alt: 'Desert Sunset' },
-    { id: 6, src: 'https://i.ibb.co/3yd9wb3w/alireza-zarafshani-7-Cn-Wk58-Bs-Fk-unsplash.jpg', alt: 'Desert Sunset' },
-    { id: 7, src: 'https://i.ibb.co/wrzTXs4Y/bulbul-ahmed-KVo-Wg1-W2ztk-unsplash.jpg', alt: 'Desert Sunset' },
-    { id: 8, src: 'https://i.ibb.co/vxs3JDdR/naeem-ad-pkk-1-JMvj3-M-unsplash.jpg', alt: 'Desert Sunset' },
-    { id: 9, src: 'https://i.ibb.co/5hjPP59B/alexander-andrews-Ofv-V-jkgrf-Q-unsplash.jpg', alt: 'Desert Sunset' },
-    
-  ];
+const customMobileImages = [
+  {
+    id: 1,
+    src: 'https://shordindu.com.bd/wp-content/uploads/2024/06/DSC07466-copy-600x600.jpg',
+    alt: 'Bag',
+  },
+  {
+    id: 2,
+    src: 'https://shordindu.com.bd/wp-content/uploads/2023/10/THR01730-600x600.jpg',
+    alt: 'Model',
+  },
+  {
+    id: 3,
+    src: 'https://shordindu.com.bd/wp-content/uploads/2024/02/DSC04948-S-copy-1-600x600.jpg',
+    alt: 'Baggy',
+  },
+  {
+    id: 4,
+    src: 'https://shordindu.com.bd/wp-content/uploads/2025/05/DSC04873-Edit-600x600.jpg',
+    alt: 'Electronics',
+  },
+  {
+    id: 5,
+    src: 'https://shordindu.com.bd/wp-content/uploads/2024/03/DSC05251-copy-600x600.jpg',
+    alt: 'Clothe',
+  },
+  {
+    id: 6,
+    src: 'https://shordindu.com.bd/wp-content/uploads/2024/06/DSC07830-copy-600x600.jpg',
+    alt: 'Clothe',
+  },
+];
+
 
   return (
         <InfiniteCarousel

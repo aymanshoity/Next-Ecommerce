@@ -10,7 +10,7 @@ const nextConfig: NextConfig = {
   },
   images: {
     domains: [
-      'anzaraltd.s3.amazonaws.com',
+      'anzaraltd.s3.amazonaws.com','shordindu.com.bd',
       'i.ibb.co',
       // add any other domains you use for images
     ],
