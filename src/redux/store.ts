@@ -33,9 +33,9 @@ const store = configureStore({
 })
 
 let persist: ReturnType<typeof persistStore> | undefined = undefined;
-if (typeof window !== 'undefined') {
+
   persist = persistStore(store);
-}
+
 export { persist };
 export default store;
 export type RootState = ReturnType<typeof store.getState>;

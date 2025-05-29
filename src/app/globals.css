@@ -145,6 +145,21 @@
  transition: transform 0.4s ease-in-out,opacity 0.3s ease-in-out;
  bottom: -30px;
 }
+.category {
+  opacity: 0;
+  transform: translateY(30px); /* Start 30px below */
+  transition: transform 0.4s ease-in-out, opacity 0.3s ease-in-out;
+}
+
+.category:hover {
+  opacity: 0.85;               /* Semi-transparent on hover */
+  transform: translateY(0);    /* Move to original position (rise up) */
+ 
+}
+.product_card:hover .category {
+  opacity: 0.85;
+  transform: translateY(0);
+}
 
 .product_card:hover .heart-icon{
   opacity:1;
