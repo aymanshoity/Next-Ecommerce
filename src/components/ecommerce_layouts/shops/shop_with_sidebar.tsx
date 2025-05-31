@@ -12,7 +12,7 @@ import { Button } from '@/components/ui/button';
 import SliderCard from './_components/slider-card';
 import BasicCard from './_components/basic-card';
 import FilterDropdown from './_components/_others/filter-dropdown';
-import { get_all_products, getAllProducts } from '@/actions/productActions/productActions';
+import { get_all_products, getAllProducts, get_all_categories } from '@/actions/productActions/productActions';
 import { useQuery } from '@tanstack/react-query';
 import CustomPagination from '@/components/custom-pagination';
 import { useSearchParams } from 'next/navigation';
@@ -36,10 +36,11 @@ const categories = [
 ]
 function Shop2() {
    const [gridNum, setGridNum] = useState(4)
-     const searchParamss = useSearchParams();
-       const page = searchParamss.get('page') ? Number(searchParamss.get('page')) : 1;
-       const pageSize = searchParamss.get('pageSize') ? Number(searchParamss.get('pageSize')) : 4;
-   console.log(gridNum)
+   const searchParamss = useSearchParams();
+   const page = searchParamss.get('page') ? Number(searchParamss.get('page')) : 1;
+   const pageSize = searchParamss.get('pageSize') ? Number(searchParamss.get('pageSize')) : 4;
+   const category = searchParamss.get('category') ? String(searchParamss.get('category')) : "";
+   const brand = searchParamss.get('brand') ? String(searchParamss.get('brand')) : "";
    const gridClasses: Record<number, string> = {
       2: "xl:grid-cols-2",
       3: "xl:grid-cols-3",
@@ -47,9 +48,16 @@ function Shop2() {
    };
 
     const { data: products, isLoading  } = useQuery({ 
-       queryKey: ['getAllProducts', { page: page, pageSize: pageSize }], 
+       queryKey: ['getAllProducts', { page: page, pageSize: pageSize, category: category, brand:brand }], 
        queryFn: get_all_products,
     });
+
+    const { data: categories, isLoading: categoryIsLoading  } = useQuery({ 
+       queryKey: ['getAllCategories'], 
+       queryFn: get_all_categories,
+    });
+
+   //  console.log(categories)
    
    // useEffect(()=>{
    //    getAllProducts(productprops.current)
@@ -63,10 +71,10 @@ function Shop2() {
 
    // },[reload])
    return (
-      <div className='bg-white my-10 w-full  px-8 lg:px-10'>
+      <div className='bg-white my-10 w-full  '>
        
 
-         <div className='flex flex-row items-center gap-4 w-full justify-end my-10'>
+         {/* <div className='flex flex-row items-center gap-4 w-full justify-end my-10'>
          
             {
                [2,3, 4 ].map((num, ind) => (
@@ -76,14 +84,14 @@ function Shop2() {
           
          
            <FilterDropdown />
-         </div>
+         </div> */}
          <section className='w-full flex md:flex-row flex-col mb-10  gap-10'>
             <div className='md:w-1/5 hidden md:flex flex-col lg:p-4 '>
-               <FilterSideBar2 />
+               {!categoryIsLoading && <FilterSideBar2 categories={categories} />}
             </div>
-            <div className=' md:hidden lg:p-4'>
+            {/* <div className=' md:hidden lg:p-4'>
                <FilterDrawer />
-            </div>
+            </div> */}
             <div className={clsx("md:w-4/5  h-fit  grid gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3",
                `${gridClasses[gridNum]}`)}>
                {

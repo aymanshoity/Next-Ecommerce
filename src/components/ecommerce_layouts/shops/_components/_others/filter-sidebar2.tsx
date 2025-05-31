@@ -9,6 +9,10 @@ import {
    AccordionItem,
    AccordionTrigger,
 } from "@/components/ui/accordion"
+import { usePathname, useSearchParams } from "next/navigation";
+import { useCallback } from "react";
+import Link from "next/link";
+import CategoryTree from './tree-select-category';
 // import { ChevronDown, ChevronUp } from 'lucide-react';
 const sizes = [
    {
@@ -105,8 +109,15 @@ const colors = [
 
 
 
-function FilterSideBar2() {
-   const [categories, setCategories] = useState('')
+function FilterSideBar2({categories}) {
+   console.log(categories)
+   const pathname = usePathname()
+   const searchParams = useSearchParams()
+   const searchedCategory = searchParams.get('category') ? String(searchParams.get('category')) : "";
+   const brand = searchParams.get('brand') ? String(searchParams.get('brand')) : "";
+   
+   
+   // const [categories, setCategories] = useState('')
    const [size, setSize] = useState('')
    const [color, setColor] = useState('')
    const [sortIndex, setSortIndex] = useState('')
@@ -116,17 +127,26 @@ function FilterSideBar2() {
    };
    return (
       <div>
-         <h1 className='font-bold text-xl'>Filter By</h1>
+         <h1 className='font-semibold'>Filter By</h1>
          <div className='my-5'>
             <Accordion type="single" defaultValue='item-1'>
                <AccordionItem value="item-1">
-                  <AccordionTrigger className='font-bold text-sm  my-3 cursor-pointer'>CATEGORIES</AccordionTrigger>
+                  <AccordionTrigger className='font-bold text-sm  cursor-pointer'>CATEGORIES</AccordionTrigger>
                   <AccordionContent>
-                     {
-                        lifestyleCategories.map((category, index) => {
-                           return <p onClick={() => setCategories(category?.value)} className={`my-2 w-fit cursor-pointer hover:text-red-600 ${categories === category?.value && 'text-red-600 '}`} key={index}>{category?.label}</p>
+                     {/* {
+                        categories.categories.map((category, index) => {
+                           return <Link href={`${pathname}?${createQueryString('category', (category.slug).toString())}`} passHref>
+                           <p // onClick={() => setCategories(category?.value)} 
+                           className={`my-2 w-fit cursor-pointer hover:text-red-600 ${searchedCategory === category?.slug && 'text-red-600 '}`}
+                           key={index}>
+                              {category?.title}
+                           </p>
+                           </Link>
                         })
                      }
+                   */}
+
+                     <CategoryTree data={categories} searchedCategory={searchedCategory}/>
                   </AccordionContent>
                </AccordionItem>
             </Accordion>
@@ -136,7 +156,7 @@ function FilterSideBar2() {
 
          </div>
          <hr />
-         <div className='my-5'>
+         {/* <div className='my-5'>
             <Accordion type="single" collapsible>
                <AccordionItem value="item-1">
                   <AccordionTrigger className='font-bold text-sm  my-3 cursor-pointer'>COLORS</AccordionTrigger>
@@ -152,8 +172,8 @@ function FilterSideBar2() {
 
 
 
-         </div>
-         <hr />
+         </div> */}
+         {/* <hr />
          <div className='my-5'>
             <Accordion type="single" collapsible>
                <AccordionItem value="item-1">
@@ -167,13 +187,10 @@ function FilterSideBar2() {
                   </AccordionContent>
                </AccordionItem>
             </Accordion>
-
-
-
          </div>
-         <hr />
+         <hr /> */}
 
-         <div>
+         {/* <div>
             <h1 className='font-semibold text-sm  my-5 '>SIZES</h1>
             <CategoryBox categorylist={sizes} />
 
@@ -191,7 +208,7 @@ function FilterSideBar2() {
          <div className='flex flex-col items-start justify-center gap-5'>
             <Button className='mt-5 w-full' variant={'default'}>Filter</Button>
             <Button className=' w-full' variant={'outline'}>Reset</Button>
-         </div>
+         </div> */}
       </div >
    )
 }

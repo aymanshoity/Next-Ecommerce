@@ -12,6 +12,7 @@ type ProductProps= {
       id: number;
       title: string;
       selling_price: number;
+      images: any;
    }
 }
 
@@ -21,7 +22,7 @@ function SliderCard({ item }: ProductProps) {
       <div key={item.id} className='relative product_card hover:shadow-2xl border  h-fit '
         
       >
-        <ImageSlider item={item} />
+         <ImageSlider item={item} />
          <AnimatedSlider item={{ ...item, id: item.id }} />
          <Badge className='absolute top-6 left-6 size-12 rounded-full'>20%</Badge>
       </div>

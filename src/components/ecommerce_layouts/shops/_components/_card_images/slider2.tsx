@@ -5,30 +5,31 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
-interface ProductProps {
+type ProductProps= {
    item: {
       id: number;
       title: string;
       selling_price: number;
+      images: any;
    }
 }
 
 function ImageSlider({ item }: ProductProps) {
   const [currentSlider, setCurrentSlider] = useState(0);
   const [arrowOpacity, setArrowOpacity] = useState(0);
-  const sliderImages = ['/product_image/electronic.png', '/product_image/bag.png'];
+  // const sliderImages = ['/product_image/electronic.png', '/product_image/bag.png'];
 
   const prevSlider = () => {
     setCurrentSlider((prev) =>
-      prev === 0 ? sliderImages.length - 1 : prev - 1
+      prev === 0 ? item.images.length - 1 : prev - 1
     );
   };
 
   const nextSlider = useCallback(() => {
     setCurrentSlider((prev) =>
-      prev === sliderImages.length - 1 ? 0 : prev + 1
+      prev === item.images.length - 1 ? 0 : prev + 1
     );
-  }, [sliderImages.length]);
+  }, [item.images.length]);
 
   return (
     <div className="relative mx-auto w-full max-w-[800px]">
@@ -59,13 +60,13 @@ function ImageSlider({ item }: ProductProps) {
           className="flex w-full h-full transition-transform duration-500 ease-in-out"
           style={{ transform: `translateX(-${currentSlider * 100}%)` }}
         >
-          {sliderImages.map((slide, index) => (
+          {item.images.map((slide, index) => (
             <div
               key={index}
               className="relative w-full flex-shrink-0 aspect-[3/4]"
             >
               <Image
-                src={slide}
+                src={slide.image}
                 alt={`Slider - ${index + 1}`}
                 fill
                 loading="lazy"

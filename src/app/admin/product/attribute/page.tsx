@@ -9,6 +9,7 @@ import CustomBreadcrumb, { breadcrumbSchemaType} from '@/components/custom-bread
 import { useSearchParams } from 'next/navigation';
 
 
+
 export default function Page() {
   // const [searchParams, setSearchParams] = useState({ page: 1, pageSize: 1 });
   const searchParamss = useSearchParams();
