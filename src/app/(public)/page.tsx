@@ -7,17 +7,23 @@ import GridedCategory from "@/components/ecommerce_layouts/landing_page_layout/c
 import Grid3 from "@/components/ecommerce_layouts/landing_page_layout/clothing/category/grid3";
 import GridedGaplessCategory from "@/components/ecommerce_layouts/landing_page_layout/clothing/category/grid_gapless";
 import InstaLookBook from "@/components/ecommerce_layouts/landing_page_layout/clothing/instalook/instabook";
+import Offer from "@/components/ecommerce_layouts/landing_page_layout/clothing/offer/offer";
+import NewArrivalProducts from "@/components/ecommerce_layouts/landing_page_layout/clothing/products/new_arrival";
 import HomeProducts from "@/components/ecommerce_layouts/landing_page_layout/clothing/products/products";
+import { ClientsDiary } from "@/components/ecommerce_layouts/landing_page_layout/clothing/testimonial/clients_diary";
 
 export default function Home() {
   return (
     <>
     <BannerSlider/>
-   <BasicCategory/>
+   {/* <BasicCategory/> */}
    {/* <GridedCategory/> */}
    <Grid3/>
-   <HomeProducts/>
-   <InstaLookBook/>
+   {/* <HomeProducts/> */}
+   <NewArrivalProducts/>
+   {/**/}
+   <Offer/>
+   <ClientsDiary/>
    
     </>
   );
