@@ -43,9 +43,9 @@ function CartDrawer() {
 
 
       <Sheet open={open} onOpenChange={setOpen}>
-         <SheetTrigger className="relative ml-5 w-fit cursor-pointer rounded-full">
+         <SheetTrigger className="relative  w-fit cursor-pointer rounded-full">
             <ShoppingCart onClick={() => setOpen(true)} className="size-5" />
-            <span className="absolute -right-5 -top-4 flex size-4 items-center justify-center rounded-full  text-center text-[12px] font-bold ">{cart.length}</span>
+            <span className="absolute -right-3 -top-1 flex size-4 items-center justify-center rounded-full  text-center text-[12px] font-bold ">{cart.length}</span>
 
          </SheetTrigger>
          <SheetContent className='overflow-y-auto '>

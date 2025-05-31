@@ -9,7 +9,7 @@ type FooterProps = {
 
 function NavItemFlat({ footerData }: FooterProps) {
   return (
-   <div className="">
+   <div className="h-full">
    {footerData.map((section, index) => (
      <div key={index}>
        {section.type === 'pageRoutes' && (

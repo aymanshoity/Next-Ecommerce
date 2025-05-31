@@ -9,12 +9,10 @@ type FooterProps = {
 };
 const Footer1: React.FC<FooterProps> = ({ footerData }) => {
   return (
-    <footer className="border text-gray-400  w-[85%] mx-auto  bg-[#eeeeee]">
-      {/* Copyright */}
-      <div className=" flex lg:flex-row flex-col-reverse items-center justify-center lg:justify-between text-sm gap-4  my-8 ">
-        <CopyRight footerData={footerData} />
-        <NavItemFlat footerData={footerData} />
-      </div>
+    <footer className="h-fit w-[85%] mx-auto bg-[#eeeeee] flex lg:flex-row flex-col-reverse items-center justify-center lg:justify-between text-sm gap-4 py-8">
+      <CopyRight footerData={footerData} />
+      <NavItemFlat footerData={footerData} />
+
     </footer>
   );
 };

@@ -11,7 +11,7 @@ type FooterProps = {
 
 function NavItemsSubscription({ footerData }: FooterProps) {
   return (
-    <div className='grid grid-cols-1  gap-8 lg:grid-cols-2 xl:grid-cols-3 px-10 items-start my-14'>
+    <div className='w-[85%] mx-auto grid grid-cols-1  gap-8 lg:grid-cols-2 xl:grid-cols-3 px-10 items-start my-14'>
       <Subscription2/>
       
       <div className="w-full lg:text-md text-sm mx-auto ">

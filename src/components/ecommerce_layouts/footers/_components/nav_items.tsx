@@ -11,7 +11,7 @@ type FooterProps = {
 
 function NavItems({ footerData }: FooterProps) {
   return (
-    <div className='grid grid-cols-1  gap-8 lg:grid-cols-4  px-10 items-start my-14'>
+    <div className='w-[85%] mx-auto grid grid-cols-1  gap-8 lg:grid-cols-4  items-start my-14'>
       <div className="flex-1  w-full flex flex-col  gap-2  lg:items-start  lg:justify-between  items-center justify-center">
         <div>
         {footerData.map((section, index) => (
