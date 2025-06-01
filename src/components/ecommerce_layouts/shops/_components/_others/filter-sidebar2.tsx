@@ -13,6 +13,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { useCallback } from "react";
 import Link from "next/link";
 import CategoryTree from './tree-select-category';
+import { Checkbox } from '@/components/ui/checkbox';
 // import { ChevronDown, ChevronUp } from 'lucide-react';
 
 
@@ -67,13 +68,13 @@ function FilterSideBar2({filters}: any) {
                            filters.currentAttributes.map((filter: any, index: any) => {
                               if(filter.attributeId == attribute.id)
                                  return <Link className="flex items-center gap-2 flex-1" href={`${pathname}?${createQueryString({'page': '1','attribute': attributeArray.includes(filter.attributeVariationId.toString()) ? (attributeArray.filter(item => item !== filter.attributeVariationId.toString())).map(x => x.trim()).join(',') :  attributeArray.length > 0 ? attributeArray.map(x => x.trim()).join(',')+","+filter.attributeVariationId : filter.attributeVariationId })}`}
-   
                                  passHref>
-                                    <div key={index} className="flex items-center gap-2 flex-1 my-2">
+                                    {/* <div key={index} className="flex items-center gap-2 flex-1 my-2">
                                     <span>
                                        {filter.title}
                                     </span>
-                                    </div>
+                                    </div> */}
+                                    <Checkbox checked={attributeArray.includes(filter.attributeVariationId.toString())} className=" my-2" />{filter.title}
                                  </Link>
                            })
                         }
