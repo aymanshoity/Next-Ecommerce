@@ -12,16 +12,14 @@ import { ClientsDiary } from "@/components/ecommerce_layouts/landing_page_layout
 export default function Home() {
   return (
     <>
-    <BannerSlider/>
-   {/* <BasicCategory/> */}
-   {/* <GridedCategory/> */}
-   <Grid3/>
-   {/* <HomeProducts/> */}
-   <NewArrivalProducts/>
-   {/**/}
-   <Offer/>
-   <ClientsDiary/>
-   
+    {/* clothing */}
+      <BannerSlider />
+      <Grid3 />
+      <NewArrivalProducts />
+      <Offer />
+      <ClientsDiary />
+      {/* electronic product */}
+     <Te
     </>
   );
 }

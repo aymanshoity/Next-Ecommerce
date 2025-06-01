@@ -26,7 +26,7 @@ type Product = {
 function NewArrivalProducts() {
   const [hover, setHover] = useState<number | null>(null)
      const { data: homeproducts, isLoading  } = useQuery({ 
-       queryKey: ['getAllProducts', { page: 1, pageSize: 12 }], 
+       queryKey: ['getAllProducts', { page: 1, pageSize: 12, category: ' ', brand: ' ' }], 
        queryFn: get_all_products,
     });
    
