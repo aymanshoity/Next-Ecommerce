@@ -12,7 +12,7 @@ type FooterProps = {
 };
 const Footer4: React.FC<FooterProps> = ({footerData}) => {
   return (
-    <footer className=" pt-8 ">
+    <footer className="mt-20 pt-8 bg-[#eeeeee] ">
       <hr />
       <NavItemsSubscription footerData={footerData}/>
       <hr />

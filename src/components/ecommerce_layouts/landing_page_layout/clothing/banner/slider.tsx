@@ -164,7 +164,7 @@ const InfiniteCarousel = ({
           {extendedSlides.map((slide, index) => (
             <div
               key={`${slide.id}-${index}`}
-              className="min-w-full md:aspect-3/1 hidden lg:flex  relative"
+              className="min-w-full  hidden md:flex  relative"
             >
               <Image
                 width={800}
@@ -179,7 +179,7 @@ const InfiniteCarousel = ({
           {extendedMobileSlides.map((slide, index) => (
             <div
               key={`${slide?.id}-${index}`}
-              className="min-w-full lg:hidden aspect-3/4 relative"
+              className="min-w-full md:hidden  relative"
             >
               <Image
               width={300}
