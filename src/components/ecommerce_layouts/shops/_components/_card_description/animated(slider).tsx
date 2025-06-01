@@ -28,20 +28,19 @@ function AnimatedSlider({ item }: ProductProps) {
     discount: 0
   }
   return (
-    <div className='p-2  details bg-white'>
-
-      <span className=''>
-        <Link href={`/shop/${item.id}`}><p className='my-2  lg:text-lg font-semibold'>{item?.title}</p></Link>
-        <Link href={`/shop/${item.id}`}> <p className='text-2xl'>{item?.selling_price} $</p></Link>
+    <div className='pt-4 px-4 border details bg-white'>
+      <span className='my-2'>
+        <Link href={`/shop/${item.id}`}><p className='font-regular'>{item?.title}</p></Link>
+        <Link href={`/shop/${item.id}`}> <p className='text-sm font-semibold'>{item?.selling_price} BDT</p></Link>
       </span>
-      <span  className='flex justify-between  cart mt-3'><span 
+      <span  className='flex justify-between my-2 cart'><span 
       onClick={() => {
         dispatch(addToCart(cartItemSend))
         return toast("New In to Cart", {description: `${item.title} Added to the Cart`,})
       }
-      } className='cursor-pointer'
-      >Add to Cart</span><span>
-        <span className='flex gap-5'><Heart onClick={()=> 
+      } className='cursor-pointer my-2 text-sm font-semibold'
+      >ADD TO CART</span><span>
+      <span className='flex gap-4'><Heart onClick={()=> 
          { dispatch(addToWishBucket(cartItemSend))
           return toast("New In to WishList", {description: `${item.title} Added to the Wish Bucket`,})}
           

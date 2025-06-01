@@ -13,6 +13,21 @@ const nextConfig: NextConfig = {
         hostname: 'icthub-ecommerce.s3.ap-southeast-1.amazonaws.com',
         pathname: '**', // Match all paths under the hostname
       },
+      {
+        protocol: 'https',
+        hostname: 'anzaraltd.s3.amazonaws.com',
+        pathname: '**', // Match all paths under the hostname
+      },
+      {
+        protocol: 'https',
+        hostname: 'shordindu.com.bd',
+        pathname: '**', // Match all paths under the hostname
+      },
+      {
+        protocol: 'https',
+        hostname: 'i.ibb.co',
+        pathname: '**', // Match all paths under the hostname
+      },
       
     ],
   },
@@ -20,13 +35,7 @@ const nextConfig: NextConfig = {
   experimental: {
     authInterrupts: true,
   },
-  images: {
-    domains: [
-      'anzaraltd.s3.amazonaws.com','shordindu.com.bd',
-      'i.ibb.co',
-      // add any other domains you use for images
-    ],
-  },
+  
 };
 
 export default nextConfig;

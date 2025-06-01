@@ -84,12 +84,12 @@ function Shop2() {
                <FilterDrawer />
             </div> */}
             <div className='md:w-4/5'>
-            <div className={clsx("h-fit  grid gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3",
+            <div className={clsx("h-fit grid gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3",
                `${gridClasses[gridNum]}`)}>
                {
                   products?.data?.map((item: any) => {
-                     return <BasicCard key={item.id} item={item} />
-                     // return <SliderCard key={item?.id} item={item} />
+                     // return <BasicCard key={item.id} item={item} />
+                     return <SliderCard key={item?.id} item={item} />
                   })
                }
             
