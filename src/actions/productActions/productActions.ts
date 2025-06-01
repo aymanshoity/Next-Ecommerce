@@ -41,10 +41,10 @@ export const getAllProducts = async (
 
 
 
-export const get_all_products = async ({ queryKey }: { queryKey: [string, { page: number, pageSize: number, category: string, brand: string }] }) => {
-  const [, { page, pageSize, category, brand }] = queryKey;
+export const get_all_products = async ({ queryKey }: { queryKey: [string, { page: number, pageSize: number, category: string, brand: string, attributeArray: string[] }] }) => {
+  const [, { page, pageSize, category, brand, attributeArray }] = queryKey;
   const config = await getConfig();
-  const response = await Axios.get(process.env.NEXT_PUBLIC_BACKEND_API_URL + `products/shop?page=${page}&pageSize=${pageSize}&category=${category}&brand=${brand}`);
+  const response = await Axios.get(process.env.NEXT_PUBLIC_BACKEND_API_URL + `products/shop?page=${page}&pageSize=${pageSize}&category=${category}&brand=${brand}&attributeArray=${attributeArray}`);
   // console.log(response)
   if (response.status === 200) {
     return response?.data;
@@ -94,12 +94,11 @@ export const get_all_categories = async () => {
 };
 
 
-export const get_all_filters = async () => {
-  const config = await getConfig();
-  const response = await Axios.get(process.env.NEXT_PUBLIC_BACKEND_API_URL + `products/categories/all`, config);
+export const get_all_filters = async ({ queryKey }: { queryKey: [string, {category: string, brand: string }] }) => {
+  const [, {category, brand }] = queryKey;
+  const response = await Axios.get(process.env.NEXT_PUBLIC_BACKEND_API_URL + `products/shop/filters?category=${category}&brand=${brand}`);
   // console.log(response)
   if (response.status === 200) {
     return response?.data;
   }
-
 };

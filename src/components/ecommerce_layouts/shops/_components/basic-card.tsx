@@ -29,9 +29,11 @@ type ProductProps ={
 function BasicCard({ item }: ProductProps): JSX.Element {
    const [hover, setHover] = useState<number | null>(null)
    return (
-      <Link href={`http://localhost:3000/shop/${item.id}`} key={item.id} className='relative product_card hover:shadow-2xl'
+      <Link 
+      href={`/shop/${item.id}`}
+      // key={item.id}
+      className='relative product_card hover:shadow-2xl'
       >
-
          <CardImage3 item={item}/>
          {/* <Magnify item={item} /> */}
          <Animated item={item} />

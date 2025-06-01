@@ -12,7 +12,7 @@ import { Button } from '@/components/ui/button';
 import SliderCard from './_components/slider-card';
 import BasicCard from './_components/basic-card';
 import FilterDropdown from './_components/_others/filter-dropdown';
-import { get_all_products, getAllProducts, get_all_categories } from '@/actions/productActions/productActions';
+import { get_all_products, get_all_filters, get_all_categories } from '@/actions/productActions/productActions';
 import { useQuery } from '@tanstack/react-query';
 import CustomPagination from '@/components/custom-pagination';
 import { useSearchParams } from 'next/navigation';
@@ -36,11 +36,15 @@ const categories = [
 ]
 function Shop2() {
    const [gridNum, setGridNum] = useState(4)
-   const searchParamss = useSearchParams();
-   const page = searchParamss.get('page') ? Number(searchParamss.get('page')) : 1;
-   const pageSize = searchParamss.get('pageSize') ? Number(searchParamss.get('pageSize')) : 4;
-   const category = searchParamss.get('category') ? String(searchParamss.get('category')) : "";
-   const brand = searchParamss.get('brand') ? String(searchParamss.get('brand')) : "";
+   const searchParams = useSearchParams();
+   const page = searchParams.get('page') ? Number(searchParams.get('page')) : 1;
+   const pageSize = searchParams.get('pageSize') ? Number(searchParams.get('pageSize')) : 20;
+   const category = searchParams.get('category') ? String(searchParams.get('category')) : "";
+   const brand = searchParams.get('brand') ? String(searchParams.get('brand')) : "";
+   const raw = searchParams.get('attribute');
+   let attributeArray: any[] = raw ? raw.split(',') : [];
+
+   
    const gridClasses: Record<number, string> = {
       2: "xl:grid-cols-2",
       3: "xl:grid-cols-3",
@@ -48,13 +52,13 @@ function Shop2() {
    };
 
     const { data: products, isLoading  } = useQuery({ 
-       queryKey: ['getAllProducts', { page: page, pageSize: pageSize, category: category, brand:brand }], 
+       queryKey: ['getAllProducts', { page: page, pageSize: pageSize, category: category, brand:brand, attributeArray:attributeArray }], 
        queryFn: get_all_products,
     });
 
-    const { data: categories, isLoading: categoryIsLoading  } = useQuery({ 
-       queryKey: ['getAllCategories'], 
-       queryFn: get_all_categories,
+    const { data: filters, isLoading: filtersIsLoading  } = useQuery({ 
+       queryKey: ['getAllFilters', {category: category, brand:brand }], 
+       queryFn: get_all_filters,
     });
 
    //  console.log(categories)
@@ -87,7 +91,7 @@ function Shop2() {
          </div> */}
          <section className='w-full flex md:flex-row flex-col mb-10  gap-10'>
             <div className='md:w-1/5 hidden md:flex flex-col lg:p-4 '>
-               {!categoryIsLoading && <FilterSideBar2 categories={categories} />}
+               {!filtersIsLoading && <FilterSideBar2 filters={filters} />}
             </div>
             {/* <div className=' md:hidden lg:p-4'>
                <FilterDrawer />
@@ -96,7 +100,7 @@ function Shop2() {
                `${gridClasses[gridNum]}`)}>
                {
                   products?.data?.map((item: any) => {
-                     return <BasicCard key={item?.id} item={item} />
+                     return <BasicCard key={item.id} item={item} />
                      // return <SliderCard key={item?.id} item={item} />
                   })
                }

@@ -19,17 +19,17 @@ function BasicCategory({}: Props) {
     <div className='w-[95%] mx-auto '>
       <h1 className='my-5 text-2xl'>Top Categories</h1>
       <div className='grid  lg:grid-cols-6 md:grid-cols-3  grid-cols-2 gap-5'>
-      {category?.map((item, idx) => (
-         <Image
-            key={item.category_id}
-            width={200}
-            height={300}
-            src={item.category_image}
-            alt={item.category_name}
-            className='aspect-3/4'
-         />
-      ))}
-</div>
+         {category?.map((item, idx) => (
+            <Image
+               key={item.category_id}
+               width={200}
+               height={300}
+               src={item.category_image}
+               alt={item.category_name}
+               className='aspect-3/4'
+            />
+         ))}
+      </div>
     </div>
   )
 }
