@@ -37,7 +37,7 @@ function Shop2() {
    const [gridNum, setGridNum] = useState(4)
    const searchParams = useSearchParams();
    const page = searchParams.get('page') ? Number(searchParams.get('page')) : 1;
-   const pageSize = searchParams.get('pageSize') ? Number(searchParams.get('pageSize')) : 20;
+   const pageSize = searchParams.get('pageSize') ? Number(searchParams.get('pageSize')) : 12;
    const category = searchParams.get('category') ? String(searchParams.get('category')) : "";
    const brand = searchParams.get('brand') ? String(searchParams.get('brand')) : "";
    const raw = searchParams.get('attribute');
@@ -65,24 +65,24 @@ function Shop2() {
       <div className='bg-white my-10 w-full  '>
        
 
-         {/* <div className='flex flex-row items-center gap-4 w-full justify-end my-10'>
+         <div className='flex flex-row items-center gap-4 w-full justify-end my-10'>
          
-            {
+            {/* {
                [2,3, 4 ].map((num, ind) => (
                   <Button className='cursor-pointer ' onClick={() => setGridNum(num)} variant={'default'} key={ind}>{num}</Button>
                ))
-            }
+            } */}
           
          
-           <FilterDropdown />
-         </div> */}
+           {/* <FilterDropdown /> */}
+         </div>
          <section className='w-full flex md:flex-row flex-col mb-10  gap-10'>
             <div className='md:w-1/5 hidden md:flex flex-col lg:p-4 '>
                {!filtersIsLoading && <FilterSideBar2 filters={filters} />}
             </div>
-            {/* <div className=' md:hidden lg:p-4'>
-               <FilterDrawer />
-            </div> */}
+            <div className=' md:hidden lg:p-4'>
+               {!filtersIsLoading && <FilterDrawer filters={filters} />}
+            </div>
             <div className='md:w-4/5'>
             <div className={clsx("h-fit grid gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3",
                `${gridClasses[gridNum]}`)}>

@@ -9,7 +9,7 @@ import {
    AccordionItem,
    AccordionTrigger,
 } from "@/components/ui/accordion"
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams, redirect } from "next/navigation";
 import { useCallback } from "react";
 import Link from "next/link";
 import CategoryTree from './tree-select-category';
@@ -23,10 +23,10 @@ function FilterSideBar2({filters}: any) {
    const searchParams = useSearchParams()
    const searchedCategory = searchParams.get('category') ? String(searchParams.get('category')) : "";
    const brand = searchParams.get('brand') ? String(searchParams.get('brand')) : "";
+   const min = searchParams.get('min') ? Number(searchParams.get('min')) : undefined;
+   const max = searchParams.get('max') ? Number(searchParams.get('max')) : undefined;
    const raw = searchParams.get('attribute');
    let attributeArray: any[] = raw ? raw.split(',') : [];
-
-   console.log(attributeArray)
    
    const [disabled, setDisabled] = useState(false);
    const onChange = (checked: boolean) => {
@@ -39,13 +39,33 @@ function FilterSideBar2({filters}: any) {
       searchParams.set(key, params[key]);
     }
     return searchParams.toString();
-  }
+   }
+   const createQueryStringSingle = useCallback(
+      (name: string, value: string) => {
+        const params = new URLSearchParams(searchParams.toString())
+        params.set(name, value)
+   
+        return params.toString()
+      },
+      [searchParams]
+    )
 
-  console.log(filters)
+//   console.log(filters)
+
+   const onChangeRange = (value: number[]) => {
+      // console.log('onChangeComplete: ', value[0]);
+      let min = value[0]
+      let max = value[1]
+      if(attributeArray.length > 0){
+         redirect(`${pathname}?${createQueryString({'page': '1','attribute': attributeArray.map(x => x.trim()).join(',') ,'min': min.toString(), 'max': max.toString()})}`)
+      }else{
+         redirect(`${pathname}?${createQueryString({'page': '1','min': min.toString(), 'max': max.toString()})}`)
+      }
+   };
 
    return (
       <div>
-         <h1 className='font-semibold'>Filter By</h1>
+         <h1 className='font-semibold mb-4'>FILTER BY</h1>
          <div className=''>
             <Accordion key={'a'} type="single" defaultValue='item-1'>
                <AccordionItem  value="item-1">
@@ -102,14 +122,14 @@ function FilterSideBar2({filters}: any) {
          </div>
          <hr /> */}
 
-         {/* 
-         <div>
-            <h1 className='font-semibold text-sm  my-5 '>PRICE RANGE</h1>
+         {filters.priceRange.min != filters.priceRange.max ?
+         <div key={"priceRange"}>
+            <h1 className='font-bold text-sm  my-5 '>PRICE RANGE</h1>
             <Slider
                trackStyle={[{ background: "#000000", height: '1px' }]}
-               range={{ draggableTrack: true }} defaultValue={[20, 50]} />
-         </div>
-         <hr />
+               range={{ draggableTrack: true }} defaultValue={[min, max]} min={filters.priceRange.min} max={filters.priceRange.max} onChangeComplete={onChangeRange} />
+         </div> : null }
+         {/* <hr />
          <div className='flex flex-col items-start justify-center gap-5'>
             <Button className='mt-5 w-full' variant={'default'}>Filter</Button>
             <Button className=' w-full' variant={'outline'}>Reset</Button>

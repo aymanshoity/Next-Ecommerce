@@ -110,7 +110,7 @@ const colors = [
 
 
 
-function FilterDrawer() {
+function FilterDrawer({filters}: any) {
    const [categories, setCategories] = useState('')
    const [size, setSize] = useState('')
    const [color, setColor] = useState('')
