@@ -127,7 +127,7 @@ function FilterSideBar2({filters}: any) {
             <h1 className='font-bold text-sm  my-5 '>PRICE RANGE</h1>
             <Slider
                trackStyle={[{ background: "#000000", height: '1px' }]}
-               range={{ draggableTrack: true }} defaultValue={[min, max]} min={filters.priceRange.min} max={filters.priceRange.max} onChangeComplete={onChangeRange} />
+               range={{ draggableTrack: true }} defaultValue={[Number(min), Number(max)]} min={filters.priceRange.min} max={filters.priceRange.max} onChangeComplete={onChangeRange} />
          </div> : null }
          {/* <hr />
          <div className='flex flex-col items-start justify-center gap-5'>
