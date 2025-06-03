@@ -18,7 +18,6 @@ import CustomPagination from '@/components/custom-pagination';
 import { useSearchParams } from 'next/navigation';
 
 
-
 const categories = [
    {
       value: "everything",
@@ -61,19 +60,7 @@ function Shop2() {
        queryFn: get_all_filters,
     });
 
-   //  console.log(categories)
-   
-   // useEffect(()=>{
-   //    getAllProducts(productprops.current)
-   //    .then(result=>{
-   //       console.log(result)
-   //       if(result.data){
-   //             setProducts(result.data)
-   //          }
-        
-   //    })
 
-   // },[reload])
    return (
       <div className='bg-white my-10 w-full  '>
        
@@ -96,18 +83,21 @@ function Shop2() {
             {/* <div className=' md:hidden lg:p-4'>
                <FilterDrawer />
             </div> */}
-            <div className={clsx("md:w-4/5  h-fit  grid gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3",
+            <div className='md:w-4/5'>
+            <div className={clsx("h-fit grid gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3",
                `${gridClasses[gridNum]}`)}>
                {
                   products?.data?.map((item: any) => {
-                     return <BasicCard key={item.id} item={item} />
-                     // return <SliderCard key={item?.id} item={item} />
+                     // return <BasicCard key={item.id} item={item} />
+                     return <SliderCard key={item?.id} item={item} />
                   })
                }
-
+            
+            </div>
+            <CustomPagination data={products} isLoading={isLoading}/>
             </div>
          </section>
-         <CustomPagination data={products} isLoading={isLoading}/>
+         
 
       </div>
    )
