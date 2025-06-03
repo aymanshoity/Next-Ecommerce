@@ -123,6 +123,7 @@ const CategoryTree = ({data, searchedCategory}: any) => {
           } ${selectedId === node.id ? 'bg-blue-50 border-l-2 border-blue-500' : ''}`}
           style={{ paddingLeft: `${paddingLeft + 8}px` }}
         >
+        
           <Link className="flex items-center gap-2 flex-1" href={`${pathname}?${createQueryString(
             {'page': '1','category': (node.slug).toString()}
             )}`} passHref>
@@ -132,6 +133,7 @@ const CategoryTree = ({data, searchedCategory}: any) => {
               </span>
             </div>
           </Link>
+
           {hasChildren && 
             <div className="flex items-center gap-2" onClick={(e) => handleNodeClick(node, e)}>
                 <ChevronDown 

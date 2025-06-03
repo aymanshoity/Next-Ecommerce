@@ -127,6 +127,11 @@
     @apply bg-background text-foreground;
   }
 }
+.container{
+  width: 85%;
+  margin-inline: auto
+  
+}
 
 .product_card{
   overflow: hidden;

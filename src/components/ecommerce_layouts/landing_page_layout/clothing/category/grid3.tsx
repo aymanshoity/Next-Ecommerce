@@ -19,7 +19,7 @@ function Grid3({ }: Props) {
    ]
 
    return (
-      <div className='w-[85%] mx-auto '>
+      <div className='container '>
          <h1 className='my-5 text-2xl font-semibold'>Top Categories</h1>
          <Separator className="my-4 bg-black" />
         

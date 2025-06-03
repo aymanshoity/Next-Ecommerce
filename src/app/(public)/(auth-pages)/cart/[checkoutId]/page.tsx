@@ -103,7 +103,7 @@ function CartCheckout() {
    };
 
    return (
-      <div className='w-[85%] mx-auto my-24'>
+      <div className='container my-24'>
          <div className='flex items-center justify-between'>
             <h1 className='text-2xl font-semibold mb-10'>Cart Checkout</h1>
             <Link href='/shop'>
