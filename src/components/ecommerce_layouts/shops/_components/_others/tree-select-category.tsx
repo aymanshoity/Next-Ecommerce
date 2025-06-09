@@ -102,13 +102,13 @@ const CategoryTree = ({data, searchedCategory}: any) => {
   //   [searchParams]
   // )
 
-  function createQueryString(params: Record<string, string>) {
-    const searchParams = new URLSearchParams();
-    for (const key in params) {
-      searchParams.set(key, params[key]);
-    }
-    return searchParams.toString();
-  }
+  // function createQueryString(params: Record<string, string>) {
+  //   const searchParams = new URLSearchParams();
+  //   for (const key in params) {
+  //     searchParams.set(key, params[key]);
+  //   }
+  //   return searchParams.toString();
+  // }
 
   const TreeNode = ({ node, level = 0 }) => {
     const hasChildren = node.children && node.children.length > 0;
@@ -124,9 +124,7 @@ const CategoryTree = ({data, searchedCategory}: any) => {
           style={{ paddingLeft: `${paddingLeft + 8}px` }}
         >
         
-          <Link className="flex items-center gap-2 flex-1" href={`${pathname}?${createQueryString(
-            {'page': '1','category': (node.slug).toString()}
-            )}`} passHref>
+          <Link className="flex items-center gap-2 flex-1" href={`/category/${node.slug}`} passHref>
             <div className="flex items-center gap-2 flex-1">
               <span className={`text-sm ${level === 0 ? 'text-gray-900 font-medium' : 'text-gray-700'}`}>
                 {node.title}
