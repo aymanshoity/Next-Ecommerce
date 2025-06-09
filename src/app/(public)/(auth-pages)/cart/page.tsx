@@ -63,7 +63,7 @@ function CartPage() {
 
    return (
 
-      <div className='w-[85%] mx-auto my-24'>
+      <div className='container my-24'>
          <div className='flex md:flex-row flex-col md:items-start  justify-between '>
             <h1 className=' text-2xl  font-semibold mb-10'>My Shopping Cart</h1>
             <Link className=' flex justify-end mb-5' href='/shop'>
