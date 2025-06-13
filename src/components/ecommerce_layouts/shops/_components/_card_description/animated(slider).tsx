@@ -30,8 +30,8 @@ function AnimatedSlider({ item }: ProductProps) {
   return (
     <div className='pt-4 px-4 details bg-white'>
       <span className='my-2'>
-        <Link href={`/shop/${item.id}`}><p className='font-regular'>{item?.title}</p></Link>
-        <Link href={`/shop/${item.id}`}> <p className='text-sm font-semibold'>{item?.selling_price} BDT</p></Link>
+        <Link href={`/product/${item.id}`}><p className='font-regular'>{item?.title}</p></Link>
+        <Link href={`/product/${item.id}`}> <p className='text-sm font-semibold'>{item?.selling_price} BDT</p></Link>
       </span>
       <span  className='flex justify-between my-2 cart'><span 
       onClick={() => {

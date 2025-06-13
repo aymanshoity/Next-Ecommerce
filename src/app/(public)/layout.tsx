@@ -18,41 +18,43 @@ const navMenu = [
     title: "Shop",
     path: "/shop",
     icon: 'Store',
-    menuType: "megaMenu",
-    children: [
-      {
-        title: "Men",
-        path: "/shop/men",
-        children: [
-          {
-            title: "T-Shirts",
-            path: "/shop/men/t-shirts",
-            children: [],
-          },
-          {
-            title: "Jeans",
-            path: "/shop/men/jeans",
-            children: [],
-          },
-        ],
-      },
-      {
-        title: "Women",
-        path: "/shop/women",
-        children: [
-          {
-            title: "Dresses",
-            path: "/shop/women/dresses",
-            children: [],
-          },
-          {
-            title: "Shoes",
-            path: "/shop/women/shoes",
-            children: [],
-          },
-        ],
-      },
-    ],
+    menuType: "none",
+    children: [],
+    // menuType: "megaMenu",
+    // children: [
+    //   {
+    //     title: "Men",
+    //     path: "/shop/men",
+    //     children: [
+    //       {
+    //         title: "T-Shirts",
+    //         path: "/shop/men/t-shirts",
+    //         children: [],
+    //       },
+    //       {
+    //         title: "Jeans",
+    //         path: "/shop/men/jeans",
+    //         children: [],
+    //       },
+    //     ],
+    //   },
+    //   {
+    //     title: "Women",
+    //     path: "/shop/women",
+    //     children: [
+    //       {
+    //         title: "Dresses",
+    //         path: "/shop/women/dresses",
+    //         children: [],
+    //       },
+    //       {
+    //         title: "Shoes",
+    //         path: "/shop/women/shoes",
+    //         children: [],
+    //       },
+    //     ],
+    //   },
+    // ],
   },
   {
     title: "Categories",

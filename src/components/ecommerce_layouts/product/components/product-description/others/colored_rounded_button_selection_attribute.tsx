@@ -22,7 +22,7 @@ export default function ColoredRoundedButtonSelectAttribute() {
     <div className="space-y-6">
       {/* Size Selector */}
       <div>
-        <h3 className="text-lg font-semibold">Select Size:</h3>
+        <h3 className="text-sm">Select Size:</h3>
         <div
           className="flex gap-3 mt-2"
         >
@@ -37,7 +37,7 @@ export default function ColoredRoundedButtonSelectAttribute() {
 
       {/* Color Selector */}
       <div>
-        <h3 className="text-lg font-semibold">Select Color:</h3>
+        <h3 className="text-sm">Select Color:</h3>
         <div
           className="flex gap-3 mt-2"
         >

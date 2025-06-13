@@ -111,7 +111,7 @@ function FilterDrawer({filters, showCategory, category}: any) {
                               </AccordionItem>
                            </Accordion>
                         </div>
-                        {/* <hr /> */}
+                        <hr />
                         </div>
                      })}
 

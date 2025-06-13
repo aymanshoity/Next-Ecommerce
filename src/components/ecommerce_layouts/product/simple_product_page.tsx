@@ -8,15 +8,15 @@ import { get_single_products, getSingleProduct } from "@/actions/productActions/
 import { useQuery } from "@tanstack/react-query";
 
 export const SimpleProductPage = () => {
-  const idParam = useParams()
+   const idParam = useParams()
    const id = idParam['product-id'];
    console.log(idParam,id)
 
-     const { data: singleProduct, isLoading  } = useQuery({ 
+   const { data: singleProduct, isLoading  } = useQuery({ 
        queryKey: ['getSingleProduct', { id:Number(id)}], 
        queryFn: get_single_products,
       //  enabled: !isNaN(id),
-    });
+   });
 
    return (
       <div className="w-full my-20 px-10  ">

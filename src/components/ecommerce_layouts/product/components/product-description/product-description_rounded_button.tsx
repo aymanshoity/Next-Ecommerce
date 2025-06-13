@@ -23,6 +23,15 @@ type Category = {
    updatedAt?: string;
 };
 
+interface ImageData {
+  id: number;
+  product_id: number;
+  attribute_variation_id: number;
+  image: string;
+  key: string;
+  is_cover: boolean;
+}
+
 
 interface ProductProps {
    product: {
@@ -34,7 +43,7 @@ interface ProductProps {
       brand_id: number | null;
       category: Category;
       category_id: number;
-      images: string[]; // or a more specific type if images are objects
+      images: ImageData[]; // or a more specific type if images are objects
       purchase_price: number;
       selling_price: number;
       discount: number;
@@ -71,20 +80,20 @@ function ProductDescription_RoundedButton({ product }: ProductProps) {
    }, [product])
    return (
       <div className=' '>
-         <h1 className='text-4xl mb-3'>{product?.title}</h1>
-         <p className='mb-2'>{product?.description}</p>
-         <Rating className='mb-1'
+         <h1 className='text-2xl mb-3'>{product?.title}</h1>
+         <p className='mb-2 text-sm'>{product?.description}</p>
+         {/* <Rating className='mb-1'
             style={{ maxWidth: 80 }}
             value={4}
             readOnly
-         />
-         <p className='mb-5 text-xs text-gray-400'>4 Reviews</p>
-         <p className='mb-5 text-4xl'>{product?.selling_price} $</p>
+         /> */}
+         {/* <p className='mb-5 text-xs text-gray-400'>4 Reviews</p> */}
+         <p className='mt-5 mb-5 text-3xl'>{product?.selling_price} BDT</p>
 
 
 
          {/* selection  */}
-         <div className="my-10">
+         <div className="my-6">
             <ColoredRoundedButtonSelectAttribute />
          </div>
          <div className='flex  w-full gap-5 mb-5'>

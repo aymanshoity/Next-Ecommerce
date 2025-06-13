@@ -105,7 +105,7 @@ export const ProductImageSlider3 = () => {
             })}
          </div>
          {/* Carousel container */}
-         <div className="relative w-full  overflow-hidden">
+         <div className="relative w-full overflow-hidden">
             <div
                className="flex w-full carousal-response  transition-transform duration-600 ease-linear"
                style={{ transform: `translateX(-${currentSlider * 100}%)` }}
@@ -115,9 +115,9 @@ export const ProductImageSlider3 = () => {
                      <Image 
                         fill
                         src={slide.img}
-                        className="carousal-response  border  object-cover bg-black/20"
+                        className="border  object-cover bg-black/20"
                         alt={`Slider - ${idx + 1}`} />
-                  </div>
+                   </div>
                ))}
             </div>
          </div>
