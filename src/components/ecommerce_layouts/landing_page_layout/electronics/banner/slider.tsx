@@ -33,10 +33,19 @@ const TechCarousal = ({
 
   const slides = images.length ? images : defaultImages;
   const mobileSlides = mobileImages.length ? mobileImages : defaultImages;
-
+ const [isMobile, setIsMobile]=useState(false)
   const totalSlides = slides.length;
   const totalMobileSlides = mobileSlides.length;
-
+ useEffect(()=>{
+  const isUpdateIsMobile=()=>{
+    setIsMobile(window.innerWidth < 768);
+  }
+  isUpdateIsMobile();
+  window.addEventListener('resize',isUpdateIsMobile);
+  return ()=>{
+    window.removeEventListener('resize',isUpdateIsMobile);
+  }
+ },[])
   const extendedSlides = [
     slides[totalSlides - 1],
     ...slides,
@@ -120,6 +129,7 @@ const TechCarousal = ({
     return currentIndex - 1;
   };
 
+ 
   return (
     <div className="w-[85%]  my-10 mx-auto flex flex-col lg:flex-row gap-5 items-start h-full">
       <div className={`relative lg:w-[70%]  overflow-hidden ${className}`}>
@@ -195,7 +205,7 @@ const TechCarousal = ({
           {/* Dots */}
           {showDots && (
             <div className="absolute bottom-1 left-1/2 -translate-x-1/2 flex justify-center items-center py-6 space-x-2">
-              {(window.innerWidth < 768 ? mobileSlides : slides).map((_, index) => (
+              {(isMobile ? mobileSlides : slides).map((_, index) => (
                 <button
                   key={index}
                   onClick={() => goToSlide(index)}
