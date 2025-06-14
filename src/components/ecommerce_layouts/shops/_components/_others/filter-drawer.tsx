@@ -1,10 +1,9 @@
 "use client"
 import React, { useState } from 'react'
-import CategoryBox from './category-box'
 import { Slider} from 'antd';
 import { Button } from '@/components/ui/button';
 import { Filter } from 'lucide-react';
-// type SliderProps = React.ComponentProps<typeof Slider>
+
 import {
    Drawer,
    DrawerClose,
@@ -15,111 +14,57 @@ import {
    DrawerTitle,
    DrawerTrigger,
 } from "@/components/ui/drawer"
-const sizes = [
-   {
-      value: "small",
-      label: "Small",
-   },
-   {
-      value: "medium",
-      label: "Medium",
-   },
-   {
-      value: "large",
-      label: "Large",
-   },
-   {
-      value: "extra-large",
-      label: "Extra Large",
-   },
-];
-const lifestyleCategories = [
-   {
-      value: "fashion",
-      label: "Fashion",
-   },
-   {
-      value: "beauty",
-      label: "Beauty",
-   },
-   {
-      value: "home-decor",
-      label: "Home Decor",
-   },
-   {
-      value: "fitness",
-      label: "Fitness",
-   },
-   {
-      value: "travel",
-      label: "Travel",
-   },
-   {
-      value: "gadgets",
-      label: "Gadgets",
-   },
-   {
-      value: "wellness",
-      label: "Wellness",
-   },
-];
-const tags = [
-   {
-      value: "popular",
-      label: "Popular",
-   },
-   {
-      value: "best-sale",
-      label: "Best Sale",
-   },
-   {
-      value: "new-arrival",
-      label: "New Arrival",
-   },
-   {
-      value: "trending",
-      label: "Trending",
-   },
-   {
-      value: "limited-edition",
-      label: "Limited Edition",
-   },
-];
-const colors = [
-   {
-      value: "red",
-      label: "Red",
-   },
-   {
-      value: "blue",
-      label: "Blue",
-   },
-   {
-      value: "green",
-      label: "Green",
-   },
-   {
-      value: "black",
-      label: "Black",
-   },
-   {
-      value: "white",
-      label: "White",
-   },
-];
+import { usePathname, useSearchParams, redirect } from "next/navigation";
+import Link from "next/link";
+import CategoryTree from './tree-select-category';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@radix-ui/react-accordion';
 
 
 
-function FilterDrawer() {
-   const [categories, setCategories] = useState('')
-   const [size, setSize] = useState('')
-   const [color, setColor] = useState('')
-   const [sortIndex, setSortIndex] = useState('')
+function FilterDrawer({filters, showCategory, category}: any) {
+   const pathname = usePathname()
+   const searchParams = useSearchParams()
+   const brand = searchParams.get('brand') ? String(searchParams.get('brand')) : "";
+   const min = searchParams.get('min') ? Number(searchParams.get('min')) : undefined;
+   const max = searchParams.get('max') ? Number(searchParams.get('max')) : undefined;
+   const raw = searchParams.get('attribute');
+   let attributeArray: any[] = raw ? raw.split(',') : [];
+   
    const [disabled, setDisabled] = useState(false);
-
    const onChange = (checked: boolean) => {
       setDisabled(checked);
    };
+
+   function createQueryString(params: Record<string, string>) {
+      const searchParams = new URLSearchParams();
+      for (const key in params) {
+      searchParams.set(key, params[key]);
+      }
+      return searchParams.toString();
+   }
+
+//   console.log(filters)
+
+   const onChangeRange = (value: number[]) => {
+      // console.log('onChangeComplete: ', value[0]);
+      let min = value[0]
+      let max = value[1]
+      if(attributeArray.length > 0){
+         redirect(`${pathname}?${createQueryString({'page': '1','attribute': attributeArray.map(x => x.trim()).join(',') ,'min': min.toString(), 'max': max.toString()})}`)
+      }else{
+         redirect(`${pathname}?${createQueryString({'page': '1','min': min.toString(), 'max': max.toString()})}`)
+      }
+   };
+
+   function min_max_params (): string {
+      if(min != undefined && max != undefined){
+         return  `&min=${min.toString()}&max=${max.toString()}`;
+      }else {
+         return "";
+      }
+   }
+
    return (
       <Drawer>
          <DrawerTrigger asChild>
@@ -127,78 +72,57 @@ function FilterDrawer() {
                <Button className="cursor-pointer" variant={"outline"}><Filter />
                </Button>
             </div>
-
          </DrawerTrigger>
          <DrawerContent>
-            <div className=' overflow-y-scroll'>
-               <DrawerHeader>
-                  <DrawerTitle className='font-semibold '>Filter By</DrawerTitle>
-                  <DrawerDescription className=''>Set your daily activity goal.</DrawerDescription>
-               </DrawerHeader>
-
-               <div className='grid grid-cols-2 border p-8'>
-                  <div className='my-5 '>
-                     <h1 className='font-bold text-sm  my-3 '>CATEGORIES</h1>
-                     {
-                        lifestyleCategories.map((category, index) => {
-                           return <p onClick={() => setCategories(category?.value)} className={`my-2 w-fit cursor-pointer hover:text-red-600 ${categories === category?.value && 'text-red-600 '}`} key={index}>{category?.label}</p>
-                        })
+         <DrawerTitle></DrawerTitle>
+               <div className='grid grid-cols-1 p-8'>
+                     <h1 className='font-semibold mb-4'>FILTER BY</h1>
+                     {showCategory && 
+                        <><div className='' key={'a'}>
+                           <Accordion key={'a'} type="single" defaultValue='item-1'>
+                              <AccordionItem  value="item-1">
+                                 <AccordionTrigger className='font-bold text-sm  cursor-pointer mb-4'>CATEGORIES</AccordionTrigger>
+                                 <AccordionContent key={'a'}>
+                                    <CategoryTree data={filters.categories} searchedCategory={category}/>
+                                 </AccordionContent>
+                              </AccordionItem>
+                           </Accordion>
+                        </div>
+                        <hr /></>
                      }
+                     {filters.attributes.map((attribute: any, index: any) => {
+                        if (filters.currentAttributes.filter((item: any) => item.attributeId === attribute.id).length > 0)
+                           return <div key={index + 1}>
+                           <div>
+                              <Accordion key={index + 1} type="single" collapsible>
+                              <AccordionItem value={index + 1}>
+                                 <AccordionTrigger className='font-bold text-sm  my-3 cursor-pointer'>{attribute.title}</AccordionTrigger>
+                                 <AccordionContent key={index + 1}>
+                                    {
+                                       filters.currentAttributes.map((filter: any, index: any) => {
+                                          if(filter.attributeId == attribute.id)
+                                             return <Link className="flex items-center gap-2 flex-1" href={`${pathname}?${createQueryString({'page': '1','attribute': attributeArray.includes(filter.attributeVariationId.toString()) ? (attributeArray.filter(item => item !== filter.attributeVariationId.toString())).map(x => x.trim()).join(',') :  attributeArray.length > 0 ? attributeArray.map(x => x.trim()).join(',')+","+filter.attributeVariationId : filter.attributeVariationId})}${min_max_params()}`}
+                                             passHref key={filter.attributeVariationId}>
+                                                <Checkbox checked={attributeArray.includes(filter.attributeVariationId.toString())} className=" my-2" key={filter.attributeVariationId} />{filter.title}
+                                             </Link>
+                                       })
+                                    }
+                                 </AccordionContent>
+                              </AccordionItem>
+                           </Accordion>
+                        </div>
+                        <hr />
+                        </div>
+                     })}
 
-                  </div>
-
-                  <div className='my-5'>
-                     <h1 className='font-bold text-sm  my-3 '>COLORS</h1>
-                     {
-                        colors.map((category, index) => {
-                           return <p onClick={() => setColor(category?.value)} className={`my-2 w-fit cursor-pointer hover:text-red-600 ${color === category?.value && 'text-red-600 '}`} key={index}>{category?.label}</p>
-                        })
-                     }
-
-                  </div>
-
-                  <div className='my-5'>
-                     <h1 className='font-bold text-sm  my-3'>SORT BY</h1>
-                     {
-                        tags.map((category, index) => {
-                           return <p onClick={() => setSortIndex(category?.value)} className={`my-2 cursor-pointer w-fit hover:text-red-600 ${sortIndex === category?.value && 'text-red-600 '}`} key={index}>{category?.label}</p>
-                        })
-                     }
-
-                  </div>
-
-
-
-
+                     {filters.priceRange.min != filters.priceRange.max ?
+                     <div key={"priceRange"}>
+                        <h1 className='font-bold text-sm  my-5 '>PRICE RANGE</h1>
+                        <Slider
+                           trackStyle={[{ background: "#000000",  }]}
+                           range={{ draggableTrack: true }} defaultValue={[min ? Number(min): filters.priceRange.min, max ? Number(max) : filters.priceRange.max]} min={filters.priceRange.min} max={filters.priceRange.max} onChangeComplete={onChangeRange} />
+                     </div> : null }
                </div>
-               <div className='px-8'>
-                  <div >
-                     <h1 className='font-semibold text-sm  my-5 '>SIZES</h1>
-                     <CategoryBox categorylist={sizes} />
-
-                  </div>
-
-                  <div >
-                     <h1 className='font-semibold text-sm  my-5 '>PRICE RANGE</h1>
-                     {/* <Slider className='text-black my-2' range defaultValue={[20, 50]} disabled={disabled} /> */}
-                     <Slider 
-                                          trackStyle={[{ background: "#000000" ,height:'1px'}]} 
-                                          range={{ draggableTrack: true }} defaultValue={[20, 50]}/>
-                  </div>
-                  <DrawerFooter className='w-full'>
-
-                     <DrawerClose asChild>
-                        <Button className='mt-5 w-full' variant={'default'}>Filter</Button>
-                     </DrawerClose>
-                     <Button className=' w-full' variant={'outline'}>Reset</Button>
-                  </DrawerFooter>
-               </div>
-
-
-
-
-
-            </div>
          </DrawerContent>
       </Drawer>
 

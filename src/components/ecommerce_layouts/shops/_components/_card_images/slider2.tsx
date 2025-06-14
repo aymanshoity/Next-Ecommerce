@@ -54,7 +54,7 @@ function ImageSlider({ item }: ProductProps) {
       </Button>
 
        {/* Image Container */}
-       <Link href={`/shop/${item.id}`}> 
+       <Link href={`/product/${item.id}`}> 
        <div onMouseEnter={()=>setArrowOpacity(100)} onMouseLeave={()=>setArrowOpacity(0)} className="overflow-hidden border  aspect-[2/3]">
         <div
           className="flex w-full h-full transition-transform duration-500 ease-in-out"

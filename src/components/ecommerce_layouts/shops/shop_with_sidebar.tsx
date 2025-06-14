@@ -16,30 +16,18 @@ import { get_all_products, get_all_filters, get_all_categories } from '@/actions
 import { useQuery } from '@tanstack/react-query';
 import CustomPagination from '@/components/custom-pagination';
 import { useSearchParams } from 'next/navigation';
+import { Columns2, Columns3, Columns4 } from 'lucide-react';
 
 
-const categories = [
-   {
-      value: "everything",
-      label: "everything",
-   },
-   {
-      value: "best selling",
-      label: "best selling",
-   },
-   {
-      value: "Top",
-      label: "Top",
-   },
-
-]
-function Shop2() {
+function Shop2(category: any) {
+   category = category.category
    const [gridNum, setGridNum] = useState(4)
    const searchParams = useSearchParams();
    const page = searchParams.get('page') ? Number(searchParams.get('page')) : 1;
-   const pageSize = searchParams.get('pageSize') ? Number(searchParams.get('pageSize')) : 20;
-   const category = searchParams.get('category') ? String(searchParams.get('category')) : "";
+   const pageSize = searchParams.get('pageSize') ? Number(searchParams.get('pageSize')) : 12;
    const brand = searchParams.get('brand') ? String(searchParams.get('brand')) : "";
+   const min = searchParams.get('min') ? Number(searchParams.get('min')) : 0;
+   const max = searchParams.get('max') ? Number(searchParams.get('max')) : 999999999999999;
    const raw = searchParams.get('attribute');
    let attributeArray: any[] = raw ? raw.split(',') : [];
 
@@ -48,10 +36,11 @@ function Shop2() {
       2: "xl:grid-cols-2",
       3: "xl:grid-cols-3",
       4: "xl:grid-cols-4",
+      6: "xl:grid-cols-6",
    };
 
     const { data: products, isLoading  } = useQuery({ 
-       queryKey: ['getAllProducts', { page: page, pageSize: pageSize, category: category, brand:brand, attributeArray:attributeArray }], 
+       queryKey: ['getAllProducts', { page: page, pageSize: pageSize, category: category, brand:brand, attributeArray:attributeArray, min:min, max:max }], 
        queryFn: get_all_products,
     });
 
@@ -62,39 +51,41 @@ function Shop2() {
 
 
    return (
-      <div className='bg-white my-10 w-full  '>
-       
-
-         {/* <div className='flex flex-row items-center gap-4 w-full justify-end my-10'>
-         
-            {
-               [2,3, 4 ].map((num, ind) => (
-                  <Button className='cursor-pointer ' onClick={() => setGridNum(num)} variant={'default'} key={ind}>{num}</Button>
+      <div className='bg-white  w-full  '>
+         <div className='flex flex-row items-center hidden md:flex lg:flex xl:visible gap w-full justify-end my-4'>
+            {/* {
+               [2,3,4].map((num, ind) => (
+                  <Button className='cursor-pointer ' onClick={() => setGridNum(num)} variant={'ghost'} key={ind}>
+                  {num == 2 ? <Columns2 size={16} /> : null}
+                  {num == 3 ? <Columns3 size={16} /> : null}
+                  {num == 4 ? <Columns4 size={16} /> : null}
+                  </Button>
                ))
-            }
+            } */}
           
          
-           <FilterDropdown />
-         </div> */}
+           {!filtersIsLoading && <FilterDropdown filters={filters} showCategory={true} category={category} />}
+         </div>
          <section className='w-full flex md:flex-row flex-col mb-10  gap-10'>
-            <div className='md:w-1/5 hidden md:flex flex-col lg:p-4 '>
-               {!filtersIsLoading && <FilterSideBar2 filters={filters} />}
-            </div>
-            {/* <div className=' md:hidden lg:p-4'>
-               <FilterDrawer />
+            {/* for large devices  */}
+            {/* <div className='md:w-1/5 hidden md:flex flex-col lg:p-4 '>
+               {!filtersIsLoading && <FilterSideBar2 filters={filters} showCategory={true} category={category}/>}
             </div> */}
-            <div className='md:w-4/5'>
-            <div className={clsx("h-fit grid gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3",
-               `${gridClasses[gridNum]}`)}>
-               {
-                  products?.data?.map((item: any) => {
-                     // return <BasicCard key={item.id} item={item} />
-                     return <SliderCard key={item?.id} item={item} />
-                  })
-               }
-            
+            {/* for small devices  */}
+            <div className=' md:hidden lg:p-4'>
+               {!filtersIsLoading && <FilterDrawer filters={filters} showCategory={true} category={category} />}
             </div>
-            <CustomPagination data={products} isLoading={isLoading}/>
+            <div className='md:w-5/5'>
+               <div className={clsx("h-fit grid gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3",
+                  `${gridClasses[gridNum]}`)}>
+                  {
+                     products?.data?.map((item: any) => {
+                        // return <BasicCard key={item.id} item={item} />
+                        return <SliderCard key={item?.id} item={item} />
+                     })
+                  }
+               </div>
+               <CustomPagination data={products} isLoading={isLoading}/>
             </div>
          </section>
          

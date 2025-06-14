@@ -41,10 +41,10 @@ export const getAllProducts = async (
 
 
 
-export const get_all_products = async ({ queryKey }: { queryKey: [string, { page: number, pageSize: number, category: string, brand: string, attributeArray: string[] }] }) => {
-  const [, { page, pageSize, category, brand, attributeArray }] = queryKey;
+export const get_all_products = async ({ queryKey }: { queryKey: [string, { page: number, pageSize: number, category: string, brand: string, attributeArray: string[], min: number, max:number }] }) => {
+  const [, { page, pageSize, category, brand, attributeArray, min, max }] = queryKey;
   const config = await getConfig();
-  const response = await Axios.get(process.env.NEXT_PUBLIC_BACKEND_API_URL + `products/shop?page=${page}&pageSize=${pageSize}&category=${category}&brand=${brand}`);
+  const response = await Axios.get(process.env.NEXT_PUBLIC_BACKEND_API_URL + `products/shop?page=${page}&pageSize=${pageSize}&category=${category}&brand=${brand}&attributeArray=${attributeArray}&min=${min}&max=${max}`);
   // console.log(response)
   if (response.status === 200) {
     return response?.data;

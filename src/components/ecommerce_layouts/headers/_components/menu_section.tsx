@@ -23,7 +23,7 @@ function MenuSection({ navMenu }: MenuProps) {
 
       {navMenu.map((menu, idx) => (
         <li key={idx} className=" group flex flex-col items-center justify-center ">
-          {menu?.menuType == 'none' && <Link href='#' className="hover:underline">
+          {menu?.menuType == 'none' && <Link href={menu.path} className="hover:underline">
             <p className="hover:underline">
               {menu.title}</p>
           </Link>}
