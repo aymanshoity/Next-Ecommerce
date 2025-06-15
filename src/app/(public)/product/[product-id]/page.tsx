@@ -13,7 +13,7 @@ function Product() {
   const ProductComponent = ProductPages[layout.product as ProductPagesKey] as React.FC<ProductComponentProps>;
   const path=usePathname();
   const id=path.split('/').pop()
-  console.log(id)
+  // console.log(id)
   return (
     <div >
     <ProductComponent id={id}/>

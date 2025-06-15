@@ -1,63 +1,261 @@
 "use client";
 
-import { useState } from "react";
-import { Label } from "@/components/ui/label"
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { cn } from "@/lib/utils";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 
-const sizes = ["S", "M", "L", "XL"];
-const colors = [
-  { name: "Red", value: "red", className: "bg-red-500" },
-  { name: "Blue", value: "blue", className: "bg-blue-500" },
-  { name: "Green", value: "green", className: "bg-green-500" },
-  { name: "Black", value: "black", className: "bg-black" },
-];
+export default function ColoredSquaredButtonSelectAttribute({
+  product, 
+  allAttributes,
+  selectedVariation, 
+  setSelectedVariation, 
+  selectedAttributes, 
+  setSelectedAttributes }: any) {
+  
+  const [availableOptions, setAvailableOptions] = useState<{ [key: number]: number[] }>({});
 
-export default function ColoredSquaredButtonSelectAttribute() {
-  const [selectedSize, setSelectedSize] = useState(sizes[0]);
-  const [selectedColor, setSelectedColor] = useState(colors[0].value);
+  // Early return if required props are missing
+  if (!product || !allAttributes || !product.variations) {
+    return (
+      <div className="p-4 border rounded-lg bg-yellow-50">
+        <p className="text-sm text-yellow-800">
+          Missing required data: product or attributes information
+        </p>
+      </div>
+    );
+  }
+
+  // Get unique attribute variations that are actually used in this product
+  const getProductAttributeVariations = () => {
+    const productAttributes: { [key: string]: Set<number> } = {};
+    
+    // Collect all attribute variations used in product variations
+    product.variations.forEach((variation: any) => {
+      variation.product_variation_attributes.forEach((pva: any) => {
+        const attrId = pva.attribute_variation.attribute_id;
+        if (!productAttributes[attrId]) {
+          productAttributes[attrId] = new Set<number>();
+        }
+        productAttributes[attrId].add(pva.attribute_variation.id);
+      });
+    });
+
+    // Convert sets to arrays and get full attribute info
+    const result: { [key: string]: any } = {};
+    Object.keys(productAttributes).forEach(attrId => {
+      const attribute = allAttributes.find((attr: any) => attr.id === parseInt(attrId));
+      if (attribute) {
+        result[attrId] = {
+          ...attribute,
+          attribute_variations: attribute.attribute_variations.filter(
+            (variation: any) => productAttributes[attrId].has(variation.id)
+          )
+        };
+      }
+    });
+
+    return result;
+  };
+
+  // Find matching product variation based on selected attributes
+  const findMatchingVariation = (selectedAttrs: { [key: string]: number }) => {
+    const selectedAttrIds = Object.values(selectedAttrs);
+    
+    if (selectedAttrIds.length === 0) return null;
+
+    return product.variations.find((variation: any) => {
+      const variationAttrIds = variation.product_variation_attributes.map(
+        (pva: any) => pva.attribute_variation.id
+      );
+      
+      // Check if all selected attributes match this variation
+      return selectedAttrIds.every(attrId => variationAttrIds.includes(attrId)) &&
+             selectedAttrIds.length === variationAttrIds.length;
+    });
+  };
+
+  // Get available options for each attribute based on current selections
+  const getAvailableOptions = (selectedAttrs: { [key: string]: number }) => {
+    const available: { [key: string]: number[] } = {};
+    const productAttrs = getProductAttributeVariations();
+
+    Object.keys(productAttrs).forEach(attrId => {
+      available[attrId] = [];
+      
+      productAttrs[attrId].attribute_variations.forEach((variation: any) => {
+        // Create a test selection with this variation
+        const testSelection = { ...selectedAttrs, [attrId]: variation.id };
+        
+        // Check if any product variation matches this combination
+        const hasMatchingVariation = product.variations.some((prodVar: any) => {
+          console.log(prodVar)
+          const prodVarAttrIds = prodVar.product_variation_attributes.map(
+            (pva: any) => pva.attribute_variation.id
+          );
+          
+          return Object.values(testSelection).every(selectedId => 
+            prodVarAttrIds.includes(selectedId)
+          );
+        });
+
+        if (hasMatchingVariation) {
+          available[attrId].push(variation.id);
+        }
+      });
+    });
+
+    return available;
+  };
+
+  // Handle attribute selection
+  const handleAttributeSelect = (attributeId: number, variationId: number) => {
+    const newSelected = { ...selectedAttributes, [attributeId]: variationId };
+    setSelectedAttributes(newSelected);
+    
+    const matchingVariation = findMatchingVariation(newSelected);
+    setSelectedVariation(matchingVariation);
+  };
+
+  // Update available options when selections change
+  useEffect(() => {
+    if (product && product.variations && allAttributes) {
+      const available = getAvailableOptions(selectedAttributes);
+      setAvailableOptions(available);
+    }
+  }, [selectedAttributes, product, allAttributes]);
+
+  const productAttributes = getProductAttributeVariations();
 
   return (
     <div className="space-y-6">
-      {/* Size Selector */}
-      <div>
-        <h3 className="text-lg font-semibold">Select Size:</h3>
-        <div
-          className="flex gap-3 mt-2"
-        >
-          {sizes.map((size) => (
-             <div key={size} className="flex items-center space-x-2">
-             <Button className="cursor-pointer" onClick={()=> setSelectedSize(size)} variant={selectedSize==size ? 'default':'outline'}>{size}</Button>
-           </div>
-           
-          ))}
+      {Object.values(productAttributes).map((attribute) => (
+        <div key={attribute.id} className="space-y-4">
+          <div className="flex gap-2 mt-4 mb-4">
+            {attribute.button_type === "image" && (
+              <div>
+                <h3 className="text-sm mb-2">{attribute.title}:</h3>
+                <div className="flex flex-wrap gap-2">
+                  {attribute.attribute_variations.map((value: any) => {
+                    const isSelected = selectedAttributes[attribute.id] === value.id;
+                    const isAvailable = availableOptions[attribute.id]?.includes(value.id) !== false;
+                    
+                    return (
+                      <Button
+                        key={value.id}
+                        className={`cursor-pointer border-1 shadow-none rounded-none bg-transparent hover:bg-gray-50 ${
+                          isSelected ? 'bg-gray-900 text-white' : ''
+                        } ${!isAvailable ? 'opacity-50 cursor-not-allowed' : ''}`}
+                        onClick={() => isAvailable && handleAttributeSelect(attribute.id, value.id)}
+                        variant="default"
+                        disabled={!isAvailable}
+                      >
+                        <span className={`font-bold text-gray-500 ${
+                          isSelected ? 'text-white decoration-2' : ''
+                        }`}>
+                          {value.title}
+                        </span>
+                      </Button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+            {attribute.button_type === "flat" && (
+              <div>
+                <h3 className="text-sm mb-2">{attribute.title}:</h3>
+                <div className="flex flex-wrap gap-2">
+                  {attribute.attribute_variations.map((value: any) => {
+                    const isSelected = selectedAttributes[attribute.id] === value.id;
+                    const isAvailable = availableOptions[attribute.id]?.includes(value.id) !== false;
+                    
+                    return (
+                      <Button 
+                        key={value.id} 
+                        className={`cursor-pointer hover:bg-transparent ${
+                          !isAvailable ? 'opacity-50 cursor-not-allowed' : ''
+                        }`}
+                        onClick={() => isAvailable && handleAttributeSelect(attribute.id, value.id)}
+                        variant="ghost"
+                        disabled={!isAvailable}
+                      >
+                        <span className={`font-bold text-gray-500 ${
+                          isSelected ? 'text-gray-900 underline underline-offset-8 decoration-2' : ''
+                        }`}>
+                          {value.title}
+                        </span>
+                      </Button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+            {attribute.button_type === "square" && (
+              <div>
+                <h3 className="text-sm mb-2">{attribute.title}:</h3>
+                <div className="flex flex-wrap gap-2">
+                  {attribute.attribute_variations.map((value: any) => {
+                    const isSelected = selectedAttributes[attribute.id] === value.id;
+                    const isAvailable = availableOptions[attribute.id]?.includes(value.id) !== false;
+                    
+                    return (
+                      <Button
+                        key={value.id}
+                        className={`cursor-pointer w-12 h-12 border-2 ${
+                          isSelected ? 'border-gray-900 bg-gray-100' : 'border-gray-300'
+                        } ${!isAvailable ? 'opacity-50 cursor-not-allowed' : ''}`}
+                        onClick={() => isAvailable && handleAttributeSelect(attribute.id, value.id)}
+                        variant="outline"
+                        disabled={!isAvailable}
+                      >
+                        <span className={`font-bold text-xs ${
+                          isSelected ? 'text-gray-900' : 'text-gray-500'
+                        }`}>
+                          {value.title}
+                        </span>
+                      </Button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </div>
         </div>
-      </div>
-
-      {/* Color Selector */}
-      <div>
-        <h3 className="text-lg font-semibold">Select Color:</h3>
-        <div
-          className="flex gap-3 mt-2"
-        >
-          {colors.map((color) => (
-             <div key={color.value} className="flex items-center space-x-2">
-             <Button className={`cursor-pointer  border border-${color.className} hover:${color.className }  ${color.className }   ${selectedColor===color.value && 'outline outline-black outline-offset-2 '}` }  onClick={()=> setSelectedColor(color.value)} variant={'default'}></Button>
-           </div>
-           
-          ))}
+      ))}
+      
+      {/* Selected Variation Info */}
+      {selectedVariation && (
+        <div className="mt-6 p-4 border rounded-lg bg-gray-50">
+          <h4 className="font-semibold mb-2">Selected Variation:</h4>
+          <p className="text-sm text-gray-600">
+            <strong>Title:</strong> {selectedVariation.title}
+          </p>
+          <p className="text-sm text-gray-600">
+            <strong>SKU:</strong> {selectedVariation.sku}
+          </p>
+          <p className="text-sm text-gray-600">
+            <strong>Price:</strong> ${selectedVariation.selling_price}
+          </p>
+          <p className="text-sm text-gray-600">
+            <strong>Stock:</strong> {selectedVariation.stocks.reduce((total: number, stock: any) => total + stock.quantity, 0)} units
+          </p>
+          <p className="text-sm text-gray-600">
+            <strong>Attributes:</strong> {
+              selectedVariation.product_variation_attributes
+                .map((pva: any) => pva.attribute_variation.title)
+                .join(', ')
+            }
+          </p>
         </div>
-      </div>
-
-      {/* Selected Output
-      <div className="mt-4 p-4 bg-gray-100 rounded-md">
-        <p className="text-sm font-medium">
-          Selected Size: <span className="font-bold">{selectedSize}</span>
+      )}
+      
+      
+      {/* Debug Info */}
+      {/* <div className="mt-4 p-4 border rounded-lg bg-blue-50">
+        <h4 className="font-semibold mb-2">Debug Info:</h4>
+        <p className="text-sm">
+          <strong>Selected Attributes:</strong> {JSON.stringify(selectedAttributes)}
         </p>
-        <p className="text-sm font-medium">
-          Selected Color:{" "}
-          <span className="font-bold capitalize">{selectedColor}</span>
+        <p className="text-sm">
+          <strong>Total Variations:</strong> {product.variations.length}
         </p>
       </div> */}
     </div>

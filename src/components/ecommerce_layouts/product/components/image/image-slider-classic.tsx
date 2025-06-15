@@ -11,7 +11,7 @@ interface ImageData {
 
 interface ClassicProductImageSliderProps {
   imageData?: ImageData[];
-  selectedVariationId?: number | null;
+  selectedVariationId?: number | null | { [key: string]: number };
 }
 
 const ProductImageSlider = ({ imageData, selectedVariationId = null }: ClassicProductImageSliderProps) => {
@@ -85,13 +85,31 @@ const ProductImageSlider = ({ imageData, selectedVariationId = null }: ClassicPr
 
   const actualImageData = imageData || defaultImageData;
 
+  // Helper function to get selected variation IDs
+  const getSelectedVariationIds = () => {
+    if (!selectedVariationId) return [];
+    
+    if (typeof selectedVariationId === 'number') {
+      return [selectedVariationId];
+    }
+    
+    if (typeof selectedVariationId === 'object') {
+      return Object.values(selectedVariationId);
+    }
+    
+    return [];
+  };
+
   // Filter and sort images based on variation and cover image
   const getFilteredImages = () => {
     let filteredImages = [...actualImageData];
+    const variationIds = getSelectedVariationIds();
     
-    // If a specific variation is selected, filter by that variation
-    if (selectedVariationId) {
-      filteredImages = filteredImages.filter(img => img.attribute_variation_id === selectedVariationId);
+    // If specific variations are selected, filter by those variations
+    if (variationIds.length > 0) {
+      filteredImages = filteredImages.filter(img => 
+        variationIds.includes(img.attribute_variation_id)
+      );
     }
     
     // Sort images: cover image first, then by id
@@ -114,6 +132,11 @@ const ProductImageSlider = ({ imageData, selectedVariationId = null }: ClassicPr
   const verticalThumbnailContainerRef = useRef<HTMLDivElement | null>(null);
 
   const maxVisibleThumbnails = 4;
+
+  // Reset selected image when images change
+  useEffect(() => {
+    setSelectedImage(0);
+  }, [selectedVariationId]);
 
   // Auto-center selected thumbnail (for both mobile horizontal and desktop vertical)
   useEffect(() => {
@@ -287,7 +310,7 @@ const ProductImageSlider = ({ imageData, selectedVariationId = null }: ClassicPr
       {/* Main Image */}
       <div className="flex-1 relative order-1 sm:order-2">
         <div 
-          className="relative w-full  border border-gray-200 overflow-hidden bg-white cursor-zoom-in"
+          className="relative w-full border border-gray-200 overflow-hidden bg-white cursor-zoom-in"
           onMouseMove={handleMouseMove}
           onMouseEnter={handleMouseEnter}
           onMouseLeave={handleMouseLeave}
@@ -321,9 +344,9 @@ const ProductImageSlider = ({ imageData, selectedVariationId = null }: ClassicPr
         {selectedImage > 0 && (
           <button
             onClick={handlePrevImage}
-            className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-80 hover:bg-opacity-100 p-2 rounded-full shadow-lg transition-all duration-200"
+            className="absolute left-4 top-1/2 transform -translate-y-1/2 hover:bg-white hover:bg-opacity-100 p-2 rounded-full hover:shadow-lg transition-all duration-200"
           >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
             </svg>
           </button>
@@ -332,9 +355,9 @@ const ProductImageSlider = ({ imageData, selectedVariationId = null }: ClassicPr
         {selectedImage < images.length - 1 && (
           <button
             onClick={handleNextImage}
-            className="absolute right-4 top-1/2 transform -translate-y-1/2 hover:bg-white  bg-opacity-80 hover:bg-opacity-100 p-2 rounded-full shadow-lg transition-all duration-200"
+            className="absolute right-4 top-1/2 transform -translate-y-1/2 hover:bg-white hover:bg-opacity-100 p-2 rounded-full hover:shadow-lg transition-all duration-200"
           >
-            <svg className="w-5 h-5 " fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-7 h-7 " fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
             </svg>
           </button>
@@ -344,26 +367,6 @@ const ProductImageSlider = ({ imageData, selectedVariationId = null }: ClassicPr
   );
 };
 
-// Example usage with your data structure:
-const ExampleUsage = () => {
-  return (
-    <div className="space-y-8 p-4">
-      <div>
-        <h3 className="text-lg font-semibold mb-4">Demo: All Images (Cover First)</h3>
-        <ProductImageSlider />
-      </div>
-      
-      <div>
-        <h3 className="text-lg font-semibold mb-4">Demo: Variation ID 21 Only</h3>
-        <ProductImageSlider selectedVariationId={21} />
-      </div>
-      
-      <div>
-        <h3 className="text-lg font-semibold mb-4">Demo: Variation ID 9 Only</h3>
-        <ProductImageSlider selectedVariationId={9} />
-      </div>
-    </div>
-  );
-};
+
 
 export default ProductImageSlider;
