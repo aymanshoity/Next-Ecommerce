@@ -138,7 +138,7 @@ function Dropdown({ }: Props) {
                            <li key={category.value} className='group border-b-[1px] flex justify-between p-[10px] cursor-pointer hover:bg-[#eeeeee]' >
                               <span>{category.label} ({category.quantity})</span> <ChevronRight />
                               {/* submenu */}
-                              <div className='absolute top-0 left-full bottom-0 bg-white lg:w-3xl md:w-lg    overflow-y-auto z-10 border border-red-700 opacity-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto transition-opacity duration-300'>
+                              <div className='absolute top-0 left-full bottom-0 bg-white xl:w-3xl md:w-lg    overflow-y-auto z-10 border border-red-700 opacity-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto transition-opacity duration-300'>
                                  {category.children?.map(child =>
                                  (
                                     <div key={child.value} className=' p-2 text-black hover:black cursor-pointer'>
@@ -155,50 +155,49 @@ function Dropdown({ }: Props) {
                </div>
             </div>
             <div
-  className={`grid lg:hidden bg-white z-50 text-zinc-400 transition-all duration-300 ease-in-out ${
-    isOpen ? 'grid-rows-[1fr] pb-1 pt-3 opacity-100' : 'grid-rows-[0fr] opacity-0'
-  }`}
->
-  <div className="overflow-visible text-sm">
-    <ul className="w-full border relative overflow-visible">
-      {electronicCategories.map((category) => (
-        <li
-          key={category.value}
-          onClick={() =>
-            setOpenMobileSubmenu(
-              openMobileSubmenu === category.value ? null : category.value
-            )
-          }
-          className="group flex flex-col border-b-[1px] justify-between p-[10px] cursor-pointer hover:bg-[#eeeeee] relative"
-        >
-          <div className="flex justify-between items-center">
-            <span>
-              {category.label} ({category.quantity})
-            </span>
-            {openMobileSubmenu === category.value ? (
-              <ChevronUp className="size-4" />
-            ) : (
-              <ChevronDown className="size-4" />
-            )}
-          </div>
-          {/* submenu */}
-          {openMobileSubmenu === category.value && (
-            <div className="w-full bg-white border-t border-zinc-200">
-              {category.children?.map((child) => (
-                <div
-                  key={child.value}
-                  className="p-2 text-black hover:bg-black border-b hover:text-white cursor-pointer"
-                >
-                  {child.label} {child.quantity ? `(${child.quantity})` : ""}
-                </div>
-              ))}
+               className={`grid lg:hidden bg-white z-50 text-zinc-400 transition-all duration-300 ease-in-out ${isOpen ? 'grid-rows-[1fr] pb-1 pt-3 opacity-100' : 'grid-rows-[0fr] opacity-0'
+                  }`}
+            >
+               <div className="overflow-visible text-sm">
+                  <ul className="w-full border relative overflow-visible">
+                     {electronicCategories.map((category) => (
+                        <li
+                           key={category.value}
+                           onClick={() =>
+                              setOpenMobileSubmenu(
+                                 openMobileSubmenu === category.value ? null : category.value
+                              )
+                           }
+                           className="group flex flex-col border-b-[1px] justify-between p-[10px] cursor-pointer hover:bg-[#eeeeee] relative"
+                        >
+                           <div className="flex justify-between items-center">
+                              <span>
+                                 {category.label} ({category.quantity})
+                              </span>
+                              {openMobileSubmenu === category.value ? (
+                                 <ChevronUp className="size-4" />
+                              ) : (
+                                 <ChevronDown className="size-4" />
+                              )}
+                           </div>
+                           {/* submenu */}
+                           {openMobileSubmenu === category.value && (
+                              <div className="w-full bg-white border-t border-zinc-200">
+                                 {category.children?.map((child) => (
+                                    <div
+                                       key={child.value}
+                                       className="p-2 text-black hover:bg-black border-b hover:text-white cursor-pointer"
+                                    >
+                                       {child.label} {child.quantity ? `(${child.quantity})` : ""}
+                                    </div>
+                                 ))}
+                              </div>
+                           )}
+                        </li>
+                     ))}
+                  </ul>
+               </div>
             </div>
-          )}
-        </li>
-      ))}
-    </ul>
-  </div>
-</div>
          </div>
       </section>
    )

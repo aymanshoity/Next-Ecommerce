@@ -33,10 +33,19 @@ const TechCarousal = ({
 
   const slides = images.length ? images : defaultImages;
   const mobileSlides = mobileImages.length ? mobileImages : defaultImages;
-
+  const [isMobile, setIsMobile] = useState(false)
   const totalSlides = slides.length;
   const totalMobileSlides = mobileSlides.length;
-
+  useEffect(() => {
+    const isUpdateIsMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    }
+    isUpdateIsMobile();
+    window.addEventListener('resize', isUpdateIsMobile);
+    return () => {
+      window.removeEventListener('resize', isUpdateIsMobile);
+    }
+  }, [])
   const extendedSlides = [
     slides[totalSlides - 1],
     ...slides,
@@ -120,8 +129,9 @@ const TechCarousal = ({
     return currentIndex - 1;
   };
 
+
   return (
-    <div className="w-[85%]  my-10 mx-auto flex flex-col lg:flex-row gap-5 items-start h-full">
+    <div className="w-[85%]  my-10 mx-auto lg:h-[450px]  flex flex-col lg:flex-row gap-5 items-start ">
       <div className={`relative lg:w-[70%]  overflow-hidden ${className}`}>
         <div
           className="relative overflow-hidden"
@@ -139,11 +149,11 @@ const TechCarousal = ({
               <div key={`desktop-${slide.id}-${index}`} className="min-w-full h-full">
                 <Image
                   width={800}
-                  height={550}
+                  height={450}
                   priority
                   src={slide.src}
-                  alt={slide.alt} style={{ width: "100%", height: "100%" }}
-                  className=" object-cover"
+                  alt={slide.alt} 
+                  className="h-[450px] w-full object-cover"
                 />
               </div>
             ))}
@@ -158,7 +168,7 @@ const TechCarousal = ({
               <div key={`mobile-${slide.id}-${index}`} className="min-w-full relative">
                 <Image
                   width={300}
-                  height={250}
+                  height={300}
                   priority
                   src={slide.src}
                   alt={slide.alt}
@@ -173,19 +183,19 @@ const TechCarousal = ({
             <>
               <button
                 onClick={prevSlide}
-                className="absolute left-4 top-1/2 -translate-y-1/2 bg-white bg-opacity-90 hover:bg-opacity-100 rounded-full p-3 shadow-lg transition-all duration-300 hover:scale-110 z-10"
+                className="absolute left-4 top-1/2 -translate-y-1/2 cursor-pointer bg-transparent bg-opacity-90 hover:bg-opacity-100 rounded-full md:p-3 p-2  transition-all duration-300 hover:scale-110 z-10"
                 disabled={isTransitioning}
               >
-                <svg className="w-6 h-6 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="md:w-6 md:h-6 w-3 h-3 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
                 </svg>
               </button>
               <button
                 onClick={nextSlide}
-                className="absolute right-4 top-1/2 -translate-y-1/2 bg-white bg-opacity-90 hover:bg-opacity-100 rounded-full p-3 shadow-lg transition-all duration-300 hover:scale-110 z-10"
+                className="absolute right-4 top-1/2 -translate-y-1/2 cursor-pointer bg-transparent bg-opacity-90 hover:bg-opacity-100 rounded-full md:p-3 p-2  transition-all duration-300 hover:scale-110 z-10"
                 disabled={isTransitioning}
               >
-                <svg className="w-6 h-6 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="md:w-6 md:h-6 w-3 h-3 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                 </svg>
               </button>
@@ -195,15 +205,14 @@ const TechCarousal = ({
           {/* Dots */}
           {showDots && (
             <div className="absolute bottom-1 left-1/2 -translate-x-1/2 flex justify-center items-center py-6 space-x-2">
-              {(window.innerWidth < 768 ? mobileSlides : slides).map((_, index) => (
+              {(isMobile ? mobileSlides : slides).map((_, index) => (
                 <button
                   key={index}
                   onClick={() => goToSlide(index)}
-                  className={`w-2 h-2 rounded-full transition-all cursor-pointer duration-300 ${
-                    getCurrentSlideIndex() === index
+                  className={`w-2 h-2 rounded-full transition-all cursor-pointer duration-300 ${getCurrentSlideIndex() === index
                       ? "bg-orange-300 scale-125"
                       : "bg-gray-300 hover:bg-gray-400"
-                  }`}
+                    }`}
                   disabled={isTransitioning}
                 />
               ))}
@@ -213,21 +222,28 @@ const TechCarousal = ({
       </div>
 
       {/* Side Banner */}
-      <div className="lg:w-[30%] w-full h-full mx-auto flex lg:flex-col md:flex-row flex-col gap-5 items-start">
-        <Image
-          width={300}
-          height={210}
-          src="https://i.ibb.co/4ZwhdJQ9/2-ed372b72-6c4c-46bd-8d9f-d4788b2f22f6-635-X700-crop-center.webp"
-          alt="Banner 1"
-          className="w-full h-[210px] object-cover shadow-lg"
-        />
-        <Image
-          width={300}
-          height={210}
-          src="https://i.ibb.co/vC6g88Ks/2-3482644a-08ce-465f-8507-19ae00b90d4e-635-X700-crop-center.webp"
-          alt="Banner 2"
-          className="w-full h-[210px] object-cover shadow-lg"
-        />
+      <div className="lg:w-[30%]  w-full h-full mx-auto flex lg:flex-col flex-row  gap-5 items-start">
+        <div className="w-full h-1/2 relative overflow-hidden">
+          <Image
+            src="https://i.ibb.co/4ZwhdJQ9/2-ed372b72-6c4c-46bd-8d9f-d4788b2f22f6-635-X700-crop-center.webp"
+            alt="Image 1"
+            width={300}
+            height={250}
+            className="w-full lg:h-[250px]  h-[150px] "
+            priority
+          />
+        </div>
+        <div className="w-full h-1/2 border relative overflow-hidden ">
+          <Image
+            src="https://i.ibb.co/vC6g88Ks/2-3482644a-08ce-465f-8507-19ae00b90d4e-635-X700-crop-center.webp"
+            alt="Image 2"
+            width={300}
+            height={250}
+            className="w-full lg:h-[250px] h-[150px]   "
+            priority
+          />
+        </div>
+
       </div>
     </div>
   );
@@ -248,7 +264,7 @@ const TechSlider = () => {
     { id: 4, src: "https://i.ibb.co/rRZtDfYm/eid-home-banner-new-offer-982x500.webp", alt: "Desert Sunset" },
   ];
 
-  
+
 
 
 
