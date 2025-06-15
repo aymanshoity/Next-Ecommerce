@@ -53,7 +53,7 @@ function Shop2(category: any) {
    return (
       <div className='bg-white  w-full  '>
          <div className='flex flex-row items-center hidden md:flex lg:flex xl:visible gap w-full justify-end my-4'>
-            {/* {
+            {
                [2,3,4].map((num, ind) => (
                   <Button className='cursor-pointer ' onClick={() => setGridNum(num)} variant={'ghost'} key={ind}>
                   {num == 2 ? <Columns2 size={16} /> : null}
@@ -61,16 +61,16 @@ function Shop2(category: any) {
                   {num == 4 ? <Columns4 size={16} /> : null}
                   </Button>
                ))
-            } */}
+            }
           
          
-           {!filtersIsLoading && <FilterDropdown filters={filters} showCategory={true} category={category} />}
+           {/* {!filtersIsLoading && <FilterDropdown filters={filters} showCategory={true} category={category} />} */}
          </div>
          <section className='w-full flex md:flex-row flex-col mb-10  gap-10'>
             {/* for large devices  */}
-            {/* <div className='md:w-1/5 hidden md:flex flex-col lg:p-4 '>
+            <div className='md:w-1/5 hidden md:flex flex-col lg:p-4 '>
                {!filtersIsLoading && <FilterSideBar2 filters={filters} showCategory={true} category={category}/>}
-            </div> */}
+            </div>
             {/* for small devices  */}
             <div className=' md:hidden lg:p-4'>
                {!filtersIsLoading && <FilterDrawer filters={filters} showCategory={true} category={category} />}

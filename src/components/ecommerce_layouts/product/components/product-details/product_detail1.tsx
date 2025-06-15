@@ -6,6 +6,7 @@ import { ProductImageSlider3 } from "../image/image-slider3";
 // import ProductDescription3 from "../product-description/product-description3";
 import ProductDescription_RoundedButton from "../product-description/product-description_rounded_button";
 import ClassicProductImageSlider from "../image/image-slider-classic";
+import { useState } from "react";
 type Category = {
   id: number;
   title: string;
@@ -43,18 +44,29 @@ interface ProductProps {
       updatedAt: string;
       variations: any[]; // replace 'any' with a specific type if you know it
    };
+   allAttributes: any; // Replace 'any' with a more specific type if known
 }
 
-function ProductDetail1({ product }: ProductProps) {
+function ProductDetail1({ product, allAttributes }: ProductProps) {
+   const [selectedAttributes, setSelectedAttributes] = useState({});
+   const [selectedVariation, setSelectedVariation] = useState(null);
    return (
       <div className=" grid lg:grid-cols-2 grid-cols-1 gap-10 w-full">
          {/* <ProductImageSlider3 /> */}
          <div className="space-y-4">
-            <ClassicProductImageSlider imageData={product?.images} selectedVariationId={null} />
+            <ClassicProductImageSlider 
+            imageData={product?.images} 
+            selectedVariationId={selectedAttributes} />
          </div>
          
          {/* Description */}
-         <ProductDescription_RoundedButton product={product}/>
+         <ProductDescription_RoundedButton 
+         product={product} 
+         allAttributes={allAttributes} 
+         selectedVariation={selectedVariation} 
+         setSelectedVariation={setSelectedVariation} 
+         selectedAttributes={selectedAttributes} 
+         setSelectedAttributes={setSelectedAttributes} />
       </div>
    )
 }

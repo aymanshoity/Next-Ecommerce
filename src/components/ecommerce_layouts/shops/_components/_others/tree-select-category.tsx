@@ -12,7 +12,7 @@ const CategoryTree = ({data, searchedCategory}: any) => {
   const [selectedId, setSelectedId] = useState(null);
 
   // Helper function to find a node by slug
-  const findNodeBySlug = (slug, currentData = data) => {
+  const findNodeBySlug = (slug: string, currentData: any[] = data): any | null => {
     for (const node of currentData) {
       if (node.slug === slug) {
         return node;
@@ -26,7 +26,7 @@ const CategoryTree = ({data, searchedCategory}: any) => {
   };
 
   // Helper function to find all parent IDs for a given node
-  const findParentPath = (nodeId, currentData = data, path = []) => {
+  const findParentPath = (nodeId: number, currentData: any[] = data, path: number[] = []): number[] | null => {
     for (const node of currentData) {
       if (node.id === nodeId) {
         return path;
@@ -63,7 +63,7 @@ const CategoryTree = ({data, searchedCategory}: any) => {
     }
   }, [searchedCategory, data]);
 
-  const handleNodeClick = (node, e) => {
+  const handleNodeClick = (node: any, e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
     e.stopPropagation();
     
     // Always set as selected
@@ -110,7 +110,7 @@ const CategoryTree = ({data, searchedCategory}: any) => {
   //   return searchParams.toString();
   // }
 
-  const TreeNode = ({ node, level = 0 }) => {
+  const TreeNode = ({ node, level = 0 }: { node: any; level?: number }) => {
     const hasChildren = node.children && node.children.length > 0;
     const isExpanded = expandedNodes.has(node.id);
     const paddingLeft = level * 20;
@@ -146,7 +146,7 @@ const CategoryTree = ({data, searchedCategory}: any) => {
 
         {hasChildren && isExpanded && (
           <div className="ml-2">
-            {node.children.map((child) => (
+            {node.children.map((child: any) => (
               <TreeNode key={child.id} node={child} level={level + 1} />
             ))}
           </div>
@@ -157,7 +157,7 @@ const CategoryTree = ({data, searchedCategory}: any) => {
 
   return (
     <>
-        {data.map((node) => (
+        {data.map((node: any) => (
             <TreeNode key={node.id} node={node} />
         ))}
     </>

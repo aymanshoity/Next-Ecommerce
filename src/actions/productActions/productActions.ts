@@ -102,3 +102,13 @@ export const get_all_filters = async ({ queryKey }: { queryKey: [string, {catego
     return response?.data;
   }
 };
+
+
+export const get_all_attributes = async () => {
+  const config = await getConfig();
+  const response = await Axios.get(process.env.NEXT_PUBLIC_BACKEND_API_URL + `products/attributes/all?page=1&pageSize=10000`);
+  // console.log(response)
+  if (response.status === 200) {
+    return response?.data;
+  }
+};

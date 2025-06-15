@@ -13,6 +13,7 @@ import { useDispatch } from "react-redux";
 import { addToCart } from "@/redux/features/cart/cartSlice";
 import { toast } from "sonner"
 import { addToWishBucket } from "@/redux/features/wishList/wishListSlice";
+import ColoredSquaredButtonSelectAttribute from "./others/colored_squared_button_selection_attribute";
 type Category = {
    id: number;
    title: string;
@@ -51,11 +52,23 @@ interface ProductProps {
       updatedAt: string;
       variations: any[]; // replace 'any' with a specific type if you know it
    };
+   allAttributes: any; // Replace 'any' with a more specific type if available
+   selectedVariation: any; // Replace 'any' with a more specific type if available
+   setSelectedVariation: (variation: any) => void; // Adjust type as needed
+   selectedAttributes: any; // Replace 'any' with a more specific type if available
+   setSelectedAttributes: (attributes: any) => void; // Adjust type as needed
 }
 
-function ProductDescription_RoundedButton({ product }: ProductProps) {
-   console.log(product)
-    const [count, setCount] = useState(1)
+function ProductDescription_RoundedButton({ 
+   product, 
+   allAttributes,
+   selectedVariation, 
+   setSelectedVariation, 
+   selectedAttributes, 
+   setSelectedAttributes
+   }: ProductProps) {
+
+   const [count, setCount] = useState(1)
    const [content, setContent] = useState<React.ReactNode>('Add to Cart')
    const [disabled, setDisabled] = useState(false)
    const [hovered, setHovered] = useState(false)
@@ -79,25 +92,31 @@ function ProductDescription_RoundedButton({ product }: ProductProps) {
       }
    }, [product])
    return (
-      <div className=' '>
-         <h1 className='text-2xl mb-3'>{product?.title}</h1>
-         <p className='mb-2 text-sm'>{product?.description}</p>
-         {/* <Rating className='mb-1'
-            style={{ maxWidth: 80 }}
-            value={4}
-            readOnly
-         /> */}
-         {/* <p className='mb-5 text-xs text-gray-400'>4 Reviews</p> */}
-         <p className='mt-5 mb-5 text-3xl'>{product?.selling_price} BDT</p>
-
-
-
-         {/* selection  */}
-         <div className="my-6">
-            <ColoredRoundedButtonSelectAttribute />
+      <div className=''>
+         <div className="mb-8">
+            <h1 className='text-2xl mb-3'>{product?.title}</h1>
+            <p className='mb-2 text-sm'>{product?.description}</p>
+            {/* <Rating className='mb-1'
+               style={{ maxWidth: 80 }}
+               value={4}
+               readOnly
+            /> */}
+            {/* <p className='mb-5 text-xs text-gray-400'>4 Reviews</p> */}
+            
          </div>
-         <div className='flex  w-full gap-5 mb-5'>
-            <div className='flex items-center gap-5 border rounded-md'>
+         <p className='mt-5 mb-8 text-3xl'>{selectedVariation != null ? selectedVariation.selling_price : product?.selling_price} BDT</p>
+         {/* selection  */}
+         <div className="mb-8">
+            <ColoredSquaredButtonSelectAttribute 
+            product={product} 
+            allAttributes={allAttributes}
+            selectedVariation={selectedVariation} 
+            setSelectedVariation={setSelectedVariation} 
+            selectedAttributes={selectedAttributes} 
+            setSelectedAttributes={setSelectedAttributes} />
+         </div>
+         <div className='flex  w-full gap-5 mb-8'>
+            <div className='flex items-center gap-5 border p-2'>
                <Button variant="ghost" onClick={() => {
                   if (count === 1) return setCount(1)
                   else return setCount(count - 1)
@@ -112,7 +131,8 @@ function ProductDescription_RoundedButton({ product }: ProductProps) {
                </Button>
             </div>
             <Button 
-             disabled={disabled}
+               className="p-8 px-24 rounded-none"
+               disabled={disabled}
                onClick={() => {
                   setDisabled(true);
                   setContent(
@@ -128,7 +148,7 @@ function ProductDescription_RoundedButton({ product }: ProductProps) {
                      setDisabled(false);
                      toast("New In to Cart", { description: `${product.title} Added to the Cart`, })
                   }, 2000); // 2 seconds for demo, adjust as needed
-               }}>{content}</Button>
+               }}><span className="">{content}</span></Button>
          </div>
          <p className='mb-1 text-xs '>SKU:</p>
          <p className='mb-1 text-xs '>Category:</p>
