@@ -168,10 +168,10 @@ function Dropdown({ }: Props) {
                                  openMobileSubmenu === category.value ? null : category.value
                               )
                            }
-                           className="group flex flex-col border-b-[1px] justify-between p-[10px] cursor-pointer hover:bg-[#eeeeee] relative"
+                           className="group flex flex-col  justify-between  cursor-pointer hover:bg-[#eeeeee] relative"
                         >
-                           <div className="flex justify-between items-center">
-                              <span>
+                           <div className="flex justify-between items-center p-2.5 border-b-[1px]">
+                              <span >
                                  {category.label} ({category.quantity})
                               </span>
                               {openMobileSubmenu === category.value ? (
@@ -182,11 +182,11 @@ function Dropdown({ }: Props) {
                            </div>
                            {/* submenu */}
                            {openMobileSubmenu === category.value && (
-                              <div className="w-full bg-white border-t border-zinc-200">
+                              <div className="w-full bg-white  border-zinc-200">
                                  {category.children?.map((child) => (
                                     <div
                                        key={child.value}
-                                       className="p-2 text-black hover:bg-black border-b hover:text-white cursor-pointer"
+                                       className="pl-8  border-b-[1px] p-2.5 bg-zinc-50  cursor-pointer"
                                     >
                                        {child.label} {child.quantity ? `(${child.quantity})` : ""}
                                     </div>

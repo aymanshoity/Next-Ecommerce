@@ -14,10 +14,20 @@ type HeaderProps ={
       path: string;
       children: any[]; // or same structure recursively if you want to be strict
     }[];
+  }[],
+  sidebarMenu: {
+    title: string
+    path: string,
+    quantity: number
+    children: {
+      title: string
+      path: string
+      children: any[]
+    }[]
   }[];
 };
 
-export default function Header2({navMenu}: HeaderProps) {
+export default function Header2({navMenu,sidebarMenu}: HeaderProps) {
 
   return (
 
@@ -47,7 +57,7 @@ export default function Header2({navMenu}: HeaderProps) {
                       </svg>
                     </Button>
                   </SidebarTrigger> */}
-            <MobileMenu navMenu={navMenu}/>
+            <MobileMenu navMenu={sidebarMenu}/>
           </div>
           <Link className="lg:text-2xl md:text-xl font-semibold" href="/">
             LOGO

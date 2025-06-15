@@ -21,7 +21,8 @@ import {
 type MobileMenuProps = {
   navMenu: {
     title: string
-    path: string
+    path: string,
+    quantity: number
     children: {
       title: string
       path: string
@@ -71,8 +72,8 @@ export default function MobileMenu({ navMenu }: MobileMenuProps) {
               className="w-full px-5"
             >
               <CollapsibleTrigger className="w-full">
-                <div className="w-full flex flex-row justify-between items-center cursor-pointer  p-2 rounded">
-                  <h1>{menu.title}</h1>
+                <div className="w-full flex flex-row  justify-between border-b-[1px]   hover:bg-[#eeeeee]  cursor-pointer">
+                  <span className="flex flex-wrap">{menu.title} {menu.quantity}</span>
                   {menu.children.length!==0 && <>
                      {isOpen ? (
                     <ChevronUp className="h-4 w-4" />
@@ -83,9 +84,9 @@ export default function MobileMenu({ navMenu }: MobileMenuProps) {
                 </div>
               </CollapsibleTrigger>
 
-              <CollapsibleContent className="pl-4 text-sm">
+              <CollapsibleContent className="pl-5 text-sm ">
                 {menu.children.map((child, cIdx) => (
-                  <div key={cIdx} className="py-1">
+                  <div key={cIdx} className="py-1 ">
                     <Link href={child.path}>
                       <span
                         className={`block ${

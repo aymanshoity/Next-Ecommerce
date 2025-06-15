@@ -17,9 +17,19 @@ type HeaderProps ={
       path: string;
       children: any[]; // or same structure recursively if you want to be strict
     }[];
+  }[],
+  sidebarMenu: {
+    title: string
+    path: string,
+    quantity: number
+    children: {
+      title: string
+      path: string
+      children: any[]
+    }[]
   }[];
 };
-export default function Header4({navMenu}: HeaderProps) {
+export default function Header4({navMenu,sidebarMenu}: HeaderProps) {
 
   return (
     <nav className="border bg-white w-full md:px-10 px-5 relative flex flex-row  items-center justify-between  h-20 shadow-md">
@@ -33,7 +43,7 @@ export default function Header4({navMenu}: HeaderProps) {
       <div className="flex    items-center lg:justify-center justify-start  gap-4 lg:w-1/3 ">
         {/* Mobile Dropdown Menu */}
         <div className="lg:hidden">
-          <MobileMenu navMenu={navMenu}/>
+          <MobileMenu navMenu={sidebarMenu}/>
         </div>
 
         {/* Logo */}
