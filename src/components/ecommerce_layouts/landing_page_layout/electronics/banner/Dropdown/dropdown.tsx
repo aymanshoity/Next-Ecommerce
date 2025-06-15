@@ -128,22 +128,30 @@ function Dropdown({ }: Props) {
                   {isOpen ? <ChevronUp className="size-4" /> : <ChevronDown className="size-4" />}
                </span>
             </button>
+            {/* dekstop */}
             <div
-               className={`hidden lg:grid bg-white z-50    text-zinc-400 transition-all duration-300 ease-in-out ${isOpen ? 'grid-rows-[1fr] pb-1 pt-3 opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
+               className={`hidden  lg:grid  bg-white z-50   text-zinc-400 transition-all duration-300 ease-in-out ${isOpen ? 'grid-rows-[1fr]  pt-3 opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
             >
-               <div className=" overflow-visible text-sm">
+               <div className=" overflow-visible text-sm rounded-md">
                   <ul className='w-[220px] border relative overflow-visible'>
                      {electronicCategories.map((category) => {
                         return (
                            <li key={category.value} className='group border-b-[1px] flex justify-between p-[10px] cursor-pointer hover:bg-[#eeeeee]' >
                               <span>{category.label} ({category.quantity})</span> <ChevronRight />
                               {/* submenu */}
-                              <div className='absolute top-0 left-full bottom-0 bg-white xl:w-3xl md:w-lg    overflow-y-auto z-10 border border-red-700 opacity-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto transition-opacity duration-300'>
+                              <div style={{backgroundImage:'url(https://electro.madrasthemes.com/wp-content/uploads/2016/03/megamenu-7.png)' ,backgroundRepeat: "no-repeat", backgroundSize: "cover", }} className='absolute top-0 left-full bottom-0 bg-white xl:w-3xl md:w-lg    overflow-y-auto z-10 grid grid-cols-4 p-5 border border-zinc-200 opacity-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto transition-opacity duration-300'>
                                  {category.children?.map(child =>
                                  (
-                                    <div key={child.value} className=' p-2 text-black hover:black cursor-pointer'>
+                                    <div key={child.value}>
+                                       <p className='font-semibold underline text-lg  text-zinc-700 hover:black cursor-pointer'>
                                        {child.label}
+                                       </p>
+                                       <p>Hello Buddy</p>
+                                       <p>Hello Buddy</p>
+                                       <p>Hello Buddy</p>
+                                       <p>Hello Buddy</p>
                                     </div>
+                                    
                                  )
                                  )}
                               </div>
@@ -154,6 +162,7 @@ function Dropdown({ }: Props) {
 
                </div>
             </div>
+            {/* Mobile */}
             <div
                className={`grid lg:hidden bg-white z-50 text-zinc-400 transition-all duration-300 ease-in-out ${isOpen ? 'grid-rows-[1fr] pb-1 pt-3 opacity-100' : 'grid-rows-[0fr] opacity-0'
                   }`}
