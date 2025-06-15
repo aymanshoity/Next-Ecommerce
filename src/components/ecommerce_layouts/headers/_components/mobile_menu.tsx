@@ -3,6 +3,7 @@ import * as React from "react"
 import {
   Sheet,
   SheetContent,
+  SheetDescription,
   SheetHeader,
   SheetTitle,
   SheetTrigger,
@@ -17,6 +18,8 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible"
+import CategoryTree from "../../shops/_components/_others/tree-select-category"
+import SideBarCategoryTree from "./category_menu"
 
 type MobileMenuProps = {
   navMenu: {
@@ -50,7 +53,7 @@ export default function MobileMenu({ navMenu }: MobileMenuProps) {
       </SheetTrigger>
 
       {/* Sidebar Content */}
-      <SheetContent side="left" className="w-[250px]">
+      <SheetContent side="left" className="w-[250px] ">
         <SheetTitle className="sr-only">Sidebar Menu</SheetTitle>
         <SheetHeader>
           <div>
@@ -58,51 +61,12 @@ export default function MobileMenu({ navMenu }: MobileMenuProps) {
             <Input type="text" placeholder="Search Product..." />
           </div>
         </SheetHeader>
+        <SheetDescription className="px-5">
+         <CategoryTree data={navMenu}/>
+      </SheetDescription>
 
-        {navMenu?.map((menu, idx) => {
-          const isOpen = activeIndex === idx
-
-          return (
-            <Collapsible
-              key={idx}
-              open={isOpen}
-              onOpenChange={(open) => {
-                setActiveIndex(open ? idx : null)
-              }}
-              className="w-full px-5"
-            >
-              <CollapsibleTrigger className="w-full">
-                <div className="w-full flex flex-row  justify-between border-b-[1px]   hover:bg-[#eeeeee]  cursor-pointer">
-                  <span className="flex flex-wrap">{menu.title} {menu.quantity}</span>
-                  {menu.children.length!==0 && <>
-                     {isOpen ? (
-                    <ChevronUp className="h-4 w-4" />
-                  ) : (
-                    <ChevronDown className="h-4 w-4" />
-                  )}
-                  </>}
-                </div>
-              </CollapsibleTrigger>
-
-              <CollapsibleContent className="pl-5 text-sm ">
-                {menu.children.map((child, cIdx) => (
-                  <div key={cIdx} className="py-1 ">
-                    <Link href={child.path}>
-                      <span
-                        className={`block ${
-                          active === child.path ? "font-bold" : ""
-                        }`}
-                      >
-                        {child.title}
-                      </span>
-                    </Link>
-                  </div>
-                ))}
-              </CollapsibleContent>
-            </Collapsible>
-          )
-        })}
       </SheetContent>
     </Sheet>
+   
   )
 }
