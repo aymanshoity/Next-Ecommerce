@@ -6,19 +6,21 @@ import { useQuery } from '@tanstack/react-query';
 import CustomPagination from '@/components/custom-pagination';
 import { useSearchParams } from 'next/navigation';
 
-function Shop1() {
-   const [reload, setReload] = useState<boolean>(true);
-   const searchParamss = useSearchParams();
-     // console.log(searchParamss.get('page'))
-     const page = searchParamss.get('page') ? Number(searchParamss.get('page')) : 1;
-     const pageSize = searchParamss.get('pageSize') ? Number(searchParamss.get('pageSize')) : 10;
-     const category = searchParamss.get('category') ? String(searchParamss.get('category')) : "";
-      const brand = searchParamss.get('brand') ? String(searchParamss.get('brand')) : "";
-
-     const { data: products, isLoading  } = useQuery({ 
-       queryKey: ['getAllProducts', { page: page, pageSize: pageSize, category: category, brand:brand }], 
-       queryFn: get_all_products,
-    });
+function Shop1(category: any) {
+   category = category.category
+   const [gridNum, setGridNum] = useState(4)
+   const searchParams = useSearchParams();
+   const page = searchParams.get('page') ? Number(searchParams.get('page')) : 1;
+   const pageSize = searchParams.get('pageSize') ? Number(searchParams.get('pageSize')) : 12;
+   const brand = searchParams.get('brand') ? String(searchParams.get('brand')) : "";
+   const min = searchParams.get('min') ? Number(searchParams.get('min')) : 0;
+   const max = searchParams.get('max') ? Number(searchParams.get('max')) : 999999999999999;
+   const raw = searchParams.get('attribute');
+   let attributeArray: any[] = raw ? raw.split(',') : [];
+   const { data: products, isLoading } = useQuery({
+      queryKey: ['getAllProducts', { page: page, pageSize: pageSize, category: category, brand: brand, attributeArray: attributeArray, min: min, max: max }],
+      queryFn: get_all_products,
+   });
    // useEffect(() => {
    //    getAllProducts(productprops.current)
    //       .then(result => {
@@ -26,7 +28,7 @@ function Shop1() {
    //          if(result.data){
    //             setProducts(result.data)
    //          }
-          
+
    //       })
 
    // }, [reload])
@@ -42,7 +44,7 @@ function Shop1() {
                })
             }
          </div>
-         <CustomPagination data={products} isLoading={isLoading}/>
+         <CustomPagination data={products} isLoading={isLoading} />
       </div>
    )
 }

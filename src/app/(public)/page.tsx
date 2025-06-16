@@ -13,6 +13,7 @@ import TechSlider from "@/components/ecommerce_layouts/landing_page_layout/elect
 import TechCategory from "@/components/ecommerce_layouts/landing_page_layout/electronics/category/category";
 import TechLocation from "@/components/ecommerce_layouts/landing_page_layout/electronics/location/location";
 import TechProducts from "@/components/ecommerce_layouts/landing_page_layout/electronics/products/products";
+import TechServices from "@/components/ecommerce_layouts/landing_page_layout/electronics/services/services";
 
 export default function Home() {
   return (
@@ -26,6 +27,7 @@ export default function Home() {
       {/* electronic product */}
       <Dropdown/>
      <TechSlider/>
+     <TechServices/>
      <TechCategory/>
      <TechLocation/>
      <TechProducts/>

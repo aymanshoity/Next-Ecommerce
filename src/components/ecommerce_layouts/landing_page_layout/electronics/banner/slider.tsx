@@ -87,7 +87,7 @@ const TechCarousal = ({
       setIsTransitioning(true);
       setCurrentIndex(index + 1);
     }
-  }, [isTransitioning]);
+  }, [isTransitioning,currentIndex]);
 
   const nextSlide = useCallback(() => {
     if (!isTransitioning) {
@@ -132,14 +132,14 @@ const TechCarousal = ({
 
   return (
     <div className="w-[85%]  my-10 mx-auto lg:h-[450px]  flex flex-col lg:flex-row gap-5 items-start ">
-      <div className={`relative lg:w-[70%]  overflow-hidden ${className}`}>
+      <div className={`relative lg:w-[70%] border overflow-hidden ${className}`}>
         <div
           className="relative overflow-hidden"
           onMouseEnter={handleMouseEnter}
           onMouseLeave={handleMouseLeave}
         >
           {/* Desktop/Tablet Carousel */}
-          <div
+          <div 
             ref={trackRef}
             className="hidden md:flex transition-transform duration-500 ease-in-out"
             style={{ transform: `translateX(-${currentIndex * 100}%)` }}
@@ -204,12 +204,12 @@ const TechCarousal = ({
 
           {/* Dots */}
           {showDots && (
-            <div className="absolute bottom-1 left-1/2 -translate-x-1/2 flex justify-center items-center py-6 space-x-2">
+            <div className="absolute md:bottom-1 bottom-0.5 left-1/2 -translate-x-1/2 flex justify-center items-center md:py-6 py-3 space-x-2">
               {(isMobile ? mobileSlides : slides).map((_, index) => (
                 <button
                   key={index}
                   onClick={() => goToSlide(index)}
-                  className={`w-2 h-2 rounded-full transition-all cursor-pointer duration-300 ${getCurrentSlideIndex() === index
+                  className={`md:w-2 md:h-2 w-1 h-1 rounded-full transition-all cursor-pointer duration-300 ${getCurrentSlideIndex() === index
                       ? "bg-orange-300 scale-125"
                       : "bg-gray-300 hover:bg-gray-400"
                     }`}
@@ -229,17 +229,17 @@ const TechCarousal = ({
             alt="Image 1"
             width={300}
             height={250}
-            className="w-full lg:h-[250px]  h-[150px] "
+            className="w-full lg:h-[250px] md:h-[200px] h-[150px] "
             priority
           />
         </div>
-        <div className="w-full h-1/2 border relative overflow-hidden ">
+        <div className="w-full h-1/2  relative overflow-hidden ">
           <Image
             src="https://i.ibb.co/vC6g88Ks/2-3482644a-08ce-465f-8507-19ae00b90d4e-635-X700-crop-center.webp"
             alt="Image 2"
             width={300}
             height={250}
-            className="w-full lg:h-[250px] h-[150px]   "
+            className="w-full lg:h-[250px] md:h-[200px] h-[150px]   "
             priority
           />
         </div>
@@ -279,7 +279,6 @@ const TechSlider = () => {
       autoPlayInterval={4000}
       showDots={true}
       showArrows={true}
-      className="mb-8"
     />
   );
 };

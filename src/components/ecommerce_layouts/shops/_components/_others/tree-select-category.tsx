@@ -118,7 +118,7 @@ const CategoryTree = ({data, searchedCategory}: any) => {
     return (
       <div className="select-none">
         <div
-          className={`flex items-center py-2 px-2 hover:bg-gray-50 rounded-md cursor-pointer transition-colors duration-150 ${
+          className={`flex  items-center py-2 px-2 hover:bg-gray-50 rounded-md cursor-pointer transition-colors duration-150 ${
             level === 0 ? 'font-semibold' : ''
           } ${selectedId === node.id ? 'bg-blue-50 border-l-2 border-blue-500' : ''}`}
           style={{ paddingLeft: `${paddingLeft + 8}px` }}
