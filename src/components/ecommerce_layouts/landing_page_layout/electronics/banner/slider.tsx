@@ -132,7 +132,7 @@ const TechCarousal = ({
 
   return (
     <div className="w-[85%]  my-10 mx-auto lg:h-[450px]  flex flex-col lg:flex-row gap-5 items-start ">
-      <div className={`relative lg:w-[70%] border overflow-hidden ${className}`}>
+      <div className={`relative lg:w-[70%] border rounded-md overflow-hidden ${className}`}>
         <div
           className="relative overflow-hidden"
           onMouseEnter={handleMouseEnter}
@@ -223,7 +223,7 @@ const TechCarousal = ({
 
       {/* Side Banner */}
       <div className="lg:w-[30%]  w-full h-full mx-auto flex lg:flex-col flex-row  gap-5 items-start">
-        <div className="w-full h-1/2 relative overflow-hidden">
+        <div className="w-full h-1/2 rounded-md relative overflow-hidden">
           <Image
             src="https://i.ibb.co/4ZwhdJQ9/2-ed372b72-6c4c-46bd-8d9f-d4788b2f22f6-635-X700-crop-center.webp"
             alt="Image 1"
@@ -233,7 +233,7 @@ const TechCarousal = ({
             priority
           />
         </div>
-        <div className="w-full h-1/2  relative overflow-hidden ">
+        <div className="w-full h-1/2 rounded-md  relative overflow-hidden ">
           <Image
             src="https://i.ibb.co/vC6g88Ks/2-3482644a-08ce-465f-8507-19ae00b90d4e-635-X700-crop-center.webp"
             alt="Image 2"

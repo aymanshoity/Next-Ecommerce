@@ -60,13 +60,13 @@ function ImageSlider({ item }: ProductProps) {
           className="flex w-full h-full transition-transform duration-500 ease-in-out"
           style={{ transform: `translateX(-${currentSlider * 100}%)` }}
         >
-          {item.images.map(({slide}:any, index:number) => (
+          {item?.images?.map((slide, index:number) => (
             <div
               key={index}
               className="relative w-full flex-shrink-0 aspect-[3/4]"
             >
               <Image
-                src={slide.image}
+                src={slide?.image}
                 alt={`Slider - ${index + 1}`}
                 fill
                 loading="lazy"

@@ -19,7 +19,7 @@ type ProductProps= {
 function SliderCard({ item }: ProductProps) {
    
    return (
-      <div key={item.id} className='relative product_card hover:shadow-xl h-fit'
+      <div key={item?.id} className='relative product_card hover:shadow-xl h-fit'
       >
          <ImageSlider item={item} />
          <AnimatedSlider item={{ ...item, id: item.id }}  />
