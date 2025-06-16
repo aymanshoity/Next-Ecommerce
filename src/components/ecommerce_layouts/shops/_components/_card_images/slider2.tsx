@@ -4,13 +4,21 @@ import Image from "next/image"; // Import Next.js Image component
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+interface ImageData {
+  id: number;
+  product_id: number;
+  attribute_variation_id: number;
+  image: string;
+  key: string;
+  is_cover: boolean;
+}
 
 type ProductProps= {
    item: {
       id: number;
       title: string;
       selling_price: number;
-      images: any;
+      images: ImageData[];
    }
 }
 
@@ -60,20 +68,21 @@ function ImageSlider({ item }: ProductProps) {
           className="flex w-full h-full transition-transform duration-500 ease-in-out"
           style={{ transform: `translateX(-${currentSlider * 100}%)` }}
         >
-          {item?.images?.map((slide, index:number) => (
-            <div
-              key={index}
-              className="relative w-full flex-shrink-0 aspect-[3/4]"
-            >
-              <Image
-                src={slide?.image}
-                alt={`Slider - ${index + 1}`}
-                fill
-                loading="lazy"
-                className="object-cover transition duration-500 ease-in-out hover:scale-105 hover:opacity-80"
+          {item && item?.images.map((slide: ImageData, index: number) => {
+            return (
+              <div
+                key={index}
+                className="relative w-full flex-shrink-0 aspect-[3/4]"
+              >
+                <Image
+                  src={slide?.image}
+                  alt={`Slider - ${index + 1}`}
+                  fill
+                  loading="lazy"
+                  className="object-cover transition duration-500 ease-in-out hover:scale-105 hover:opacity-80"
               />
             </div>
-          ))}
+          )})}
         </div>
       </div>
       </Link>

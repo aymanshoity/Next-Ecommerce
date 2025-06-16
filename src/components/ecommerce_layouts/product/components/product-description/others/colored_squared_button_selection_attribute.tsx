@@ -87,7 +87,6 @@ export default function ColoredSquaredButtonSelectAttribute({
         
         // Check if any product variation matches this combination
         const hasMatchingVariation = product.variations.some((prodVar: any) => {
-          console.log(prodVar)
           const prodVarAttrIds = prodVar.product_variation_attributes.map(
             (pva: any) => pva.attribute_variation.id
           );
@@ -96,6 +95,21 @@ export default function ColoredSquaredButtonSelectAttribute({
             prodVarAttrIds.includes(selectedId)
           );
         });
+
+        // const hasMatchingVariation = product.variations.some((prodVar: any) => {
+        //   return prodVar.stocks.map((stock: any) => {
+        //     if(stock.branches_id == 1 && stock.quantity > 0) {
+        //         const prodVarAttrIds = prodVar.product_variation_attributes.map(
+        //           (pva: any) => pva.attribute_variation.id 
+        //         );
+        //         return Object.values(testSelection).every(selectedId =>
+        //           prodVarAttrIds.includes(selectedId)
+        //         );
+        //     }
+
+        //   });
+
+        // });
 
         if (hasMatchingVariation) {
           available[attrId].push(variation.id);

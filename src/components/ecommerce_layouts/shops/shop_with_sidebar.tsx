@@ -48,7 +48,8 @@ function Shop2(category: any) {
        queryKey: ['getAllFilters', {category: category, brand:brand }], 
        queryFn: get_all_filters,
     });
-
+   
+   // if(isLoading || filtersIsLoading) return null;
 
    return (
       <div className='bg-white  w-full  '>
@@ -79,7 +80,7 @@ function Shop2(category: any) {
                <div className={clsx("h-fit grid gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3",
                   `${gridClasses[gridNum]}`)}>
                   {
-                     products?.data?.map((item: any) => {
+                     !isLoading && products?.data?.map((item: any) => {
                         // return <BasicCard key={item.id} item={item} />
                         return <SliderCard key={item?.id} item={item} />
                      })
