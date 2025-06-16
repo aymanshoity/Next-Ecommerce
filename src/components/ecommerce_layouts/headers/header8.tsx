@@ -31,7 +31,8 @@ type HeaderProps ={
 export default function Header8({navMenu,sidebarMenu}: HeaderProps) {
 
   return (
-    <nav className="w-full relative bg-background md:px-10 px-5  h-fit  shadow-md border">
+    <nav className="bg-white   shadow-md ">
+    <div className="container relative bg-background md:px-10 px-5  h-fit">
       <section className="my-3 hidden lg:flex items-center justify-center">
         {/* Logo */}
         <Link href="/" className=" text-center lg:text-2xl md:text-xl font-semibold ">
@@ -43,28 +44,6 @@ export default function Header8({navMenu,sidebarMenu}: HeaderProps) {
         <div className="flex flex-1 items-center gap-4 ">
           {/* Mobile Dropdown Menu */}
           <div className="lg:hidden flex items-start gap-4">
-            {/* <MobileSidebar/>
-
-            <SidebarTrigger>
-              <Button variant="ghost" size="icon">
-
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-6 w-6"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M4 6h16M4 12h8m-8 6h16"
-                  />
-                </svg>
-              </Button>
-            </SidebarTrigger> */}
-
             <MobileMenu navMenu={sidebarMenu}/>
           </div>
           <Link href="/" className="lg:hidden lg:text-2xl md:text-xl font-semibold">
@@ -84,6 +63,7 @@ export default function Header8({navMenu,sidebarMenu}: HeaderProps) {
       </section>
 
 
+    </div>
     </nav>
   );
 }

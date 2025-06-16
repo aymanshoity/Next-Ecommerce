@@ -39,7 +39,7 @@ function AuthBar() {
    }, [loading])
    const auth = () => {
       return user ? (
-         <div className=" ">
+         <div className=" border">
             <DropdownMenu>
                <DropdownMenuTrigger asChild>
                   <Button className="cursor-pointer rounded-full" variant={'ghost'}><UserRound className="size-5" /></Button>
@@ -74,7 +74,7 @@ function AuthBar() {
 
          </div>
       ) : (
-         <div className="flex  gap-3">
+         <div className="flex   gap-3">
 
             <div className="hidden lg:flex items-center gap-4">
                <Link href="/sign-in">Sign in</Link>

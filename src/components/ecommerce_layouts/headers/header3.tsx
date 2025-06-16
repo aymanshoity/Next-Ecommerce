@@ -4,11 +4,11 @@ import MobileMenu from "./_components/mobile_menu";
 import MenuSection4 from "./_components/menu_section4";
 import AuthBar from "./_components/auth_bar";
 
-type HeaderProps ={
+type HeaderProps = {
   navMenu: {
     title: string;
     path: string;
-    menuType:string;
+    menuType: string;
     children: {
       title: string;
       path: string;
@@ -25,36 +25,35 @@ type HeaderProps ={
       children: any[]
     }[]
   }[];
-}; 
-export default function Header3({navMenu,sidebarMenu}: HeaderProps) {
- 
-  
-  return (
-    <nav className="bg-white w-full md:px-10 px-5 relative flex flex-row justify-between  items-center  border h-20 shadow-md ">
-    {/* left--mobile menu */}
-    <div className="flex flex-row items-center justify-start lg:flex-1 gap-4  h-full">
-        {/* Mobile Dropdown Menu */}
-        <div className="lg:hidden  h-auto min-h-[40px] flex items-center">
-          {/* <MobileSidebar />
+};
+export default function Header3({ navMenu, sidebarMenu }: HeaderProps) {
 
-          
-          <MobileMenu  navMenu={navMenu}/>
+
+  return (
+    <nav className="bg-white   shadow-md ">
+      <div className=" container relative flex flex-row justify-between  items-center   h-20 ">
+        {/* left--mobile menu */}
+        <div className="flex flex-row items-center justify-start lg:flex-1 gap-4  h-full">
+          {/* Mobile Dropdown Menu */}
+          <div className="lg:hidden  h-auto min-h-[40px] flex items-center">
+            <MobileMenu navMenu={sidebarMenu} />
+          </div>
+
+          {/* Logo */}
+          <Link className="lg:text-2xl md:text-xl font-semibold" href="/">
+            LOGO
+          </Link>
         </div>
 
-        {/* Logo */}
-        <Link className="lg:text-2xl md:text-xl font-semibold" href="/">
-          LOGO
-        </Link>
-      </div>
+        {/* Center - Desktop Menu */}
+        <div className="hidden lg:flex z-10  h-full">
+          <MenuSection4 navMenu={navMenu} />
+        </div>
 
-      {/* Center - Desktop Menu */}
-      <div className="hidden lg:flex z-10  h-full">
-        <MenuSection4 navMenu={sidebarMenu}/>
-      </div>
-
-      {/* right */}
-      <AuthBar/>    
-      </div>        
-      </nav>
+        {/* right */}
+        <AuthBar />
+      
+    </div>
+    </nav >
   );
 }

@@ -18,19 +18,19 @@ import TechServices from "@/components/ecommerce_layouts/landing_page_layout/ele
 export default function Home() {
   return (
     <>
-    {/* clothing */}
-      {/* <BannerSlider />
+      {/* clothing */}
+      <BannerSlider />
       <Grid3 />
       <NewArrivalProducts />
       <Offer />
-      <ClientsDiary /> */}
+      <ClientsDiary />
       {/* electronic product */}
-      <Dropdown/>
-     <TechSlider/>
-     <TechServices/>
-     <TechCategory/>
-     <TechLocation/>
-     <TechProducts/>
+      {/* <Dropdown />
+      <TechSlider />
+      <TechServices />
+      <TechCategory />
+      <TechLocation />
+      <TechProducts /> */}
     </>
   );
 }
