@@ -32,7 +32,8 @@ type HeaderProps ={
 export default function Header4({navMenu,sidebarMenu}: HeaderProps) {
 
   return (
-    <nav className="border bg-white w-full md:px-10 px-5 relative flex flex-row  items-center justify-between  h-20 shadow-md">
+    <nav className=" bg-white   shadow-md">
+    <div className=" container relative flex flex-row  items-center justify-between  h-20 ">
       {/* Left Side - Mobile Menu & Logo */}
       <div className="hidden  lg:flex  z-10  h-full lg:w-1/3">
         <MenuSection2 navMenu={navMenu}/>
@@ -56,6 +57,7 @@ export default function Header4({navMenu,sidebarMenu}: HeaderProps) {
    
         <AuthBar/>
       
+    </div>
     </nav>
   );
 }

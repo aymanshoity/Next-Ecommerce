@@ -115,31 +115,12 @@ type HeaderProps ={
 export default function Header6({navMenu,sidebarMenu}: HeaderProps) {
  
   return (
-    <nav className="border bg-white w-full md:px-10 px-5 relative flex flex-row  items-center justify-between  h-20 shadow-md">
+    <nav className=" bg-white   shadow-md">
+    <div className=" container relative flex flex-row  items-center justify-between  h-20 ">
       {/* Left Side - Mobile Menu & Logo */}
       <div className="flex flex-row items-center justify-start lg:flex-1 gap-4  h-full ">
         {/* Mobile Dropdown Menu */}
         <div className="lg:hidden  h-auto min-h-[40px] flex items-center">
-          {/* <MobileSidebar />
-        
-                  <SidebarTrigger>
-                    <Button variant="ghost" size="icon">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        className="h-6 w-6"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth="2"
-                          d="M4 6h16M4 12h8m-8 6h16"
-                        />
-                      </svg>
-                    </Button>
-                  </SidebarTrigger> */}
           <MobileMenu navMenu={sidebarMenu}/>
         </div>
         <Link className="lg:hidden  lg:text-2xl md:text-xl font-semibold" href="/">
@@ -156,6 +137,7 @@ export default function Header6({navMenu,sidebarMenu}: HeaderProps) {
 
       {/* Right Side - Button */}
       <AuthBar />
+    </div>
     </nav>
   );
 }

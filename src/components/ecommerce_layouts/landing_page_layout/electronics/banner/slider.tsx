@@ -63,24 +63,51 @@ const TechCarousal = ({
   const trackRef = useRef<HTMLDivElement>(null);
   const autoPlayRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  const handleTransitionEnd = useCallback(() => {
-    setIsTransitioning(false);
-    if (!trackRef.current) return;
+  // const handleTransitionEnd = useCallback(() => {
+  //   setIsTransitioning(false);
+  //   if (!trackRef.current) return;
 
-    if (currentIndex === 0) {
-      setCurrentIndex(slides.length);
-      trackRef.current.style.transition = "none";
-      trackRef.current.style.transform = `translateX(-${slides.length * 100}%)`;
-      trackRef.current.offsetHeight;
-      trackRef.current.style.transition = "transform 0.5s ease-in-out";
-    } else if (currentIndex === slides.length + 1) {
-      setCurrentIndex(1);
-      trackRef.current.style.transition = "none";
-      trackRef.current.style.transform = `translateX(-100%)`;
-      trackRef.current.offsetHeight;
-      trackRef.current.style.transition = "transform 0.5s ease-in-out";
-    }
-  }, [currentIndex, slides.length]);
+  //   if (currentIndex === 0) {
+  //     setCurrentIndex(slides.length);
+  //     trackRef.current.style.transition = "none";
+  //     trackRef.current.style.transform = `translateX(-${slides.length * 100}%)`;
+  //     trackRef.current.offsetHeight;
+  //     trackRef.current.style.transition = "transform 0.5s ease-in-out";
+  //   } else if (currentIndex === slides.length + 1) {
+  //     setCurrentIndex(1);
+  //     trackRef.current.style.transition = "none";
+  //     trackRef.current.style.transform = `translateX(-100%)`;
+  //     trackRef.current.offsetHeight;
+  //     trackRef.current.style.transition = "transform 0.5s ease-in-out";
+  //   }
+  // }, [currentIndex, slides.length]);
+const handleTransitionEnd = useCallback(() => {
+  if (!trackRef.current) return;
+
+  setIsTransitioning(false);
+
+  const isAtFakeLast = currentIndex === 0;
+  const isAtFakeFirst = currentIndex === slides.length + 1;
+
+  if (isAtFakeLast || isAtFakeFirst) {
+    const newIndex = isAtFakeLast ? slides.length : 1;
+    const offset = isAtFakeLast ? slides.length * 100 : 100;
+
+    // Disable transition, jump to real slide
+    trackRef.current.style.transition = "none";
+    trackRef.current.style.transform = `translateX(-${offset}%)`;
+
+    // Force layout recalculation before re-enabling transition
+    requestAnimationFrame(() => {
+      setCurrentIndex(newIndex);
+      requestAnimationFrame(() => {
+        if (trackRef.current) {
+          trackRef.current.style.transition = "transform 0.5s ease-in-out";
+        }
+      });
+    });
+  }
+}, [currentIndex, slides.length]);
 
   const goToSlide = useCallback((index: number) => {
     if (!isTransitioning) {
@@ -132,7 +159,7 @@ const TechCarousal = ({
 
   return (
     <div className="w-[85%]  my-10 mx-auto lg:h-[450px]  flex flex-col lg:flex-row gap-5 items-start ">
-      <div className={`relative lg:w-[70%] border overflow-hidden ${className}`}>
+      <div className={`relative lg:w-[70%] border rounded-md overflow-hidden ${className}`}>
         <div
           className="relative overflow-hidden"
           onMouseEnter={handleMouseEnter}
@@ -186,7 +213,7 @@ const TechCarousal = ({
                 className="absolute left-4 top-1/2 -translate-y-1/2 cursor-pointer bg-transparent bg-opacity-90 hover:bg-opacity-100 rounded-full md:p-3 p-2  transition-all duration-300 hover:scale-110 z-10"
                 disabled={isTransitioning}
               >
-                <svg className="md:w-6 md:h-6 w-3 h-3 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="md:w-6 md:h-6 w-3 h-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
                 </svg>
               </button>
@@ -195,7 +222,7 @@ const TechCarousal = ({
                 className="absolute right-4 top-1/2 -translate-y-1/2 cursor-pointer bg-transparent bg-opacity-90 hover:bg-opacity-100 rounded-full md:p-3 p-2  transition-all duration-300 hover:scale-110 z-10"
                 disabled={isTransitioning}
               >
-                <svg className="md:w-6 md:h-6 w-3 h-3 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="md:w-6 md:h-6 w-3 h-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                 </svg>
               </button>
@@ -223,7 +250,7 @@ const TechCarousal = ({
 
       {/* Side Banner */}
       <div className="lg:w-[30%]  w-full h-full mx-auto flex lg:flex-col flex-row  gap-5 items-start">
-        <div className="w-full h-1/2 relative overflow-hidden">
+        <div className="w-full h-1/2 rounded-md relative overflow-hidden">
           <Image
             src="https://i.ibb.co/4ZwhdJQ9/2-ed372b72-6c4c-46bd-8d9f-d4788b2f22f6-635-X700-crop-center.webp"
             alt="Image 1"
@@ -233,7 +260,7 @@ const TechCarousal = ({
             priority
           />
         </div>
-        <div className="w-full h-1/2  relative overflow-hidden ">
+        <div className="w-full h-1/2 rounded-md  relative overflow-hidden ">
           <Image
             src="https://i.ibb.co/vC6g88Ks/2-3482644a-08ce-465f-8507-19ae00b90d4e-635-X700-crop-center.webp"
             alt="Image 2"
