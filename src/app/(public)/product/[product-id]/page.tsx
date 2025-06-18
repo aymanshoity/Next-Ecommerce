@@ -15,7 +15,7 @@ function Product() {
   const id=path.split('/').pop()
   // console.log(id)
   return (
-    <div >
+    <div className='container'>
     <ProductComponent id={id}/>
     </div>
   )
