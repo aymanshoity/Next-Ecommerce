@@ -24,7 +24,6 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from 'react-hook-form';
 import Link from "next/link"
 
-
 const formSchema = z.object({
   email: z.string().email({
     message: "Please enter a valid email address",
@@ -36,10 +35,14 @@ function onSubmit(values: z.infer<typeof formSchema>) {
   // Do something with the form values.
   // ✅ This will be type-safe and validated.
   // console.log(values)
+
   const formData = new FormData();
   formData.append("email", values.email);
   formData.append("password", values.password);
   signInAction(formData)
+  
+
+
 }
 
 
@@ -50,12 +53,12 @@ export function SignInForm({
 
 
   const form = useForm<z.infer<typeof formSchema>>({
-      resolver: zodResolver(formSchema),
-      defaultValues: {
-        email: "",
-        password: "",
-      },
-    })
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      email: "",
+      password: "",
+    },
+  })
 
   return (
     <div className={cn("flex flex-col gap-6 w-full max-w-96", className)} {...props}>
@@ -67,40 +70,40 @@ export function SignInForm({
           </CardDescription>
         </CardHeader>
         <CardContent>
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-          
-            <div className="flex flex-col gap-6">
-              <div className="grid gap-3">
-                <FormField
-                  control={form.control}
-                  name="email"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Email</FormLabel>
-                      <FormControl>
-                        <Input required {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}/>
-              </div>
-              <div className="grid gap-3">
-                
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+
+              <div className="flex flex-col gap-6">
+                <div className="grid gap-3">
+                  <FormField
+                    control={form.control}
+                    name="email"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Email</FormLabel>
+                        <FormControl>
+                          <Input required {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )} />
+                </div>
+                <div className="grid gap-3">
+
                   <FormField
                     control={form.control}
                     name="password"
                     render={({ field }) => (
                       <FormItem >
-                        
-                        <FormLabel className="flex items-center">Password 
-                          
+
+                        <FormLabel className="flex items-center">Password
+
                           <Link className="ml-auto inline-block text-sm underline-offset-4 hover:underline" href="/forgot-password">
-                          Forgot your password?
+                            Forgot your password?
                           </Link>
-                          
+
                         </FormLabel>
-                        
+
                         <FormControl>
                           <Input type="password" required {...field} />
                         </FormControl>
@@ -108,27 +111,27 @@ export function SignInForm({
                       </FormItem>
                     )}
                   />
+                </div>
+                <div className="flex flex-col gap-3">
+                  <Button type="submit" className="w-full">
+                    Login
+                  </Button>
+                  <Button variant="outline" className="w-full">
+                    Login with Google
+                  </Button>
+                </div>
               </div>
-              <div className="flex flex-col gap-3">
-                <Button type="submit" className="w-full">
-                  Login
-                </Button>
-                <Button variant="outline" className="w-full">
-                  Login with Google
-                </Button>
-              </div>
-            </div>
-            <div className="mt-4 text-center text-sm">
-              Don&apos;t have an account?{" "}
-              {/* <a href="#" className="underline underline-offset-4">
+              <div className="mt-4 text-center text-sm">
+                Don&apos;t have an account?{" "}
+                {/* <a href="#" className="underline underline-offset-4">
                 Sign up
               </a> */}
-              <Link className="underline underline-offset-4" href="/sign-up">
+                <Link className="underline underline-offset-4" href="/sign-up">
                   Sign up
-              </Link>
-            </div>
-          </form>
-        </Form>
+                </Link>
+              </div>
+            </form>
+          </Form>
         </CardContent>
       </Card>
     </div>

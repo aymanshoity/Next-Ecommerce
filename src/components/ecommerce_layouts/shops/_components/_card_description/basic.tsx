@@ -7,14 +7,19 @@ import Link from 'next/link'
 import React from 'react'
 import { useDispatch } from 'react-redux'
 import { toast } from "sonner"
+type ProductImage = {
+  id:number;
+  image: string;
+};
 type ProductProps ={
-      item: {
+    item: {
     id: number;
     title: string;
     selling_price: number;
+    images:ProductImage[]
+
   }
 }
-
 function Basic({ item }: ProductProps) {
  const dispatch=useDispatch()
   const cartItemSend = {
@@ -23,8 +28,10 @@ function Basic({ item }: ProductProps) {
   price: item?.selling_price,
   quantity: 1,
   vat: 0,
-  discount: 0
+  discount: 0,
+  image:item?.images[0]?.image,
 }
+
   return (
      
 <div className='p-2 details bg-white'>

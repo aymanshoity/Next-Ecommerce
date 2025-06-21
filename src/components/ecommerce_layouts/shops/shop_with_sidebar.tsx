@@ -43,6 +43,7 @@ function Shop2(category: any) {
        queryKey: ['getAllProducts', { page: page, pageSize: pageSize, category: category, brand:brand, attributeArray:attributeArray, min:min, max:max }], 
        queryFn: get_all_products,
     });
+    console.log(products)
 
     const { data: filters, isLoading: filtersIsLoading  } = useQuery({ 
        queryKey: ['getAllFilters', {category: category, brand:brand }], 

@@ -22,22 +22,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import { decrementCartItem, incrementCartItem, removeItemFromCart } from '@/redux/features/cart/cartSlice';
 import store from '@/redux/store';
 
-// You can load this from props or server in real apps
-const initialInvoices = [
-   {
-      invoice: "INV001",
-      paymentStatus: "Paid",
-      totalAmount: "$250.00",
-      paymentMethod: "Credit Card",
-   },
-   {
-      invoice: "INV002",
-      paymentStatus: "Pending",
-      totalAmount: "$150.00",
-      paymentMethod: "PayPal",
-   },
-   // ... more items
-]
 
 function CartPage() {
    const totalPrice = useRef(0)

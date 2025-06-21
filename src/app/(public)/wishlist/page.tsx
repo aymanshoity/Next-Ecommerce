@@ -36,7 +36,7 @@ function WishList() {
          </div>
          <div className=' flex  lg:flex-row flex-col  gap-5 items-start justify-between'>
             {/* table */}
-            <div className='lg:w-[70%]  border hidden lg:block'>
+            <div className='lg:w-full border hidden lg:block'>
                <Table >
                   <TableHeader>
                      <TableRow>
@@ -88,7 +88,7 @@ function WishList() {
                )}
 
             </div>
-            <div className='lg:w-[30%] w-full '>
+            {/* <div className='lg:w-[30%] w-full '>
                <div className='hidden lg:flex flex-col p-5 gap-5 border  shadow-md'>
                   <h1 className='font-semibold text-xl'>Order Summary</h1>
                  
@@ -98,7 +98,7 @@ function WishList() {
 
                  
                </div>
-            </div>
+            </div> */}
          </div>
       </div>
 
