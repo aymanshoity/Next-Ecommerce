@@ -112,12 +112,21 @@ const ProductImageSlider = ({ imageData, selectedVariationId = null }: ClassicPr
       );
     }
     
+    // If no images match the selected variations, show all images
+    if(filteredImages.length === 0) {
+      filteredImages = [...actualImageData];
+    }
     // Sort images: cover image first, then by id
     filteredImages.sort((a, b) => {
       if (a.is_cover && !b.is_cover) return -1;
       if (!a.is_cover && b.is_cover) return 1;
       return a.id - b.id;
     });
+
+
+    
+
+    // alert(filteredImages.length)
     
     return filteredImages.map(img => img.image);
   };

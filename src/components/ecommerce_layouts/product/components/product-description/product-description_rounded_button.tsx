@@ -91,6 +91,8 @@ function ProductDescription_RoundedButton({
          discount: 0
       }
    }, [product])
+
+
    return (
       <div className=''>
          <div className="mb-8">
@@ -132,7 +134,7 @@ function ProductDescription_RoundedButton({
             </div>
             <Button 
                className="p-8 px-24 rounded-none"
-               disabled={disabled}
+               disabled={!selectedVariation && !disabled}
                onClick={() => {
                   setDisabled(true);
                   setContent(

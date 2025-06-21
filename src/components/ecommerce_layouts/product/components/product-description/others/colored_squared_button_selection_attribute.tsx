@@ -236,7 +236,7 @@ export default function ColoredSquaredButtonSelectAttribute({
       ))}
       
       {/* Selected Variation Info */}
-      {selectedVariation && (
+      {/* {selectedVariation && (
         <div className="mt-6 p-4 border rounded-lg bg-gray-50">
           <h4 className="font-semibold mb-2">Selected Variation:</h4>
           <p className="text-sm text-gray-600">
@@ -259,8 +259,8 @@ export default function ColoredSquaredButtonSelectAttribute({
             }
           </p>
         </div>
-      )}
-      
+      )} */}
+      {selectedVariation && selectedVariation.stocks.reduce((total: number, stock: any) => total + stock.quantity, 0) === 0 ? <span className="text-red-500 font-semibold mt-4">Out of stock</span> : <></>}
       
       {/* Debug Info */}
       {/* <div className="mt-4 p-4 border rounded-lg bg-blue-50">
