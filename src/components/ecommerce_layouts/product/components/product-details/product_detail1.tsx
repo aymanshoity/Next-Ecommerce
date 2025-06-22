@@ -60,13 +60,13 @@ function ProductDetail1({ product, allAttributes }: ProductProps) {
          </div>
          
          {/* Description */}
-         {/* <ProductDescription_RoundedButton 
+         <ProductDescription_RoundedButton 
          product={product} 
          allAttributes={allAttributes} 
          selectedVariation={selectedVariation} 
          setSelectedVariation={setSelectedVariation} 
          selectedAttributes={selectedAttributes} 
-         setSelectedAttributes={setSelectedAttributes} /> */}
+         setSelectedAttributes={setSelectedAttributes} />
       </div>
    )
 }
