@@ -26,7 +26,7 @@ export const SimpleProductPage = () => {
    if(isLoadingAttributes || isLoading) return null
 
    return (
-      <div className="w-full my-20 px-10  ">
+      <div className="w-full my-20">
          <ProductDetail1 product={singleProduct} allAttributes={allAttributes.data} />
 
          <RelatedProduct id={Number(id)}/>

@@ -48,25 +48,25 @@ export const billingSchema = z.object({
    terms: z.boolean().refine(val => val === true, {
       message: "You must accept the terms and conditions",
    }),
-   cartItems: z.array(
-      z.object({
-         id: z.number(),
-         title: z.string(),
-         slug: z.string(),
-         description: z.string(),
-         brand: z.string().nullable(),
-         brand_id: z.number().nullable(),
-         // category: categorySchema,
-         category_id: z.number(),
-         images: z.array(z.string()), // or array of objects if more complex
-         purchase_price: z.number(),
-         selling_price: z.number(),
-         discount: z.number(),
-         createdAt: z.string(), // or z.coerce.date() if parsing to Date
-         updatedAt: z.string(),
-         // variations: z.array(variationSchema)
-      })
-   ).min(1, { message: "At least one item is required" })
+   // cartItems: z.array(
+   //    z.object({
+   //       id: z.number(),
+   //       title: z.string(),
+   //       slug: z.string(),
+   //       description: z.string(),
+   //       brand: z.string().nullable(),
+   //       brand_id: z.number().nullable(),
+   //       // category: categorySchema,
+   //       category_id: z.number(),
+   //       images: z.array(z.string()), // or array of objects if more complex
+   //       purchase_price: z.number(),
+   //       selling_price: z.number(),
+   //       discount: z.number(),
+   //       createdAt: z.string(), // or z.coerce.date() if parsing to Date
+   //       updatedAt: z.string(),
+   //       // variations: z.array(variationSchema)
+   //    })
+   // ).min(1, { message: "At least one item is required" })
 })
 
 export type BillingData = z.infer<typeof billingSchema>
