@@ -35,7 +35,7 @@ export default function Header7({ navMenu, sidebarMenu }: HeaderProps) {
 
       <div className="container relative flex flex-row  items-center justify-between bg-background h-20 ">
         {/* Left Side - Mobile Menu & Logo */}
-        <div className="flex  items-center gap-4 lg:w-1/3">
+        <div className="flex  items-center gap-4 ">
           {/* Mobile Dropdown Menu */}
           <div className="lg:hidden  h-auto min-h-[40px] flex items-center">
             <MobileMenu navMenu={sidebarMenu} />
@@ -48,8 +48,8 @@ export default function Header7({ navMenu, sidebarMenu }: HeaderProps) {
         </div>
 
         {/* Center - Desktop Menu */}
-        <div className="hidden lg:flex  items-center  h-full lg:w-1/3">
-          <input placeholder='search products' className="w-full h-12 border-2   rounded-full p-2  font-medium" />
+        <div className="hidden lg:flex  items-center  h-full ">
+          <input placeholder='search products' className="w-[400px] h-12 border-2   rounded-full p-2  font-medium" />
           <Button className="rounded-full -ml-12" type="submit" variant={"default"}>
             <Search className="text-white" />
           </Button>

@@ -116,7 +116,7 @@ function AuthBar() {
       );
    }
    return (
-      <div className="flex flex-row   justify-end border gap-4 ">
+      <div className="flex flex-row   justify-end  gap-4 ">
          {auth()}
       </div>
    )

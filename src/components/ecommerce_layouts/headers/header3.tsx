@@ -33,14 +33,14 @@ export default function Header3({ navMenu, sidebarMenu }: HeaderProps) {
     <nav className="bg-white   shadow-md ">
       <div className=" container relative flex flex-row justify-between  items-center   h-20 ">
         {/* left--mobile menu */}
-        <div className="flex flex-row items-center justify-start lg:flex-1 gap-4  h-full">
+        <div className="flex flex-row items-center justify-start  gap-4  h-full">
           {/* Mobile Dropdown Menu */}
           <div className="lg:hidden  h-auto min-h-[40px] flex items-center">
             <MobileMenu navMenu={sidebarMenu} />
           </div>
 
           {/* Logo */}
-          <Link className="lg:text-2xl md:text-xl font-semibold" href="/">
+          <Link className="lg:text-2xl border md:text-xl font-semibold" href="/">
             LOGO
           </Link>
         </div>
