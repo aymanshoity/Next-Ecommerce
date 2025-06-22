@@ -23,6 +23,8 @@ import { useQuery } from '@tanstack/react-query';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@/redux/store';
 import { useRouter } from 'next/navigation';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { BillingData, billingSchema } from './_components/billingSchema';
 
 const shippingMethods = [
    {
@@ -87,19 +89,15 @@ type Inputs = {
    coupon: string;
    name: string;
    email: string;
-   contactNumber: string;
+   contactNumber: number;
    billingAddress: string;
    billingCountry: string;
-   // billingState: string;
-   // billingCity: string;
    billingPostalCode: string;
-   billingPhone: string;
+   billingPhone: number;
    shippingAddress: string;
    shippingCountry: string;
-   // shippingState: string;
-   // shippingCity: string;
    shippingPostalCode: string;
-   shippingPhone: string;
+   shippingPhone: number;
    shippingMethod: number;
    paymentMethod: number;
    terms: boolean;
@@ -116,50 +114,36 @@ function CartCheckout() {
    const couponCodeInput = useRef(' ')
    console.log(selectedState);
    console.log(selectedCity);
+   const form = useForm<BillingData>({
+      resolver: zodResolver(billingSchema),
+      defaultValues: {
+         coupon: '',
+         name: "",
+         email: "",
+         contactNumber: '',
+         billingAddress: "",
+         billingCountry: "",
+         billingPostalCode: "",
+         billingPhone: '',
+         shippingAddress: "",
+         shippingCountry: "",
+         shippingPostalCode: "",
+         shippingPhone: '',
+         shippingMethod: 1,
+         paymentMethod: 1,
+         terms: false,
+      }
+   });
+   const selectedShipping = form.watch("shippingMethod");
    const { data: allCountries, isLoading: countryLoading } = useQuery({
       queryKey: ['getAllCountries'],
       queryFn: getAllCountries,
    });
 
+console.log(form.formState.errors);
 
-
-   const { data: allStates, isLoading: statesLoading, refetch: refetchStates, } = useQuery({
-      queryKey: ['getSpecificCountryStates', { state: selectedState }],
-      // queryKey: ['getSpecificCountryStates', { state: countryCodes.current.state }],
-      queryFn: getSpecificCountryStates,
-   });
-   const { data: allCities, isLoading: citiesLoading, refetch: refetchCities, } = useQuery({
-      queryKey: ['getSpecificStateCities', { state: selectedState, city: selectedCity }],
-      // queryKey: ['getSpecificStateCities', { state: countryCodes.current.state, city: countryCodes.current.city }],
-      queryFn: getSpecificStateCities,
-   });
-
-
-   const form = useForm<Inputs>({
-      defaultValues: {
-         coupon: '',
-         name: "",
-         email: "",
-         contactNumber: "",
-         billingAddress: "",
-         billingCountry: "",
-         // billingState: "",
-         // billingCity: "",
-         billingPostalCode: "",
-         billingPhone: "",
-         shippingAddress: "",
-         shippingCountry: "",
-         // shippingState: "",
-         // shippingCity: "",
-         shippingPostalCode: "",
-         shippingPhone: "",
-         shippingMethod: 1,
-         paymentMethod: 1,
-         terms: false
-      }
-   });
-
-   const onSubmit: SubmitHandler<Inputs> = (data) => {
+   const onSubmit = (data: BillingData) => {
+      
       console.log("Form Data:", data);
       router.push('/invoice/1')
 
@@ -221,7 +205,10 @@ function CartCheckout() {
                                  <FormItem>
                                     <FormLabel>Full Name</FormLabel>
                                     <FormControl>
-                                       <Input placeholder="Enter your name" {...field} />
+                                       <Input placeholder="Enter your name" {...field}
+
+                                       />
+
                                     </FormControl>
                                     <FormMessage />
                                  </FormItem>
@@ -236,7 +223,8 @@ function CartCheckout() {
                                  <FormItem>
                                     <FormLabel>Email</FormLabel>
                                     <FormControl>
-                                       <Input type="email" placeholder="Enter your email" {...field} />
+                                       <Input type="email" placeholder="Enter your email" {...field}
+                                       />
                                     </FormControl>
                                     <FormMessage />
                                  </FormItem>
@@ -296,8 +284,6 @@ function CartCheckout() {
                                           console.log("Selected Country Name:", selected.name);
                                           console.log("Selected Country ISO2:", selected.iso2);
                                           setSelectedState(selected.iso2);
-                                          // countryCodes.current.state = selected.iso2; // Store the selected country ISO2 for state queries
-                                          refetchStates()
                                           field.onChange(selected.name);
                                        }}
                                     >
@@ -321,76 +307,7 @@ function CartCheckout() {
                                  </FormItem>
                               )}
                            />
-                           {/* <FormField
-                              control={form.control}
-                              name="billingState"
-                              render={({ field }) => (
-                                 <FormItem>
-                                    <FormLabel className='w-full'>State</FormLabel>
-                                    <Select
-                                       onValueChange={(value) => {
-                                          const selected = JSON.parse(value);
-                                          console.log("Selected State Name:", selected.name);
-                                          console.log("Selected State ISO2:", selected.iso2);
-                                          setSelectedCity(selected.iso2);
-                                          // countryCodes.current.city = selected.iso2; 
-                                          refetchCities()
-                                          field.onChange(selected.name);
-                                       }}
-                                    >
-                                       <FormControl>
-                                          <SelectTrigger className='w-full'>
-                                             <SelectValue placeholder="Select a State" />
-                                          </SelectTrigger>
-                                       </FormControl>
-                                       <SelectContent>
-                                          {allStates?.map((state: State) => (
-                                             <SelectItem
-                                                key={state?.id}
-                                                value={JSON.stringify({ name: state.name, iso2: state.iso2 })}
-                                             >
-                                                {state.name}
-                                             </SelectItem>
-                                          ))}
-                                       </SelectContent>
-                                    </Select>
-                                    <FormMessage />
-                                 </FormItem>
-                              )}
-                           />
-                           <FormField
-                              control={form.control}
-                              name="billingCity"
-                              render={({ field }) => (
-                                 <FormItem>
-                                    <FormLabel className='w-full'>City</FormLabel>
-                                    <Select
-                                       onValueChange={(value) => {
-                                          const selected = JSON.parse(value);
-                                          console.log("Selected city Name:", selected.name);
-                                          field.onChange(selected.name);
-                                       }}
-                                    >
-                                       <FormControl>
-                                          <SelectTrigger className='w-full'>
-                                             <SelectValue placeholder="Select a country" />
-                                          </SelectTrigger>
-                                       </FormControl>
-                                       <SelectContent>
-                                          {(Array.isArray(allCities) ? allCities : []).map((city: City) => (
-                                             <SelectItem
-                                                key={city?.id}
-                                                value={JSON.stringify({ name: city.name })}
-                                             >
-                                                {city.name}
-                                             </SelectItem>
-                                          ))}
-                                       </SelectContent>
-                                    </Select>
-                                    <FormMessage />
-                                 </FormItem>
-                              )}
-                           /> */}
+                        
 
                            <FormField
                               control={form.control}
@@ -458,8 +375,6 @@ function CartCheckout() {
                                           console.log("Selected Country Name:", selected.name);
                                           console.log("Selected Country ISO2:", selected.iso2);
                                           setSelectedState(selected.iso2);
-                                          // countryCodes.current.state = selected.iso2; // Store the selected country ISO2 for state queries
-                                          refetchStates()
                                           field.onChange(selected.name);
                                        }}
                                     >
@@ -483,76 +398,7 @@ function CartCheckout() {
                                  </FormItem>
                               )}
                            />
-                           {/* <FormField
-                              control={form.control}
-                              name="shippingState"
-                              render={({ field }) => (
-                                 <FormItem>
-                                    <FormLabel>State</FormLabel>
-                                   <Select
-                                       onValueChange={(value) => {
-                                          const selected = JSON.parse(value);
-                                          console.log("Selected State Name:", selected.name);
-                                          console.log("Selected State ISO2:", selected.iso2);
-                                          setSelectedCity(selected.iso2);
-                                          // countryCodes.current.city = selected.iso2; 
-                                          refetchCities()
-                                          field.onChange(selected.name);
-                                       }}
-                                    >
-                                       <FormControl>
-                                          <SelectTrigger className='w-full'>
-                                             <SelectValue placeholder="Select a State" />
-                                          </SelectTrigger>
-                                       </FormControl>
-                                       <SelectContent>
-                                          {allStates?.map((state: State) => (
-                                             <SelectItem
-                                                key={state?.id}
-                                                value={JSON.stringify({ name: state.name, iso2: state.iso2 })}
-                                             >
-                                                {state.name}
-                                             </SelectItem>
-                                          ))}
-                                       </SelectContent>
-                                    </Select>
-                                    <FormMessage />
-                                 </FormItem>
-                              )}
-                           />
-                           <FormField
-                              control={form.control}
-                              name="shippingCity"
-                              render={({ field }) => (
-                                 <FormItem>
-                                    <FormLabel>City</FormLabel>
-                                    <Select
-                                       onValueChange={(value) => {
-                                          const selected = JSON.parse(value);
-                                          console.log("Selected city Name:", selected.name);
-                                          field.onChange(selected.name);
-                                       }}
-                                    >
-                                       <FormControl>
-                                          <SelectTrigger className='w-full'>
-                                             <SelectValue placeholder="Select a city" />
-                                          </SelectTrigger>
-                                       </FormControl>
-                                       <SelectContent>
-                                          {(Array.isArray(allCities) ? allCities : []).map((city: City) => (
-                                             <SelectItem
-                                                key={city?.id}
-                                                value={JSON.stringify({ name: city.name })}
-                                             >
-                                                {city.name}
-                                             </SelectItem>
-                                          ))}
-                                       </SelectContent>
-                                    </Select>
-                                    <FormMessage />
-                                 </FormItem>
-                              )}
-                           /> */}
+                         
 
                            <FormField
                               control={form.control}
@@ -594,13 +440,9 @@ function CartCheckout() {
                            {shippingMethods.map((item, idx) => (
                               <div
                                  key={item?.id}
-                                 onClick={() => {
-                                    setItemIndex(item.value)
-                                    form.setValue('shippingMethod', item.value)
-                                 }
-                                 }
+                                 onClick={() => form.setValue('shippingMethod', item.value)}
 
-                                 className={`h-32 border rounded-md p-5 cursor-pointer ${itemIndex === item?.id ? 'border-red-600' : 'border-gray-300'}`}
+                                 className={`h-32 border rounded-md p-5 cursor-pointer ${selectedShipping === item?.value ? 'border-red-600' : 'border-gray-300'}`}
                               >
                                  <h1 className='text-sm mb-3'>Method: {item.title}</h1>
                                  <h1 className='text-sm mb-3'>Delivery Time: {item.deliveryTime}</h1>
@@ -624,22 +466,25 @@ function CartCheckout() {
                                  <FormItem className="space-y-3">
                                     <FormControl>
                                        <RadioGroup
-                                          onValueChange={field.onChange}
-                                          defaultValue={`${field.value}`}
+                                          onValueChange={(val) => field.onChange(Number(val))}
+                                          value={String(field.value)} 
                                           className="flex flex-col space-y-2"
                                        >
                                           {paymentMethods.map((method) => (
-                                             <FormItem key={method?.id} className="flex items-center space-x-3 space-y-0">
+                                             <FormItem key={method.id} className="flex items-center space-x-3 space-y-0">
                                                 <FormControl>
-                                                   <RadioGroupItem value={`${method.value}`} />
+                                                   <RadioGroupItem
+                                                      {...field}
+                                                      value={String(method.value)} // Ensure it's a string for the UI
+                                                   />
                                                 </FormControl>
                                                 <FormLabel className="font-normal">
                                                    {method.label}
                                                 </FormLabel>
                                              </FormItem>
-
                                           ))}
                                        </RadioGroup>
+
                                     </FormControl>
                                     <FormMessage />
                                  </FormItem>
@@ -654,7 +499,7 @@ function CartCheckout() {
                   <div className='lg:w-[30%] h-fit flex flex-col p-5 gap-5 border rounded-md shadow-md'>
                      <h1 className='font-semibold text-xl'>Order Summary</h1>
 
-                     {cart.map((invoice, idx) => (
+                     {cart?.map((invoice, idx) => (
                         <div key={idx} className='flex flex-row items-start gap-5 border-b-2 p-2'>
 
                            <Image style={{ height: '100%' }} className='rounded-md' width={120} height={180} src={invoice?.image} alt='dress' />
@@ -698,7 +543,7 @@ function CartCheckout() {
                               name="terms"
                               render={({ field }) => (
                                  <FormItem className='flex flex-row items-start gap-2 my-5'>
-                                    
+
                                     <FormControl className="grid gap-2">
                                        <Checkbox
                                           id="terms-2"
@@ -713,7 +558,7 @@ function CartCheckout() {
                               )}
                            />
 
-                        
+
                         </div>
                         <Button type='submit' variant="default" className='w-full cursor-pointer'>
                            Confirm Order
