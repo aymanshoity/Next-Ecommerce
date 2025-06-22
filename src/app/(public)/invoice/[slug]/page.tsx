@@ -15,10 +15,9 @@ import { RootState } from '@/redux/store';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 type FixedUseReactToPrintOptions = {
-  content: HTMLDivElement | null;
+  contentRef: HTMLDivElement | null;
   documentTitle?: string;
   removeAfterPrint?: boolean;
-  onBeforeGetContent?: () => Promise<void> | void;
 };
 // Printable component with forwardRef
 const InvoiceContent = forwardRef<HTMLDivElement, React.HTMLProps<HTMLDivElement>>((props, ref) => {
@@ -133,12 +132,7 @@ function Invoice() {
     contentRef: invoiceRef,
     documentTitle: 'Invoice',
     removeAfterPrint: true,
-    onBeforeGetContent: (): Promise<void> =>
-      new Promise((resolve) => {
-        requestAnimationFrame(() => {
-          resolve();
-        });
-      }),
+   
   } as FixedUseReactToPrintOptions);
 
 
