@@ -7,12 +7,16 @@ import { toast } from "sonner"
 import React from 'react'
 import { useDispatch } from 'react-redux';
 import { addToWishBucket } from '@/redux/features/wishList/wishListSlice';
-
+type ProductImage = {
+  id:number;
+  image: string;
+};
 type ProductProps ={
     item: {
     id: number;
     title: string;
     selling_price: number;
+    images:ProductImage[]
   }
 }
 function Animated({ item }: ProductProps) {
@@ -23,8 +27,8 @@ const cartItemSend = {
     price: item?.selling_price,
     quantity: 1,
     vat: 0,
-    discount: 0
-  }
+    discount: 0,
+    image:item?.images[0]?.image}
   // item.hoveredImage = item.hoveredImage || 'default-hovered-image.jpg'; // Provide a default value if missing
   return (
     

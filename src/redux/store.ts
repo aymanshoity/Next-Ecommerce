@@ -8,8 +8,9 @@ import storage from "redux-persist/lib/storage";
 import { persistStore, persistReducer } from "redux-persist";
 import { FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER } from "redux-persist";
 import listenerMiddleware from "./middlewares/listener";
-import { version } from "os";
+import createWebStorage from "redux-persist/lib/storage/createWebStorage";
 import { createNoopStorage } from "./noopStorage";
+import thunk from 'redux-thunk';
 const rootReducer = combineReducers({
    counter: counterReducer,
    user: userReducer,
@@ -20,8 +21,8 @@ const rootReducer = combineReducers({
 const persistConfig = {
    key: 'Saas-Ecommerce',
    version: 1,
-   storage: typeof window !== 'undefined' ? storage : createNoopStorage(),
-
+   storage: typeof window !== 'undefined' ? createWebStorage("local") : createNoopStorage(),
+   whitelist: ['counter','cart', 'wishList', 'user'],
 }
 const persistedReducer = persistReducer(persistConfig, rootReducer)
 
@@ -35,11 +36,13 @@ const store = configureStore({
       }).concat(listenerMiddleware.middleware, logger),
 })
 
-let persist: ReturnType<typeof persistStore> | undefined = undefined;
-if (typeof window !== undefined) {
-   persist = persistStore(store);
-}
 
+
+let persist: ReturnType<typeof persistStore> | undefined = undefined;
+
+if (typeof window !== 'undefined') {
+  persist = persistStore(store);
+}
 
 export { persist };
 export default store;

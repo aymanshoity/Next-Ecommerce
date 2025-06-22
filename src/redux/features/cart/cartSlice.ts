@@ -6,6 +6,7 @@ type cartItem = {
    quantity: number,
    vat: number,
    discount: number,
+   image:string,
 
 
 }

@@ -4,7 +4,12 @@ import { SidebarProvider, } from "@/components/ui/sidebar"
 import userList from '../../../user.json'
 import { Headers, Footers, HeaderKey, FooterKey } from '@/utils/components/component-list'
 import { Provider } from 'react-redux';
-
+import { ReactNode } from 'react';
+import BottomBar from '@/components/ecommerce_layouts/bottom_bar/bottom_bar';
+import store, { persist } from '@/redux/store';
+import CartSync from './_components/cart_sync'
+import { Toaster } from "@/components/ui/sonner"
+import { usePathname } from 'next/navigation'
 import { PersistGate } from "redux-persist/integration/react";
 const navMenu = [
   {
@@ -374,14 +379,12 @@ const footerData = [
   },
 ];
 
-import { ReactNode } from 'react';
-import BottomBar from '@/components/ecommerce_layouts/bottom_bar/bottom_bar';
-import store, { persist } from '@/redux/store';
-import CartSync from './_components/cart_sync'
-import { Toaster } from "@/components/ui/sonner"
+
 function PublicLayout({ children }: { children: ReactNode }) {
   const email = 'john.doe@gmail.com'
   const layout = userList[email]
+  const location = usePathname()
+   const noNavbar = location.includes('invoice') 
   const HeaderComponent = Headers[layout.header as HeaderKey];
   const FooterComponent = Footers[layout.footer as FooterKey];
   return (
@@ -391,13 +394,13 @@ function PublicLayout({ children }: { children: ReactNode }) {
         {typeof window !== 'undefined' && persist ? (
           <PersistGate loading={null} persistor={persist}>
             <div className='w-full'>
-              <HeaderComponent navMenu={navMenu}  sidebarMenu={navSideBarElectronicsMenu}/>
+             {!noNavbar && <HeaderComponent navMenu={navMenu}  sidebarMenu={navSideBarElectronicsMenu}/>}
               <div className=' min-h-screen w-full'>
                 <CartSync />
                 {children}
                 <Toaster />
               </div>
-              <FooterComponent footerData={footerData} />
+              {!noNavbar && <FooterComponent footerData={footerData} />}
               <BottomBar navMenu={navMenu} />
             </div>
           </PersistGate>
@@ -407,7 +410,7 @@ function PublicLayout({ children }: { children: ReactNode }) {
               <CartSync />
               {children}
             </div>
-            <FooterComponent footerData={footerData} />
+           {!noNavbar && <FooterComponent footerData={footerData} />}
             <BottomBar navMenu={navMenu} />
 
 

@@ -17,32 +17,56 @@ import { Cart, CartKey } from "@/utils/components/component-list";
 import { Separator } from "@/components/ui/separator";
 import { useEffect, useState } from "react";
 import type { User } from "@supabase/supabase-js";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
+import { login, logout } from "@/redux/features/user/userSlice";
+import { set } from "react-hook-form";
+import { useParams } from "next/navigation";
 
 function AuthBar() {
    const email = 'john.doe@gmail.com'
    const layout = userList[email]
    const CartComponent = Cart[layout.cart as CartKey];
    const supabase = createClient();
+   const dispatch = useDispatch()
    const [user, setUser] = useState<User | null>(null)
    const [loading, setLoading] = useState<boolean>(true)
-   const wishBucket=useSelector((state:RootState) =>state.wishList.wishBucket)
-   // console.log(wishBucket?.length)
+   const wishBucket = useSelector((state: RootState) => state.wishList.wishBucket)
+   const [mounted, setMounted] = useState(false)
+    const path=useParams()
+
+   const lookUser = async () => {
+      // const { data: { user }, } = await supabase.auth.getUser();
+      // setUser(user)
+      // dispatch(login(user?.email))
+      // setMounted(!mounted)
+       
+   }
    useEffect(() => {
-      const lookUser = async () => {
-         const {data: { user },} = await supabase.auth.getUser();
-         setUser(user)
-         // setLoading(!loading)
-      }
-      lookUser()
-   }, [loading])
+      const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+         const newUser = session?.user ?? null;
+         setUser(newUser);
+         if (newUser) {
+            dispatch(login(newUser.email));
+            setMounted(!mounted);
+         } else {
+            dispatch(logout());
+            setMounted(!mounted);
+         }
+      });
+         return () => listener.subscription.unsubscribe();
+   }, [path]);
+   // lookUser()
+   const handleLogout = () => {
+      dispatch(logout())
+   }
+   // if (!mounted) return null;
    const auth = () => {
       return user ? (
-         <div className=" border">
+         <div className="flex items-center gap-3">
             <DropdownMenu>
-               <DropdownMenuTrigger asChild>
-                  <Button className="cursor-pointer rounded-full" variant={'ghost'}><UserRound className="size-5" /></Button>
+               <DropdownMenuTrigger className="bg-white hover:bg-[#eeeeee] rounded-full p-0.5" asChild>
+                  <UserRound className="size-6  cursor-pointer rounded-full" />
 
                </DropdownMenuTrigger>
                <DropdownMenuContent className="w-20">
@@ -57,7 +81,7 @@ function AuthBar() {
                   <DropdownMenuSeparator />
                   <DropdownMenuItem>
                      <form action={signOutAction}>
-                        <Button type="submit" variant={"ghost"}>
+                        <Button onClick={handleLogout} type="submit" variant={"ghost"}>
                            Sign out
                         </Button>
                      </form>
@@ -67,24 +91,24 @@ function AuthBar() {
             <Link href="/wishlist">
                <Button variant={'ghost'} className="relative w-fit cursor-pointer rounded-full mr-0">
                   <Heart className="size-5 " />
-                  <span className="absolute -right-3 -top-2 flex size-4 items-center justify-center rounded-full  text-center text-[12px] font-bold ">{wishBucket.length}</span>
+                  <span className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full  text-center text-[12px] font-bold ">{wishBucket.length}</span>
                </Button ></Link>
             <CartComponent />
 
 
          </div>
       ) : (
-         <div className="flex   gap-3">
+         <div className="flex  items-center gap-3 ">
 
-            <div className="hidden lg:flex items-center gap-4">
+            <div className="hidden lg:flex items-center gap-3">
                <Link href="/sign-in">Sign in</Link>
                <Separator orientation="vertical" />
                <Link href="/sign-up">Sign up</Link>
             </div>
             <Link href="/wishlist">
-               <Button variant={'ghost'} className="relative w-fit cursor-pointer rounded-full">
+               <Button variant={'ghost'} className="relative w-fit cursor-pointer rounded-full mr-0">
                   <Heart className="size-5 " />
-                  <span className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full  text-center text-[12px] font-bold ">{wishBucket?.length}</span>
+                  <span className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full  text-center text-[12px] font-bold ">{wishBucket.length}</span>
                </Button ></Link>
             <CartComponent />
 
