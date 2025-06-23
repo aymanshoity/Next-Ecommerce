@@ -10,7 +10,6 @@ import { FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER } from "redux-persist
 import listenerMiddleware from "./middlewares/listener";
 import createWebStorage from "redux-persist/lib/storage/createWebStorage";
 import { createNoopStorage } from "./noopStorage";
-import thunk from 'redux-thunk';
 const rootReducer = combineReducers({
    counter: counterReducer,
    user: userReducer,
