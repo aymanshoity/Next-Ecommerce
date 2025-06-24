@@ -17,6 +17,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useDispatch, useSelector } from 'react-redux';
 import { removeItemFromWishBucket } from '@/redux/features/wishList/wishListSlice';
+import { Separator } from '@/components/ui/separator';
 
 
 
@@ -37,24 +38,30 @@ function WishList() {
          <div className=' flex  lg:flex-row flex-col  gap-5 items-start justify-between'>
             {/* table */}
             <div className='lg:w-full border hidden lg:block'>
-               <Table >
+               <Table className=''>
                   <TableHeader>
                      <TableRow>
-                        <TableHead className="text-center">Item</TableHead>
-                        <TableHead className="text-center">Price</TableHead>
-                        <TableHead className="text-center">Availability</TableHead>
+                        
+                        <TableHead className="">Item</TableHead>
+                        <TableHead className="">Price</TableHead>
+                        <TableHead className="">Availability</TableHead>
                         <TableHead className="text-center">Action</TableHead>
                      </TableRow>
                   </TableHeader>
-                  <TableBody className='text-center'>
+                  <TableBody className=''>
                      {wishList.map((invoice, idx) => (
                         <TableRow key={idx}>
-                           <TableCell>{invoice.name}</TableCell>
+                           <TableCell className='flex gap-5 h-[200px]'>
+                              <div><Image style={{ height: '100%' }} className='rounded-md' width={120} height={180} src={invoice?.image} alt='dress' /></div>
+                              {/* <div className='text-xl w-[150px] flex flex-wrap'>{invoice.name}</div> */}
+                               
+                           </TableCell>
                            <TableCell>{invoice.price}</TableCell>
                           
-                           <TableCell>{(invoice.quantity * invoice.price).toFixed(2)}</TableCell>
-                           <TableCell className="text-center  mx-auto cursor-pointer ">
-                              <Trash2 onClick={() => dispatch(removeItemFromWishBucket(invoice))} className='text-red-600 size-[16px]  mx-auto' />
+                           <TableCell>{invoice.quantity>1 ?<span className='text-green-600'>Available</span> :<span className='text-red-600'>Stock Out</span> }</TableCell>
+                           <TableCell className=" my-auto  cursor-pointer ">
+                              <h1>Add to Cart</h1> <Separator orientation="vertical" />
+                              <Trash2 onClick={() => dispatch(removeItemFromWishBucket(invoice))} className=' border my-auto text-red-600 size-[16px]  mx-auto' />
                            </TableCell>
                         </TableRow>
                      ))}
