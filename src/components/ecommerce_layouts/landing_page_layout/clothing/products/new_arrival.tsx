@@ -55,7 +55,7 @@ function NewArrivalProducts() {
                      <Link href={`/shop/${item?.id}`}>
                         <Image
                            height={350} width={250} style={{ width: '100%' }}
-                           loading="lazy" src={hover === item?.id ? 'https://shordindu.com.bd/wp-content/uploads/2024/06/DSC07466-copy-600x600.jpg' : 'https://shordindu.com.bd/wp-content/uploads/2023/10/THR01730-600x600.jpg'}
+                           loading="lazy" src={hover === item?.id ? 'https://i.ibb.co/YFJ7gB5R/pexels-dhanno-25184994.jpg' : 'https://i.ibb.co/SwqHnmns/pexels-dhanno-20690508.jpg'}
                            alt='image1'
                            className=''
                         />

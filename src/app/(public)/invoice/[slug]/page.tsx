@@ -63,7 +63,7 @@ const InvoiceContent = forwardRef<HTMLDivElement, React.HTMLProps<HTMLDivElement
 
       {/* Items Table */}
       <div className='lg:w-full border-0  text-black'>
-        <Table>
+        <Table className="text-md">
           <TableHeader className='border-0'>
             <TableRow className='font-semibold text-black'>
               <TableHead>Item</TableHead>
