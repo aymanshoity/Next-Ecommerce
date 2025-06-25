@@ -20,21 +20,21 @@ import TechServices from "@/components/ecommerce_layouts/landing_page_layout/ele
 export default function Home() {
   return (
     <>
-      {/* clothing 
+      {/* clothing  */}
       <BannerSlider />
       <ProductCollections/>
       <Grid3 />
       <NewArrivalProducts />
       <BannerBasic/>
       <Offer />
-      <ClientsDiary />*/}
+      <ClientsDiary />
       {/* electronic product */}
-      <Dropdown />
+      {/* <Dropdown />
       <TechSlider />
       <TechServices />
       <TechCategory />
       <TechLocation />
-      <TechProducts /> 
+      <TechProducts />  */}
     </>
   );
 }

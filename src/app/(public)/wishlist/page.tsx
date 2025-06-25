@@ -24,7 +24,7 @@ import { Separator } from '@/components/ui/separator';
 function WishList() {
    const dispatch = useDispatch()
    const wishList = useSelector((state: RootState) => state.wishList.wishBucket)
- 
+
    return (
 
       <div className='container my-24'>
@@ -39,9 +39,9 @@ function WishList() {
             {/* table */}
             <div className='lg:w-full border hidden lg:block'>
                <Table className=''>
-                  <TableHeader>
-                     <TableRow>
-                        
+                  <TableHeader className='px-10'>
+                     <TableRow >
+
                         <TableHead className="">Item</TableHead>
                         <TableHead className="">Price</TableHead>
                         <TableHead className="">Availability</TableHead>
@@ -53,21 +53,27 @@ function WishList() {
                         <TableRow key={idx}>
                            <TableCell className='flex gap-5 h-[200px]'>
                               <div><Image style={{ height: '100%' }} className='rounded-md' width={120} height={180} src={invoice?.image} alt='dress' /></div>
-                              {/* <div className='text-xl w-[150px] flex flex-wrap'>{invoice.name}</div> */}
-                               
+                              <div className=' w-[150px] '>
+                                 <p className="whitespace-normal break-words">{invoice.name}</p>
+                                 <span className='text-gray-400 text-xs w-full flex gap-2 my-4'><h1>Color:</h1> | <h1>Item: </h1></span>
+                                 <span className='text-xl'>{invoice.price} BDT</span>
+                              </div>
+
                            </TableCell>
                            <TableCell>{invoice.price}</TableCell>
-                          
-                           <TableCell>{invoice.quantity>1 ?<span className='text-green-600'>Available</span> :<span className='text-red-600'>Stock Out</span> }</TableCell>
-                           <TableCell className=" my-auto  cursor-pointer ">
-                              <h1>Add to Cart</h1> <Separator orientation="vertical" />
-                              <Trash2 onClick={() => dispatch(removeItemFromWishBucket(invoice))} className=' border my-auto text-red-600 size-[16px]  mx-auto' />
+
+                           <TableCell>{(invoice.quantity >= 1) ? <span className='text-green-600'>Available</span> : <span className='text-red-600'>Stock Out</span>}</TableCell>
+                           <TableCell className=" my-auto  ">
+                              <div className='flex items-center justify-evenly'>
+                                 <h1 className='cursor-pointer'>Add to Cart</h1>
+                                 <Trash2 onClick={() => dispatch(removeItemFromWishBucket(invoice))} className='cursor-pointer  text-red-600 size-[16px]  mx-auto' />
+                              </div>
                            </TableCell>
                         </TableRow>
                      ))}
-                    
+
                   </TableBody>
-                  
+
                </Table>
             </div>
             <div className='lg:hidden w-full '>
@@ -75,16 +81,17 @@ function WishList() {
                {wishList.map((invoice, idx) => (
                   <div key={idx} className='flex flex-row items-start gap-5 my-5 border-b-2 p-2'>
 
-                     <Image style={{ height: '100%' }} className='rounded-md' width={120} height={180} src='/product_image/bag.png' alt='dress' />
+                    <div><Image style={{ height: '100%' }} className='rounded-md' width={120} height={180} src={invoice?.image} alt='dress' /></div>
                      <div className='flex-1 flex flex-col gap-2 w-full'>
-                        <div className=' flex flex-row items-center justify-between w-full'>
-                           <h1 className='font-semibold '>{invoice.name}</h1> <Trash2 onClick={() => dispatch(removeItemFromWishBucket(invoice))} className='text-red-600 size-[20px]  cursor-pointer  ' />
+                        <div className=' flex flex-row items-center justify-between w-full '>
+                           <h1 className='font-semibold md:w-[250px] w-[150px]'>{invoice.name}</h1> <Trash2 onClick={() => dispatch(removeItemFromWishBucket(invoice))} className='text-red-600 size-[20px]  cursor-pointer  ' />
+
                         </div>
 
-                        <span className='text-gray-400 text-xs w-full flex gap-2'><h1>Color:</h1> | <h1>Item: </h1></span>
+
                         <span className='text-gray-400 text-xs w-full flex gap-2'><h1>Color:</h1> | <h1>Item: </h1></span>
                         <span className='text-xl'>${invoice.price} </span>
-                        
+
 
 
                      </div>
