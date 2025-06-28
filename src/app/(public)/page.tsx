@@ -1,6 +1,7 @@
 
 //  import Header from "@/components/ecommerce_layouts/headers/header";
 
+import Address from "@/components/ecommerce_layouts/landing_page_layout/clothing/address/address";
 import BannerBasic from "@/components/ecommerce_layouts/landing_page_layout/clothing/banner/basic";
 import BannerSlider from "@/components/ecommerce_layouts/landing_page_layout/clothing/banner/slider";
 import BasicCategory from "@/components/ecommerce_layouts/landing_page_layout/clothing/category/basic";
@@ -27,6 +28,7 @@ export default function Home() {
       <NewArrivalProducts />
       <BannerBasic/>
       <Offer />
+      <Address/>
       <ClientsDiary />
       {/* electronic product */}
       {/* <Dropdown />

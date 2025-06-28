@@ -37,14 +37,14 @@ function NewArrivalProducts() {
    });
 
    return (
-      <div className='container my-20 flex lg:flex-row flex-col gap-5'>
-         <div className='lg:w-[30%] bg-gradient-to-b from-[#fce4ec] from-10% via-[#e8eaf6] via-50% to-[#eceff1] to-90% flex flex-col justify-center items-center'>
+      <div className='container my-20 flex  flex-col gap-5'>
+         <div className=' bg-gradient-to-b from-[#fce4ec] from-10% via-[#e8eaf6] via-50% to-[#eceff1] to-90% flex flex-col justify-center items-center'>
             <h1 className='my-5 text-2xl  font-semibold'>New Innnn</h1>
             <p>See what we are bringing for you</p>
             <Link href={`/shop`}><Button className='my-5 text-xl'>Shop Now</Button></Link>
          </div>
 
-         <div className='lg:w-[70%] grid lg:grid-cols-3 md: md:grid-cols-2 grid-cols-1 gap-5'>
+         <div className=' grid xl:grid-cols-5  lg:grid-cols-4 md: md:grid-cols-3 grid-cols-1 gap-5'>
             {
                homeproducts?.data?.map(( item : Product) =>
                (
