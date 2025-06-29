@@ -508,10 +508,10 @@ console.log(form.formState.errors);
                                  <h1 className='font-semibold '>{invoice.name}</h1>
                               </div>
 
-                              <span className='text-gray-400 text-xs w-full flex gap-2'><h1>Color:</h1> | <h1>Item: </h1></span>
+                              <span className='text-gray-400 text-sm w-full flex gap-2'><h1>Variation: {invoice?.variation} </h1></span>
                               <div className='flex flex-col gap-3 w-full'>
                                  <>
-                                    <span className='text-sm'>Quantity: {invoice.quantity} </span>
+                                    <span className='text-sm'>Qty: {invoice.quantity} </span>
                                     <span className='text-sm'>Amount: {(invoice.quantity * invoice.price).toFixed(2)} BDT</span>
                                  </>
 

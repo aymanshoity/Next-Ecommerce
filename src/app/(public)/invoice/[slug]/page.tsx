@@ -67,6 +67,7 @@ const InvoiceContent = forwardRef<HTMLDivElement, React.HTMLProps<HTMLDivElement
           <TableHeader className='border-0'>
             <TableRow className='font-semibold text-black'>
               <TableHead>Item</TableHead>
+              <TableHead className="text-right">Variation</TableHead>
               <TableHead className="text-right">Price</TableHead>
               <TableHead className="text-right">Quantity</TableHead>
               <TableHead className="text-right">Amount</TableHead>
@@ -76,6 +77,7 @@ const InvoiceContent = forwardRef<HTMLDivElement, React.HTMLProps<HTMLDivElement
             {cart.map((invoice, idx) => (
               <TableRow key={idx}>
                 <TableCell>{invoice.name}</TableCell>
+                <TableCell className="text-right">{invoice.variation}</TableCell>
                 <TableCell className="text-right">{invoice.price}</TableCell>
                 <TableCell className="text-right">
                   {invoice.quantity}

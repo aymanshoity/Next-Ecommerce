@@ -10,7 +10,7 @@ import React from 'react'
 import { useDispatch } from 'react-redux';
 import { toast } from "sonner"
 type ProductImage = {
-  id:number;
+  id: number;
   image: string;
 };
 
@@ -32,27 +32,30 @@ function AnimatedSlider({ item }: ProductProps) {
     quantity: 1,
     vat: 0,
     discount: 0,
-    image:item?.images[0]?.image
+    image: item?.images[0]?.image
   }
   return (
     <div className='pt-4 px-4 details bg-white'>
       <span className='my-2'>
         <Link href={`/product/${item.id}`}><p className='font-regular'>{item?.title}</p></Link>
-        <Link href={`/product/${item.id}`}> <p className='text-sm font-semibold'>{item?.selling_price} BDT</p></Link>
+        <Link href={`/product/${item.id}`}> <p className='text-sm font-semibold mt-1'>{item?.selling_price} BDT</p></Link>
       </span>
-      <span  className='flex justify-between my-2 cart'><span 
-      onClick={() => {
-        dispatch(addToCart(cartItemSend))
-        return toast("New In to Cart", {description: `${item.title} Added to the Cart`,})
-      }
-      } className='cursor-pointer my-2 text-sm font-semibold'
-      >ADD TO CART</span><span>
-      <span className='flex gap-4'><Heart onClick={()=> 
-         { dispatch(addToWishBucket(cartItemSend))
-          return toast("New In to WishList", {description: `${item.title} Added to the Wish Bucket`,})}
-          
-          }  /> <Modal1 item={item} /></span>
-      </span></span>
+      <span className='flex items-center justify-between mt-2 cart '>
+        <span
+          onClick={() => {
+            dispatch(addToCart(cartItemSend))
+            return toast("New In to Cart", { description: `${item.title} Added to the Cart`, })
+          }
+          } className='cursor-pointer my-2 text-sm font-semibold'
+        >ADD TO CART</span>
+        <span>
+          <span className='flex gap-4'><Heart onClick={() => {
+            dispatch(addToWishBucket(cartItemSend))
+            return toast("New In to WishList", { description: `${item.title} Added to the Wish Bucket`, })
+          }
+
+          } /> <Modal1 item={item} /></span>
+        </span></span>
 
 
     </div >

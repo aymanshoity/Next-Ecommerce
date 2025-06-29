@@ -189,8 +189,7 @@
   transition: transform 0.4s ease-in-out,opacity 0.3s ease-in-out;
 }
 .product_card:hover .details{
- 
- transform: translateY(-30px);
+ transform: translateY(-20px);
  transition: transform 0.4s ease-in-out,opacity 0.3s ease-in-out;
 }
 

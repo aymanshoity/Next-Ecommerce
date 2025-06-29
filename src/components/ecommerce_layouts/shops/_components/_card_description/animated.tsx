@@ -38,7 +38,7 @@ const cartItemSend = {
           <p className='my-2  lg:text-lg font-bold'>{item?.title}</p>
           <p className='text-2xl'>{item?.selling_price} $</p>
         </span>
-        <Link href={`/shop/${item.id}`}>
+        <Link className='' href={`/shop/${item.id}`}>
         <span onClick={() => {
                 dispatch(addToCart(cartItemSend))
                 return toast("New In to Cart", {description: `${item.title} Added to the Cart`,})
