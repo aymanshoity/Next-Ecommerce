@@ -391,7 +391,7 @@ function PublicLayout({ children }: { children: ReactNode }) {
     <Provider store={store}>
       <SidebarProvider defaultOpen={false} >
 
-        {typeof window !== 'undefined' && persist ? (
+        {typeof window !== 'undefined' && (
           <PersistGate loading={null} persistor={persist}>
             <div className='w-full'>
              {!noNavbar && <HeaderComponent navMenu={navMenu}  sidebarMenu={navSideBarElectronicsMenu}/>}
@@ -404,18 +404,7 @@ function PublicLayout({ children }: { children: ReactNode }) {
               <BottomBar navMenu={navMenu} />
             </div>
           </PersistGate>
-        ) : (
-          <div className='w-full'>
-            <div className=' min-h-screen w-full'>
-              <CartSync />
-              {children}
-            </div>
-           {!noNavbar && <FooterComponent footerData={footerData} />}
-            <BottomBar navMenu={navMenu} />
-
-
-          </div>
-        )}
+        ) } 
 
 
       </SidebarProvider >

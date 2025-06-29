@@ -2,15 +2,17 @@
 
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
+import AddToCart from "./add_to_cart";
 
 export default function ColoredSquaredButtonSelectAttribute({
-  product, 
+  product,
   allAttributes,
-  selectedVariation, 
-  setSelectedVariation, 
-  selectedAttributes, 
-  setSelectedAttributes }: any) {
-  
+  selectedVariation,
+  setSelectedVariation,
+  selectedAttributes,
+  setSelectedAttributes,
+  cartItemSend ,count,setCount}: any) {
+
   const [availableOptions, setAvailableOptions] = useState<{ [key: number]: number[] }>({});
 
   // Early return if required props are missing
@@ -27,7 +29,7 @@ export default function ColoredSquaredButtonSelectAttribute({
   // Get unique attribute variations that are actually used in this product
   const getProductAttributeVariations = () => {
     const productAttributes: { [key: string]: Set<number> } = {};
-    
+
     // Collect all attribute variations used in product variations
     product.variations.forEach((variation: any) => {
       variation.product_variation_attributes.forEach((pva: any) => {
@@ -59,17 +61,17 @@ export default function ColoredSquaredButtonSelectAttribute({
   // Find matching product variation based on selected attributes
   const findMatchingVariation = (selectedAttrs: { [key: string]: number }) => {
     const selectedAttrIds = Object.values(selectedAttrs);
-    
+
     if (selectedAttrIds.length === 0) return null;
 
     return product.variations.find((variation: any) => {
       const variationAttrIds = variation.product_variation_attributes.map(
         (pva: any) => pva.attribute_variation.id
       );
-      
+
       // Check if all selected attributes match this variation
       return selectedAttrIds.every(attrId => variationAttrIds.includes(attrId)) &&
-             selectedAttrIds.length === variationAttrIds.length;
+        selectedAttrIds.length === variationAttrIds.length;
     });
   };
 
@@ -80,18 +82,18 @@ export default function ColoredSquaredButtonSelectAttribute({
 
     Object.keys(productAttrs).forEach(attrId => {
       available[attrId] = [];
-      
+
       productAttrs[attrId].attribute_variations.forEach((variation: any) => {
         // Create a test selection with this variation
         const testSelection = { ...selectedAttrs, [attrId]: variation.id };
-        
+
         // Check if any product variation matches this combination
         const hasMatchingVariation = product.variations.some((prodVar: any) => {
           const prodVarAttrIds = prodVar.product_variation_attributes.map(
             (pva: any) => pva.attribute_variation.id
           );
-          
-          return Object.values(testSelection).every(selectedId => 
+
+          return Object.values(testSelection).every(selectedId =>
             prodVarAttrIds.includes(selectedId)
           );
         });
@@ -124,7 +126,7 @@ export default function ColoredSquaredButtonSelectAttribute({
   const handleAttributeSelect = (attributeId: number, variationId: number) => {
     const newSelected = { ...selectedAttributes, [attributeId]: variationId };
     setSelectedAttributes(newSelected);
-    
+
     const matchingVariation = findMatchingVariation(newSelected);
     setSelectedVariation(matchingVariation);
   };
@@ -140,7 +142,7 @@ export default function ColoredSquaredButtonSelectAttribute({
   const productAttributes = getProductAttributeVariations();
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 border">
       {Object.values(productAttributes).map((attribute) => (
         <div key={attribute.id} className="space-y-4">
           <div className="flex gap-2 mt-4 mb-4">
@@ -151,20 +153,18 @@ export default function ColoredSquaredButtonSelectAttribute({
                   {attribute.attribute_variations.map((value: any) => {
                     const isSelected = selectedAttributes[attribute.id] === value.id;
                     const isAvailable = availableOptions[attribute.id]?.includes(value.id) !== false;
-                    
+
                     return (
                       <Button
                         key={value.id}
-                        className={`cursor-pointer border-1 shadow-none rounded-none bg-transparent hover:bg-gray-50 ${
-                          isSelected ? 'bg-gray-900 text-white' : ''
-                        } ${!isAvailable ? 'opacity-50 cursor-not-allowed' : ''}`}
+                        className={`cursor-pointer border-1 shadow-none rounded-none bg-transparent hover:bg-gray-50 ${isSelected ? 'bg-gray-900 text-white' : ''
+                          } ${!isAvailable ? 'opacity-50 cursor-not-allowed' : ''}`}
                         onClick={() => isAvailable && handleAttributeSelect(attribute.id, value.id)}
                         variant="default"
                         disabled={!isAvailable}
                       >
-                        <span className={`font-bold text-gray-500 ${
-                          isSelected ? 'text-white decoration-2' : ''
-                        }`}>
+                        <span className={`font-bold text-gray-500 ${isSelected ? 'text-white decoration-2' : ''
+                          }`}>
                           {value.title}
                         </span>
                       </Button>
@@ -180,20 +180,18 @@ export default function ColoredSquaredButtonSelectAttribute({
                   {attribute.attribute_variations.map((value: any) => {
                     const isSelected = selectedAttributes[attribute.id] === value.id;
                     const isAvailable = availableOptions[attribute.id]?.includes(value.id) !== false;
-                    
+
                     return (
-                      <Button 
-                        key={value.id} 
-                        className={`cursor-pointer hover:bg-transparent ${
-                          !isAvailable ? 'opacity-50 cursor-not-allowed' : ''
-                        }`}
+                      <Button
+                        key={value.id}
+                        className={`cursor-pointer hover:bg-transparent ${!isAvailable ? 'opacity-50 cursor-not-allowed' : ''
+                          }`}
                         onClick={() => isAvailable && handleAttributeSelect(attribute.id, value.id)}
                         variant="ghost"
                         disabled={!isAvailable}
                       >
-                        <span className={`font-bold text-gray-500 ${
-                          isSelected ? 'text-gray-900 underline underline-offset-8 decoration-2' : ''
-                        }`}>
+                        <span className={`font-bold text-gray-500 ${isSelected ? 'text-gray-900 underline underline-offset-8 decoration-2' : ''
+                          }`}>
                           {value.title}
                         </span>
                       </Button>
@@ -209,20 +207,18 @@ export default function ColoredSquaredButtonSelectAttribute({
                   {attribute.attribute_variations.map((value: any) => {
                     const isSelected = selectedAttributes[attribute.id] === value.id;
                     const isAvailable = availableOptions[attribute.id]?.includes(value.id) !== false;
-                    
+
                     return (
                       <Button
                         key={value.id}
-                        className={`cursor-pointer w-12 h-12 border-2 ${
-                          isSelected ? 'border-gray-900 bg-gray-100' : 'border-gray-300'
-                        } ${!isAvailable ? 'opacity-50 cursor-not-allowed' : ''}`}
+                        className={`cursor-pointer w-12 h-12 border-2 ${isSelected ? 'border-gray-900 bg-gray-100' : 'border-gray-300'
+                          } ${!isAvailable ? 'opacity-50 cursor-not-allowed' : ''}`}
                         onClick={() => isAvailable && handleAttributeSelect(attribute.id, value.id)}
                         variant="outline"
                         disabled={!isAvailable}
                       >
-                        <span className={`font-bold text-xs ${
-                          isSelected ? 'text-gray-900' : 'text-gray-500'
-                        }`}>
+                        <span className={`font-bold text-xs ${isSelected ? 'text-gray-900' : 'text-gray-500'
+                          }`}>
                           {value.title}
                         </span>
                       </Button>
@@ -234,9 +230,9 @@ export default function ColoredSquaredButtonSelectAttribute({
           </div>
         </div>
       ))}
-      
+
       {/* Selected Variation Info */}
-       {selectedVariation && (
+      {selectedVariation && (
         <div className="mt-6 p-4 border rounded-lg bg-gray-50">
           <h4 className="font-semibold mb-2">Selected Variation:</h4>
           <p className="text-sm text-gray-600">
@@ -259,9 +255,9 @@ export default function ColoredSquaredButtonSelectAttribute({
             }
           </p>
         </div>
-      )} 
+      )}
       {selectedVariation && selectedVariation.stocks.reduce((total: number, stock: any) => total + stock.quantity, 0) === 0 ? <span className="text-red-500 font-semibold mt-4">Out of stock</span> : <></>}
-      
+
       {/* Debug Info */}
       {/* <div className="mt-4 p-4 border rounded-lg bg-blue-50">
         <h4 className="font-semibold mb-2">Debug Info:</h4>
@@ -272,6 +268,14 @@ export default function ColoredSquaredButtonSelectAttribute({
           <strong>Total Variations:</strong> {product.variations.length}
         </p>
       </div> */}
+      <AddToCart
+        product={product}
+        allAttributes={allAttributes}
+        selectedVariation={selectedVariation}
+        setSelectedVariation={setSelectedVariation}
+        selectedAttributes={selectedAttributes}
+        setSelectedAttributes={setSelectedAttributes}
+      />
     </div>
   );
 }

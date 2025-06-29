@@ -25,12 +25,12 @@ type Category = {
 };
 
 interface ImageData {
-  id: number;
-  product_id: number;
-  attribute_variation_id: number;
-  image: string;
-  key: string;
-  is_cover: boolean;
+   id: number;
+   product_id: number;
+   attribute_variation_id: number;
+   image: string;
+   key: string;
+   is_cover: boolean;
 }
 
 
@@ -59,38 +59,24 @@ interface ProductProps {
    setSelectedAttributes: (attributes: any) => void; // Adjust type as needed
 }
 
-function ProductDescription_RoundedButton({ 
-   product, 
+function ProductDescription_RoundedButton({
+   product,
    allAttributes,
-   selectedVariation, 
-   setSelectedVariation, 
-   selectedAttributes, 
+   selectedVariation,
+   setSelectedVariation,
+   selectedAttributes,
    setSelectedAttributes
-   }: ProductProps) {
+}: ProductProps) {
 
-   const [count, setCount] = useState(1)
+   // 
    const [content, setContent] = useState<React.ReactNode>('Add to Cart')
    const [disabled, setDisabled] = useState(false)
    const [hovered, setHovered] = useState(false)
    const dispatch = useDispatch()
-   let cartItemSend = React.useRef({
-      id: product?.title,
-      name: product?.title,
-      price: product?.selling_price,
-      quantity: 1,
-      vat: 0,
-      discount: 0
-   })
-   React.useEffect(() => {
-      cartItemSend.current = {
-         id: product?.title,
-         name: product?.title,
-         price: product?.selling_price,
-         quantity: 1,
-         vat: 0,
-         discount: 0
-      }
-   }, [product])
+   
+  
+   
+
 
 
    return (
@@ -104,86 +90,55 @@ function ProductDescription_RoundedButton({
                readOnly
             /> */}
             {/* <p className='mb-5 text-xs text-gray-400'>4 Reviews</p> */}
-            
+
          </div>
          <p className='mt-5 mb-8 text-3xl'>{selectedVariation != null ? selectedVariation.selling_price : product?.selling_price} BDT</p>
          {/* selection  */}
          <div className="mb-8">
-            <ColoredSquaredButtonSelectAttribute 
-            product={product} 
-            allAttributes={allAttributes}
-            selectedVariation={selectedVariation} 
-            setSelectedVariation={setSelectedVariation} 
-            selectedAttributes={selectedAttributes} 
-            setSelectedAttributes={setSelectedAttributes} />
+            <ColoredSquaredButtonSelectAttribute
+               product={product}
+               allAttributes={allAttributes}
+               selectedVariation={selectedVariation}
+               setSelectedVariation={setSelectedVariation}
+               selectedAttributes={selectedAttributes}
+               setSelectedAttributes={setSelectedAttributes} 
+               
+               />
+               
          </div>
-         <div className='flex  w-full gap-5 mb-8'>
-            <div className='flex items-center gap-5 border p-2'>
-               <Button variant="ghost" onClick={() => {
-                  if (count === 1) return setCount(1)
-                  else return setCount(count - 1)
-               }}>
-                  <Minus />
-               </Button>
-               <span>{count}</span>
-               <Button variant="ghost" onClick={() => {
-                  return setCount(count + 1)
-               }}>
-                  <Plus />
-               </Button>
-            </div>
-            <Button 
-               className="p-8 px-24 rounded-none"
-               disabled={!selectedVariation && !disabled}
-               onClick={() => {
-                  setDisabled(true);
-                  setContent(
-                     <>
-                        <Loader2 className="animate-spin mr-2" />
-                        Please Wait
-                     </>
-                  );
-                  cartItemSend.current.quantity = count;
-                  setTimeout(() => {
-                     dispatch(addToCart(cartItemSend.current));
-                     setContent('Add to Cart');
-                     setDisabled(false);
-                     toast("New In to Cart", { description: `${product.title} Added to the Cart`, })
-                  }, 2000); // 2 seconds for demo, adjust as needed
-               }}><span className="">{content}</span></Button>
-         </div>
+
          <p className='mb-1 text-xs '>SKU:</p>
          <p className='mb-1 text-xs '>Category:</p>
          <p className='mb-5 text-xs '>Tag:</p>
-             <div className="flex xl:justify-between gap-5 text-sm my-5 items-center ">
-                              <span className="flex gap-3 cursor-pointer" onClick={() => {
-                                 dispatch(addToWishBucket(cartItemSend.current))
-                                 return toast("New In to WishList", { description: `${product.title} Added to the Wish Bucket`, })
-                              }
-                  
-                              }><Heart  className="text-xs " /> <h1 >Add to Wishlist</h1> </span>
-                              
-                              <span
-                                 className="flex gap-3 cursor-pointer "
-                                 onMouseEnter={() => setHovered(true)}
-                                 onMouseLeave={() => setHovered(false)}>
-                                 {hovered ? <span className="flex gap-3 ">
-                                    <a href="https://www.facebook.com/sharer/sharer.php?u=https://csqebdapp.vercel.app/" target="_blank">
-                                       <Facebook className="text-xs rounded-full p-1 size-7 hover:bg-black hover:text-white" />
-                                    </a>
-                                    <a href="https://twitter.com/intent/tweet?url=https://yourwebsite.com&text=Check%20this%20out!" target="_blank">
-                                       <Twitter className="text-xs rounded-full p-1 size-7 hover:bg-black hover:text-white" />
-                                    </a>
-                  
-                                    <a href="https://www.instagram.com/ayman_shoity/" target="_blank">
-                                       <Instagram className="text-xs rounded-full p-1 size-7 hover:bg-black hover:text-white" />
-                                    </a>
-                  
-                  
-                                 </span> : <span className="flex gap-3 items-center"><Share2 className="text-xs size-7" /> <h1 >Share</h1></span>}
-                              </span></div>
+         {/* <div className="flex xl:justify-between gap-5 text-sm my-5 items-center ">
+            <span className="flex gap-3 cursor-pointer" onClick={() => {
+               dispatch(addToWishBucket(cartItemSend.current))
+               return toast("New In to WishList", { description: `${product.title} Added to the Wish Bucket`, })
+            }
+
+            }><Heart className="text-xs " /> <h1 >Add to Wishlist</h1> </span>
+
+            <span
+               className="flex gap-3 cursor-pointer "
+               onMouseEnter={() => setHovered(true)}
+               onMouseLeave={() => setHovered(false)}>
+               {hovered ? <span className="flex gap-3 ">
+                  <a href="https://www.facebook.com/sharer/sharer.php?u=https://csqebdapp.vercel.app/" target="_blank">
+                     <Facebook className="text-xs rounded-full p-1 size-7 hover:bg-black hover:text-white" />
+                  </a>
+                  <a href="https://twitter.com/intent/tweet?url=https://yourwebsite.com&text=Check%20this%20out!" target="_blank">
+                     <Twitter className="text-xs rounded-full p-1 size-7 hover:bg-black hover:text-white" />
+                  </a>
+
+                  <a href="https://www.instagram.com/ayman_shoity/" target="_blank">
+                     <Instagram className="text-xs rounded-full p-1 size-7 hover:bg-black hover:text-white" />
+                  </a>
+
+
+               </span> : <span className="flex gap-3 items-center"><Share2 className="text-xs size-7" /> <h1 >Share</h1></span>}
+            </span></div> */}
          <div className="flex xl:justify-between gap-5 text-sm items-center my-5">
-            <Description/>
+            <Description />
             <AdditionalInfo />
             <Reviews />
          </div>

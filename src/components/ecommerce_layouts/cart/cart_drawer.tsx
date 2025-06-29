@@ -27,7 +27,7 @@ function CartDrawer() {
    const calculationResult = useSelector((state: RootState) => state.cart.calculationResult);
    const couponCode = "DISCOUNT10"
    const couponCodeInput = useRef(' ')
-   console.log(cart)
+   // console.log(cart)
    return (
 
 
@@ -51,7 +51,7 @@ function CartDrawer() {
                                  <h1 className='font-semibold '>{invoice.name?.slice(0,25)}...</h1> <Trash2 onClick={() => dispatch(removeItemFromCart(invoice))} className='text-red-600 size-[20px]  cursor-pointer  ' />
                               </div>
 
-                              <span className='text-gray-400 text-xs w-full flex gap-2'><h1>Color:</h1> | <h1>Item: </h1></span>
+                              <span className='text-gray-400 text-xs w-full flex gap-2'><h1>Variation:{invoice?.variation} </h1></span>
                               {/* <span className='text-gray-400 text-xs w-full flex flex-row items-center gap-5'>Ratings:  <Rating className=''
                                                               style={{ maxWidth: 60 }}
                                                               value={4}

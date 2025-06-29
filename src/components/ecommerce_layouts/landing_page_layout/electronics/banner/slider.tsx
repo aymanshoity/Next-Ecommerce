@@ -158,7 +158,7 @@ const handleTransitionEnd = useCallback(() => {
 
 
   return (
-    <div className="w-[85%]  my-10 mx-auto lg:h-[450px]  flex flex-col lg:flex-row gap-5 items-start ">
+    <div className="container my-10 mx-auto lg:h-[450px]  flex flex-col lg:flex-row gap-5 items-start ">
       <div className={`relative lg:w-[70%] border rounded-md overflow-hidden ${className}`}>
         <div
           className="relative overflow-hidden"

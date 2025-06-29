@@ -35,13 +35,13 @@ export default function Header4({navMenu,sidebarMenu}: HeaderProps) {
     <nav className=" bg-white   shadow-md">
     <div className=" container relative flex flex-row  items-center justify-between  h-20 ">
       {/* Left Side - Mobile Menu & Logo */}
-      <div className="hidden  lg:flex  z-10  h-full lg:w-1/3">
+      <div className="hidden  lg:flex  z-10  h-full ">
         <MenuSection2 navMenu={navMenu}/>
       </div>
 
       {/* Center - Desktop Menu */}
 
-      <div className="flex    items-center lg:justify-center justify-start  gap-4 lg:w-1/3 ">
+      <div className="flex    items-center lg:justify-center justify-start  gap-4  ">
         {/* Mobile Dropdown Menu */}
         <div className="lg:hidden">
           <MobileMenu navMenu={sidebarMenu}/>

@@ -40,7 +40,7 @@ interface ProductProps {
 function ProductDetail4({ product }: ProductProps) {
 
    return (
-      <div className="bg-[#f1fff0] grid lg:grid-cols-2 grid-cols-1 gap-10 w-full py-20 px-10 ">
+      <div className="bg-[#f1fff0] grid lg:grid-cols-2 grid-cols-1 gap-10 w-full py-20  ">
          <ProductImageSlider5 />
          {/* Description */}
          <ProductDescription_SquaredButton product={product}/>

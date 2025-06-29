@@ -42,14 +42,13 @@ export default function Header2({ navMenu, sidebarMenu }: HeaderProps) {
             LOGO
           </Link>
         </div>
-        <div className="flex flex-row flex-1 items-center justify-between  h-full    ">
-
-          {/* web menu */}
-          <div className="flex flex-1 w-full  h-full mr-8">
-            <MenuSection navMenu={navMenu} />
-          </div>
-          <AuthBar />
+        {/* web menu */}
+        <div className="flex flex-row justify-center flex-1 w-full  h-full mr-8">
+          <MenuSection navMenu={navMenu} />
         </div>
+
+        <AuthBar />
+
 
 
 

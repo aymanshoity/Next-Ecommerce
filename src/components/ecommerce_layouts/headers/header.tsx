@@ -37,26 +37,7 @@ export default  function Header1({navMenu,sidebarMenu}: HeaderProps) {
       <div className="flex flex-row items-center justify-start lg:flex-1 gap-4  h-full">
         {/* Mobile Dropdown Menu */}
         <div className="lg:hidden  h-auto min-h-[40px] flex items-center">
-          {/* <MobileSidebar />
-
-          <SidebarTrigger>
-            <Button variant="ghost" size="icon">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-6 w-6"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M4 6h16M4 12h8m-8 6h16"
-                />
-              </svg>
-            </Button>
-          </SidebarTrigger> */}
+        
           <MobileMenu  navMenu={sidebarMenu}/>
         </div>
 
@@ -66,7 +47,7 @@ export default  function Header1({navMenu,sidebarMenu}: HeaderProps) {
         </Link>
       </div>
 
-      <div className="flex lg:flex-1 h-full">
+      <div className="flex mr-8 h-full">
         <MenuSection navMenu={navMenu}/>
       </div>
       <AuthBar />

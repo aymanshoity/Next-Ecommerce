@@ -5,91 +5,7 @@ import Link from "next/link";
 import MobileMenu from "./_components/mobile_menu";
 import MenuSection4 from "./_components/menu_section4";
 import AuthBar from "./_components/auth_bar";
-const components: { title: string; href: string; description: string }[] = [
-  {
-    title: "Modal Window",
-    href: "/docs/ui/modal-window",
-    description:
-      "A customizable dialog box that captures user attention and requires interaction before continuing.",
-  },
-  {
-    title: "Floating Card",
-    href: "/docs/ui/floating-card",
-    description:
-      "A sleek preview card that provides additional information on hover or focus.",
-  },
-  {
-    title: "Loading Indicator",
-    href: "/docs/ui/loading-indicator",
-    description:
-      "A visual cue that represents the progress of a background operation or data loading.",
-  },
-  {
-    title: "Scrollable Container",
-    href: "/docs/ui/scrollable-container",
-    description: "A content area that allows smooth vertical or horizontal scrolling.",
-  },
-  {
-    title: "Navigation Tabs",
-    href: "/docs/ui/navigation-tabs",
-    description:
-      "A user-friendly navigation system that organizes content into distinct tabbed sections.",
-  },
-  {
-    title: "Info Tooltip",
-    href: "/docs/ui/info-tooltip",
-    description:
-      "A small popup providing extra context or information when hovering over an element.",
-  },
-  {
-    title: "Carousel",
-    href: "/docs/ui/carousel",
-    description:
-      "A rotating slideshow component for displaying multiple images or content items dynamically.",
-  },
-  {
-    title: "Toast Notification",
-    href: "/docs/ui/toast-notification",
-    description:
-      "A brief, auto-dismissable message used to inform users of a system event or action feedback.",
-  },
-  {
-    title: "Accordion",
-    href: "/docs/ui/accordion",
-    description:
-      "A collapsible section that organizes content efficiently in an expandable manner.",
-  },
-  {
-    title: "Command Palette",
-    href: "/docs/ui/command-palette",
-    description:
-      "A quick-access panel for searching and executing commands within an application.",
-  },
-  {
-    title: "Stepper",
-    href: "/docs/ui/stepper",
-    description:
-      "A visual representation of a multi-step process, guiding users through sequential steps.",
-  },
-  {
-    title: "Side Drawer",
-    href: "/docs/ui/side-drawer",
-    description:
-      "A sliding panel that provides additional options or navigation without disrupting the main content.",
-  },
-  {
-    title: "Dropdown Menu",
-    href: "/docs/ui/dropdown-menu",
-    description:
-      "A list of selectable options that appears when clicking or hovering over a trigger element.",
-  },
-  {
-    title: "Badge",
-    href: "/docs/ui/badge",
-    description:
-      "A small, attention-grabbing label that highlights statuses, counts, or categories.",
-  },
-];
+
 type HeaderProps ={
   navMenu: {
     title: string;
@@ -118,7 +34,7 @@ export default function Header6({navMenu,sidebarMenu}: HeaderProps) {
     <nav className=" bg-white   shadow-md">
     <div className=" container relative flex flex-row  items-center justify-between  h-20 ">
       {/* Left Side - Mobile Menu & Logo */}
-      <div className="flex flex-row items-center justify-start lg:flex-1 gap-4  h-full ">
+      <div className="flex flex-row items-center justify-start  gap-4  h-full ">
         {/* Mobile Dropdown Menu */}
         <div className="lg:hidden  h-auto min-h-[40px] flex items-center">
           <MobileMenu navMenu={sidebarMenu}/>
@@ -127,7 +43,7 @@ export default function Header6({navMenu,sidebarMenu}: HeaderProps) {
           LOGO
         </Link>
         {/* Search Filter */}
-        <Input className="w-1/2 hidden lg:flex   " type="text" placeholder="Search Product..." />
+        <Input className="w-[300px] hidden lg:flex   " type="text" placeholder="Search Product..." />
       </div>
 
       {/* Center - Desktop Menu */}

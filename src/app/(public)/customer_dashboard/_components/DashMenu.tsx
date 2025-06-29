@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils"; // Shadcn's cn utility
 import { Menu } from "lucide-react";
 import * as lucideIcons from "lucide-react";
+import Link from "next/link";
 
 type NavItemsProps = {
   navMenu: {
@@ -23,7 +24,7 @@ export default function DashMenu({ navMenu }: NavItemsProps) {
   };
 
   return (
-    <div className="fixed bottom-20 right-6 group z-50">
+    <div className="fixed lg:hidden bottom-20 right-6 group z-50">
       {/* Floating menu */}
       <div
         className={cn(
@@ -38,10 +39,11 @@ export default function DashMenu({ navMenu }: NavItemsProps) {
               key={item.title}
               type="button"
               onClick={() => handleNavigation(item.path)}
-              className="w-16 h-16 flex flex-col items-center justify-center shadow-2xl text-gray-500 bg-white rounded-full border border-gray-200 dark:border-gray-600 hover:text-gray-900 dark:hover:text-white dark:text-gray-400 hover:bg-gray-50 dark:bg-gray-700 dark:hover:bg-gray-600 focus:ring-4 focus:ring-gray-300 dark:focus:ring-gray-400 focus:outline-none"
+              className="w-16 h-16 flex flex-col items-center justify-center shadow-2xl text-black-500 bg-white rounded-full border border-gray-200 dark:border-gray-600 hover:text-gray-900 dark:hover:text-white dark:text-gray-400 hover:bg-gray-50 dark:bg-gray-700 dark:hover:bg-gray-600 focus:ring-4 focus:ring-gray-300 dark:focus:ring-gray-400 focus:outline-none"
             >
               {/* {icon && <Icon size={24} />} */}
-              <p className="text-[8px] font-semibold">{item.title}</p>
+              <Link className="p-1" href={item.path}>
+              <p className="text-[9px] font-bold">{item.title}</p></Link>
             </button>
           );
         })}

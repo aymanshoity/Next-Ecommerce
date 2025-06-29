@@ -27,7 +27,7 @@ export const ClassicProductPage = () => {
 
 
    return (
-      <div className="my-20 px-10">
+      <div className="my-20 ">
          <div className="xl:grid  hidden  xl:grid-cols-3  gap-10 w-full">
             <Description product={singleProduct}/>
             <ProductImageSlider2 />

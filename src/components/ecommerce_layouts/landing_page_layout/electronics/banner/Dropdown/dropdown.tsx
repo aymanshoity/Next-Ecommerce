@@ -118,8 +118,8 @@ function Dropdown({ }: Props) {
    const [isSubmenuOpen, setIsSubmenuOpen] = useState(false);
    const [openMobileSubmenu, setOpenMobileSubmenu] = useState<string | null>(null);
    return (
-      <section className='my-20 container h-[10px] relative'>
-         <div className="  absolute top-0 left-0  z-50">
+      <section className='my-20 container  h-[10px] relative'>
+         <div className="absolute top-0 left-0  z-50">
             <button
                onClick={() => setIsOpen(!isOpen)}
                className="border flex h-full md:w-[220px] w-full items-center justify-between font-medium text-white outline-none bg-black px-4 py-2 rounded"

@@ -3,6 +3,7 @@ type cartItem = {
    id: string,
    name: string,
    price: number,
+   variation:string,
    quantity: number,
    vat: number,
    discount: number,

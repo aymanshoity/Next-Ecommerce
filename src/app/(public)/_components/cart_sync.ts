@@ -9,31 +9,36 @@ function CartSync() {
   const dispatch = useDispatch();
   const cart = useSelector((state: any) => state.cart.cart);
 
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-
-    localStorage.setItem("persist:Saas-Ecommerce", JSON.stringify(cart));
+    useEffect(() => {
+    dispatch(calculation());
   }, [cart]);
 
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-
-    const handler = (event: StorageEvent) => {
-      if (event.key === "persist:Saas-Ecommerce") {
-        try {
-          const newCart = JSON.parse(event.newValue || "[]");
-          dispatch(replaceCart(newCart));
-          dispatch(calculation());
-        } catch (err) {
-          console.error("Cart parse error:", err);
-        }
-      }
-    };
-    window.addEventListener("storage", handler);
-    return () => window.removeEventListener("storage", handler);
-  }, [dispatch]);
-
   return null;
+  // useEffect(() => {
+  //   if (typeof window === "undefined") return;
+
+  //   localStorage.setItem("persist:Saas-Ecommerce", JSON.stringify(cart));
+  // }, [cart]);
+
+  // useEffect(() => {
+  //   if (typeof window === "undefined") return;
+
+  //   const handler = (event: StorageEvent) => {
+  //     if (event.key === "persist:Saas-Ecommerce") {
+  //       try {
+  //         const newCart = JSON.parse(event.newValue || "[]");
+  //         dispatch(replaceCart(newCart));
+  //         dispatch(calculation());
+  //       } catch (err) {
+  //         console.error("Cart parse error:", err);
+  //       }
+  //     }
+  //   };
+  //   window.addEventListener("storage", handler);
+  //   return () => window.removeEventListener("storage", handler);
+  // }, [dispatch]);
+
+  // return null;
 }
 
 export default CartSync;
