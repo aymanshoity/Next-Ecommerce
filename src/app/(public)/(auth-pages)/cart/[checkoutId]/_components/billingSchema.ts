@@ -18,6 +18,8 @@ export const billingSchema = z.object({
       .max(100, { message: 'Address is too long' })
       .regex(/^[A-Za-z0-9\s.,#\/\-]+$/, "Invalid signs in address"),
    billingCountry: z.string().min(1, { message: 'Please provide your country  here' }),
+   billingState: z.string().min(1, { message: 'Please provide your state  here' }),
+   billingCity: z.string().min(1, { message: 'Please provide your city  here' }),
    billingPostalCode: z.string()
       .min(3)
       .max(10)
@@ -30,6 +32,8 @@ export const billingSchema = z.object({
       .max(100, { message: 'Address is too long' })
       .regex(/^[A-Za-z0-9\s.,#\/\-]+$/, "Invalid signs in address"),
    shippingCountry: z.string().min(1, { message: 'it is required' }),
+   shippingState: z.string().min(1, { message: 'it is required' }),
+   shippingCity: z.string().min(1, { message: 'it is required' }),
    shippingPostalCode: z.string()
       .min(3)
       .max(10)
