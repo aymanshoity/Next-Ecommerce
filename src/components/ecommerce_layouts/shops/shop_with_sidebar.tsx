@@ -43,7 +43,7 @@ function Shop2(category: any) {
        queryKey: ['getAllProducts', { page: page, pageSize: pageSize, category: category, brand:brand, attributeArray:attributeArray, min:min, max:max }], 
        queryFn: get_all_products,
     });
-    console.log(products)
+     console.log(products)
 
     const { data: filters, isLoading: filtersIsLoading  } = useQuery({ 
        queryKey: ['getAllFilters', {category: category, brand:brand }], 
@@ -54,7 +54,7 @@ function Shop2(category: any) {
 
    return (
       <div className='bg-white  w-full  '>
-         <div className='flex flex-row items-center hidden md:flex lg:flex xl:visible gap w-full justify-end my-4'>
+         <div className='lg:flex flex-row items-center hidden md:flex  xl:visible gap w-full justify-end my-4'>
             {
                [2,3,4].map((num, ind) => (
                   <Button className='cursor-pointer ' onClick={() => setGridNum(num)} variant={'ghost'} key={ind}>

@@ -54,9 +54,8 @@ function WishList() {
                            <TableCell className='flex gap-5 h-[200px]'>
                               <div><Image style={{ height: '100%' }} className='rounded-md' width={120} height={180} src={invoice?.image} alt='dress' /></div>
                               <div className=' w-[150px] '>
-                                 <p className="whitespace-normal break-words">{invoice.name}</p>
-                                 <span className='text-gray-400 text-xs w-full flex gap-2 my-4'><h1>Color:</h1> | <h1>Item: </h1></span>
-                                 <span className='text-xl'>{invoice.price} BDT</span>
+                                 <p className="whitespace-normal text-lg break-words">{invoice.name}</p>
+                                
                               </div>
 
                            </TableCell>
@@ -65,7 +64,7 @@ function WishList() {
                            <TableCell>{(invoice.quantity >= 1) ? <span className='text-green-600'>Available</span> : <span className='text-red-600'>Stock Out</span>}</TableCell>
                            <TableCell className=" my-auto  ">
                               <div className='flex items-center justify-evenly'>
-                                 <h1 className='cursor-pointer'>Add to Cart</h1>
+                                 <Link href={`/product/${invoice.id}`} className='cursor-pointer'>View Details</Link>
                                  <Trash2 onClick={() => dispatch(removeItemFromWishBucket(invoice))} className='cursor-pointer  text-red-600 size-[16px]  mx-auto' />
                               </div>
                            </TableCell>
@@ -89,10 +88,10 @@ function WishList() {
                         </div>
 
 
-                        <span className='text-gray-400 text-xs w-full flex gap-2'><h1>Color:</h1> | <h1>Item: </h1></span>
+                        
                         <span className='text-xl'>${invoice.price} </span>
 
-
+                        <Link href={`/product/${invoice.id}`} className='bg-[#eeeeee] px-3 py-1 w-fit my-1 rounded-3xl text-xs'>View Details</Link>
 
                      </div>
 

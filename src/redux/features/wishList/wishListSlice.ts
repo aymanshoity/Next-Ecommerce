@@ -1,6 +1,6 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 type wishBucketItem = {
-   id: string,
+   id: number,
    name: string,
    price: number,
    quantity: number,
