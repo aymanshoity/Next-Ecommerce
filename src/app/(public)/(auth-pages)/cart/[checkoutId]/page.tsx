@@ -614,7 +614,7 @@ function CartCheckout() {
                            {shippingMethods.map((item, idx) => (
                               <div
                                  key={item?.id}
-                                 onClick={() => form.setValue('shippingMethod', item.value)}
+                                 onClick={() => form.setValue('shippingMethod', item.value as 1|2|3)}
 
                                  className={`h-32 border rounded-md p-5 cursor-pointer ${selectedShipping === item?.value ? 'border-red-600' : 'border-gray-300'}`}
                               >
