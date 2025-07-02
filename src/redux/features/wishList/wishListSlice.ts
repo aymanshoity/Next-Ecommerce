@@ -19,7 +19,7 @@ const wishBucketSlice = createSlice({
    initialState,
    reducers: {
       addToWishBucket: (state, action: PayloadAction<wishBucketItem>) => {
-         const existingItem = state.wishBucket.find(wishBucket_item => String(wishBucket_item.id) === String(action.payload.id))
+         const existingItem = state.wishBucket.find(wishBucket_item => wishBucket_item.id === action.payload.id)
          if (!existingItem) {
            state.wishBucket = [...state.wishBucket, action.payload];
          }

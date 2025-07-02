@@ -11,7 +11,7 @@ export default function ColoredSquaredButtonSelectAttribute({
   setSelectedVariation,
   selectedAttributes,
   setSelectedAttributes,
-  cartItemSend ,count,setCount}: any) {
+  cartItemSend, count, setCount }: any) {
 
   const [availableOptions, setAvailableOptions] = useState<{ [key: number]: number[] }>({});
 
@@ -25,6 +25,8 @@ export default function ColoredSquaredButtonSelectAttribute({
       </div>
     );
   }
+
+
 
   // Get unique attribute variations that are actually used in this product
   const getProductAttributeVariations = () => {
@@ -137,12 +139,16 @@ export default function ColoredSquaredButtonSelectAttribute({
       const available = getAvailableOptions(selectedAttributes);
       setAvailableOptions(available);
     }
+    if (product?.has_variation === false) {
+    return setSelectedVariation(product?.variations[0]);
+  }
+
   }, [selectedAttributes, product, allAttributes]);
 
   const productAttributes = getProductAttributeVariations();
-
+  
   return (
-    <div className="space-y-6 border">
+    <div className="space-y-6">
       {Object.values(productAttributes).map((attribute) => (
         <div key={attribute.id} className="space-y-4">
           <div className="flex gap-2 mt-4 mb-4">
