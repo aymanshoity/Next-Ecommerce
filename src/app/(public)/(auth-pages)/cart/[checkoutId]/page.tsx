@@ -26,6 +26,7 @@ import { useRouter } from 'next/navigation';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { BillingData, billingSchema } from './_components/billingSchema';
 import { submitOrder } from '@/actions/productActions/invoiceAction';
+import { clearCart } from '@/redux/features/cart/cartSlice';
 
 const shippingMethods = [
    {
@@ -110,7 +111,7 @@ function CartCheckout() {
    const [selectedState, setSelectedState] = useState<(State & { cities?: City[] }) | null>(null);
    const [selectedShippingState, setSelectedShippingState] = useState<(State & { cities?: City[] }) | null>(null);
    console.log(selectedState)
-
+   const dispatch=useDispatch()
    // ✅ Derived state
    const selectedCountryObj = countryList.find(
       (country) => country.id === selectedCountryId
@@ -122,6 +123,7 @@ function CartCheckout() {
    const router = useRouter()
    const cart = useSelector((state: RootState) => state.cart.cart)
    const calculationResult = useSelector((state: RootState) => state.cart.calculationResult);
+   // const clearCart = useSelector((state: RootState) => state.cart.);
    const couponCode = "DISCOUNT10"
    const couponCodeInput = useRef(' ')
 
@@ -150,16 +152,29 @@ function CartCheckout() {
       }
    });
    const selectedShipping = form.watch("shippingMethod");
-
-
+   var currentdate = new Date();
+   var invoiceNumber =
+      currentdate.getDate().toString() +
+      (currentdate.getMonth() + 1).toString() +
+      currentdate.getFullYear().toString() +
+      currentdate.getHours().toString() +
+      currentdate.getMinutes().toString() +
+      currentdate.getSeconds().toString();
    console.log(form.formState.errors);
 
    const onSubmit = (data: BillingData) => {
 
       console.log("Form Data:", data);
       const generatedInvoice = {
+         invoice_number: invoiceNumber,
+         bill: calculationResult?.product_sum_without_delivery_charge ?? 0,
+         due: 0,
+         payment: calculationResult?.product_sum_without_delivery_charge ?? 0,
+         discount: 0,
+         payment_method: "COD",
+         delivery_method: "Inside Dhaka",
          shippingAddress: {
-            phone: data?.contactNumber,
+            phone: data?.shippingPhone,
             name: data?.name,
             address: data?.shippingAddress,
             city: data?.shippingCity,
@@ -167,23 +182,36 @@ function CartCheckout() {
             state: data?.shippingState,
             country: data?.shippingCountry
          },
-         products: cart?.map((item,idx) => {
+         billingAddress: {
+            phone: data?.billingPhone,
+            name: data?.name,
+            address: data?.billingAddress,
+            city: data?.billingCity,
+            postalCode: data?.billingPostalCode,
+            state: data?.billingState,
+            country: data?.billingCountry
+         },
+         products: cart?.map((item, idx) => {
             return (
                {
-                  id: idx+1,
-                  product_unit_price: item?.price,
-                  product_quantity: item?.quantity,
+                  product_variation_id: item?.id,
+                  price: item?.price,
+                  quantity: item?.quantity,
                }
             )
          })
       }
       submitOrder(generatedInvoice)
-      .then(result=>{
-         console.log(result)
-      })
+         .then(result => {
+            console.log(result)
+            if (result !== undefined) {
+               dispatch(clearCart())
+               router.push(`/invoice/${result?.id}`)
+            }
+         })
 
 
-      // router.push('/invoice/1')
+
 
    };
 
@@ -614,7 +642,7 @@ function CartCheckout() {
                            {shippingMethods.map((item, idx) => (
                               <div
                                  key={item?.id}
-                                 onClick={() => form.setValue('shippingMethod', item.value as 1|2|3)}
+                                 onClick={() => form.setValue('shippingMethod', item.value as 1 | 2 | 3)}
 
                                  className={`h-32 border rounded-md p-5 cursor-pointer ${selectedShipping === item?.value ? 'border-red-600' : 'border-gray-300'}`}
                               >

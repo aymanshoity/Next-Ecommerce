@@ -14,6 +14,9 @@ import {
 import { RootState } from '@/redux/store';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
+import { usePathname } from "next/navigation";
+import { useQuery } from "@tanstack/react-query";
+import { get_single_invoice } from "@/actions/productActions/invoiceAction";
 type FixedUseReactToPrintOptions = {
   contentRef: HTMLDivElement | null;
   documentTitle?: string;
@@ -23,7 +26,14 @@ type FixedUseReactToPrintOptions = {
 const InvoiceContent = forwardRef<HTMLDivElement, React.HTMLProps<HTMLDivElement>>((props, ref) => {
   const cart = useSelector((state: RootState) => state.cart.cart);
   const calculationResult = useSelector((state: RootState) => state.cart.calculationResult);
-
+  const path=usePathname();
+  const id = path.split('/').pop();
+   const { data: singleInvoice, isLoading  } = useQuery({ 
+       queryKey: ['getSingleInvoice', { invoice:Number(id)}], 
+       queryFn: get_single_invoice,
+      //  enabled: !isNaN(id),
+   });
+  // Extract invoice number from URL or use a default
   return (
     <div ref={ref} className=" bg-white min-h-[1024px] p-10 border">
       <h1 className='text-3xl font-semibold mb-5'>Order Invoice</h1>

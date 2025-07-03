@@ -47,6 +47,7 @@ function AuthBar() {
          const newUser = session?.user ?? null;
          setUser(newUser);
          if (newUser) {
+            console.log(newUser)
             dispatch(login(newUser.email));
             setMounted(!mounted);
          } else {
@@ -56,6 +57,21 @@ function AuthBar() {
       });
          return () => listener.subscription.unsubscribe();
    }, [path]);
+
+    useEffect(() => {
+    // This gives you all cookies as a single string
+    const rawCookie = document.cookie;
+   //  console.log('All cookies:', rawCookie); // e.g. "sb-access-token=abc123; theme=dark"
+
+    // Optional: extract specific cookie
+    const getCookie = (name: string) => {
+      const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+      return match ? match[2] : null;
+    };
+
+    const token = getCookie('sb-bujmlhvufkcsrmxhdhed-auth-token'); // or whatever your cookie is
+   //  console.log('Token:', token);
+  }, [user]);
    // lookUser()
    const handleLogout = () => {
       dispatch(logout())
