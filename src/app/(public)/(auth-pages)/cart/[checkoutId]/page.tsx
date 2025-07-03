@@ -1,5 +1,5 @@
 "use client";
-
+import countryListData from '../../../../../../country_state_city.json'
 import { Button } from '@/components/ui/button';
 import { ArrowLeft } from 'lucide-react';
 import Image from 'next/image';
@@ -25,6 +25,7 @@ import { RootState } from '@/redux/store';
 import { useRouter } from 'next/navigation';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { BillingData, billingSchema } from './_components/billingSchema';
+import { submitOrder } from '@/actions/productActions/invoiceAction';
 
 const shippingMethods = [
    {
@@ -62,15 +63,10 @@ const paymentMethods = [
    },
 ];
 type Country = {
-   capital: string; // or `Capital` if you defined it separately
-   currency: string;
-   emoji: string;
-   id: number;
-   iso2: string;
-   iso3: string;
+   id: string | number;
    name: string;
-   native: string;
-   phonecode: string;
+   iso2: string;
+   states?: State[];
 };
 type State = {
 
@@ -84,7 +80,7 @@ type City = {
    name: string;
 };
 
-
+const countryList: Country[] = countryListData as Country[];
 type Inputs = {
    coupon: string;
    name: string;
@@ -92,10 +88,14 @@ type Inputs = {
    contactNumber: number;
    billingAddress: string;
    billingCountry: string;
+   billingState: string;
+   billingCity: string;
    billingPostalCode: string;
    billingPhone: number;
    shippingAddress: string;
    shippingCountry: string;
+   shippingState: string;
+   shippingCity: string;
    shippingPostalCode: string;
    shippingPhone: number;
    shippingMethod: number;
@@ -105,15 +105,26 @@ type Inputs = {
 
 function CartCheckout() {
    const [itemIndex, setItemIndex] = useState(0);
-   const [selectedState, setSelectedState] = useState('');
-   const [selectedCity, setSelectedCity] = useState('');
+   const [selectedCountryId, setSelectedCountryId] = useState<string | number | null>(null);
+   const [selectedShippingCountryId, setSelectedShippingCountryId] = useState<string | number | null>(null);
+   const [selectedState, setSelectedState] = useState<(State & { cities?: City[] }) | null>(null);
+   const [selectedShippingState, setSelectedShippingState] = useState<(State & { cities?: City[] }) | null>(null);
+   console.log(selectedState)
+
+   // ✅ Derived state
+   const selectedCountryObj = countryList.find(
+      (country) => country.id === selectedCountryId
+   );
+   const selectedShippingCountryObj = countryList.find(
+      (country) => country.id === selectedShippingCountryId
+   );
+
    const router = useRouter()
    const cart = useSelector((state: RootState) => state.cart.cart)
    const calculationResult = useSelector((state: RootState) => state.cart.calculationResult);
    const couponCode = "DISCOUNT10"
    const couponCodeInput = useRef(' ')
-   console.log(selectedState);
-   console.log(selectedCity);
+
    const form = useForm<BillingData>({
       resolver: zodResolver(billingSchema),
       defaultValues: {
@@ -123,10 +134,14 @@ function CartCheckout() {
          contactNumber: '',
          billingAddress: "",
          billingCountry: "",
+         billingState: "",
+         billingCity: "",
          billingPostalCode: "",
          billingPhone: '',
          shippingAddress: "",
          shippingCountry: "",
+         shippingState: "",
+         shippingCity: "",
          shippingPostalCode: "",
          shippingPhone: '',
          shippingMethod: 1,
@@ -135,17 +150,40 @@ function CartCheckout() {
       }
    });
    const selectedShipping = form.watch("shippingMethod");
-   const { data: allCountries, isLoading: countryLoading } = useQuery({
-      queryKey: ['getAllCountries'],
-      queryFn: getAllCountries,
-   });
 
-console.log(form.formState.errors);
+
+   console.log(form.formState.errors);
 
    const onSubmit = (data: BillingData) => {
-      
+
       console.log("Form Data:", data);
-      router.push('/invoice/1')
+      const generatedInvoice = {
+         shippingAddress: {
+            phone: data?.contactNumber,
+            name: data?.name,
+            address: data?.shippingAddress,
+            city: data?.shippingCity,
+            postalCode: data?.shippingPostalCode,
+            state: data?.shippingState,
+            country: data?.shippingCountry
+         },
+         products: cart?.map((item,idx) => {
+            return (
+               {
+                  id: idx+1,
+                  product_unit_price: item?.price,
+                  product_quantity: item?.quantity,
+               }
+            )
+         })
+      }
+      submitOrder(generatedInvoice)
+      .then(result=>{
+         console.log(result)
+      })
+
+
+      // router.push('/invoice/1')
 
    };
 
@@ -281,9 +319,8 @@ console.log(form.formState.errors);
                                     <Select
                                        onValueChange={(value) => {
                                           const selected = JSON.parse(value);
-                                          console.log("Selected Country Name:", selected.name);
-                                          console.log("Selected Country ISO2:", selected.iso2);
-                                          setSelectedState(selected.iso2);
+                                          console.log('Selected Country:', selected);
+                                          setSelectedCountryId(selected.id);
                                           field.onChange(selected.name);
                                        }}
                                     >
@@ -293,10 +330,10 @@ console.log(form.formState.errors);
                                           </SelectTrigger>
                                        </FormControl>
                                        <SelectContent className='w-full'>
-                                          {allCountries?.map((country: Country) => (
+                                          {countryList.map((country) => (
                                              <SelectItem
-                                                key={country?.id}
-                                                value={JSON.stringify({ name: country.name, iso2: country.iso2 })}
+                                                key={country.id}
+                                                value={JSON.stringify({ id: country.id, name: country.name })}
                                              >
                                                 {country.name}
                                              </SelectItem>
@@ -307,7 +344,76 @@ console.log(form.formState.errors);
                                  </FormItem>
                               )}
                            />
-                        
+                           {/* state */}
+                           <FormField
+                              control={form.control}
+                              name="billingState"
+                              render={({ field }) => (
+                                 <FormItem>
+                                    <FormLabel>State *</FormLabel>
+                                    <Select
+                                       onValueChange={(value) => {
+                                          const selected = JSON.parse(value);
+                                          console.log("Selected State", selected);
+                                          setSelectedState(selected?.state);
+                                          field.onChange(selected?.state.name);
+                                       }}
+                                    >
+                                       <FormControl>
+                                          <SelectTrigger className='w-full'>
+                                             <SelectValue placeholder="Select a state" />
+                                          </SelectTrigger>
+                                       </FormControl>
+                                       <SelectContent className='w-full'>
+                                          {selectedCountryObj?.states?.map((state) => (
+                                             <SelectItem
+                                                key={state.id}
+                                                value={JSON.stringify({ state })}
+                                             >
+                                                {state.name}
+                                             </SelectItem>
+                                          ))}
+                                       </SelectContent>
+                                    </Select>
+                                    <FormMessage />
+                                 </FormItem>
+                              )}
+                           />
+                           {/* city */}
+                           <FormField
+                              control={form.control}
+                              name="billingCity"
+                              render={({ field }) => (
+                                 <FormItem>
+                                    <FormLabel>City *</FormLabel>
+                                    <Select
+                                       onValueChange={(value) => {
+                                          const selected = JSON.parse(value);
+                                          console.log("Selected Country Name:", selected.name);
+                                          field.onChange(selected.name);
+                                       }}
+                                    >
+                                       <FormControl>
+                                          <SelectTrigger className='w-full'>
+                                             <SelectValue placeholder="Select a city" />
+                                          </SelectTrigger>
+                                       </FormControl>
+                                       <SelectContent className='w-full'>
+                                          {selectedState?.cities?.map((city) => (
+                                             <SelectItem
+                                                key={city.id}
+                                                value={JSON.stringify({ name: city.name })}
+                                             >
+                                                {city.name}
+                                             </SelectItem>
+                                          ))}
+                                       </SelectContent>
+                                    </Select>
+                                    <FormMessage />
+                                 </FormItem>
+                              )}
+                           />
+
 
                            <FormField
                               control={form.control}
@@ -372,9 +478,8 @@ console.log(form.formState.errors);
                                     <Select
                                        onValueChange={(value) => {
                                           const selected = JSON.parse(value);
-                                          console.log("Selected Country Name:", selected.name);
-                                          console.log("Selected Country ISO2:", selected.iso2);
-                                          setSelectedState(selected.iso2);
+                                          console.log('Selected Country:', selected);
+                                          setSelectedShippingCountryId(selected.id);
                                           field.onChange(selected.name);
                                        }}
                                     >
@@ -384,10 +489,10 @@ console.log(form.formState.errors);
                                           </SelectTrigger>
                                        </FormControl>
                                        <SelectContent className='w-full'>
-                                          {allCountries?.map((country: Country) => (
+                                          {countryList.map((country) => (
                                              <SelectItem
-                                                key={country?.id}
-                                                value={JSON.stringify({ name: country.name, iso2: country.iso2 })}
+                                                key={country.id}
+                                                value={JSON.stringify({ id: country.id, name: country.name })}
                                              >
                                                 {country.name}
                                              </SelectItem>
@@ -398,7 +503,76 @@ console.log(form.formState.errors);
                                  </FormItem>
                               )}
                            />
-                         
+                           <FormField
+                              control={form.control}
+                              name="shippingState"
+                              render={({ field }) => (
+                                 <FormItem>
+                                    <FormLabel>State</FormLabel>
+                                    <Select
+                                       onValueChange={(value) => {
+                                          const selected = JSON.parse(value);
+                                          console.log("Selected State", selected);
+                                          setSelectedShippingState(selected?.state);
+                                          field.onChange(selected?.state.name);
+                                       }}
+                                    >
+                                       <FormControl>
+                                          <SelectTrigger className='w-full'>
+                                             <SelectValue placeholder="Select a country" />
+                                          </SelectTrigger>
+                                       </FormControl>
+                                       <SelectContent className='w-full'>
+                                          {selectedShippingCountryObj?.states?.map((state) => (
+                                             <SelectItem
+                                                key={state.id}
+                                                value={JSON.stringify({ state })}
+                                             >
+                                                {state.name}
+                                             </SelectItem>
+                                          ))}
+                                       </SelectContent>
+                                    </Select>
+                                    <FormMessage />
+                                 </FormItem>
+                              )}
+                           />
+                           {/* city */}
+                           <FormField
+                              control={form.control}
+                              name="shippingCity"
+                              render={({ field }) => (
+                                 <FormItem>
+                                    <FormLabel>City</FormLabel>
+                                    <Select
+                                       onValueChange={(value) => {
+                                          const selected = JSON.parse(value);
+                                          console.log("Selected Country Name:", selected.name);
+                                          field.onChange(selected.name);
+
+                                       }}
+                                    >
+                                       <FormControl>
+                                          <SelectTrigger className='w-full'>
+                                             <SelectValue placeholder="Select a country" />
+                                          </SelectTrigger>
+                                       </FormControl>
+                                       <SelectContent className='w-full'>
+                                          {selectedShippingState?.cities?.map((city) => (
+                                             <SelectItem
+                                                key={city.id}
+                                                value={JSON.stringify({ name: city.name })}
+                                             >
+                                                {city.name}
+                                             </SelectItem>
+                                          ))}
+                                       </SelectContent>
+                                    </Select>
+                                    <FormMessage />
+                                 </FormItem>
+                              )}
+                           />
+
 
                            <FormField
                               control={form.control}
@@ -440,7 +614,7 @@ console.log(form.formState.errors);
                            {shippingMethods.map((item, idx) => (
                               <div
                                  key={item?.id}
-                                 onClick={() => form.setValue('shippingMethod', item.value)}
+                                 onClick={() => form.setValue('shippingMethod', item.value as 1|2|3)}
 
                                  className={`h-32 border rounded-md p-5 cursor-pointer ${selectedShipping === item?.value ? 'border-red-600' : 'border-gray-300'}`}
                               >
@@ -467,7 +641,7 @@ console.log(form.formState.errors);
                                     <FormControl>
                                        <RadioGroup
                                           onValueChange={(val) => field.onChange(Number(val))}
-                                          value={String(field.value)} 
+                                          value={String(field.value)}
                                           className="flex flex-col space-y-2"
                                        >
                                           {paymentMethods.map((method) => (

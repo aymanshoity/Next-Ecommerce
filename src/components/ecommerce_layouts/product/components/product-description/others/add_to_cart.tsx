@@ -17,6 +17,8 @@ function AddToCart({
    const [content, setContent] = useState<React.ReactNode>('Add to Cart')
    const [disabled, setDisabled] = useState(false)
    const dispatch = useDispatch()
+    
+   console.log(product?.variations[0])
    console.log(selectedVariation)
    let cartItemSend = React.useRef({
       id: selectedVariation?.id,
@@ -26,7 +28,7 @@ function AddToCart({
       quantity: count,
       vat: 0,
       discount: 0,
-      image: product?.images[0].image
+      image: product?.images[0] ? product?.images[0].image : 'https://i.ibb.co/YFJ7gB5R/pexels-dhanno-25184994.jpg'
    })
    React.useEffect(() => {
       cartItemSend.current = {
@@ -37,10 +39,10 @@ function AddToCart({
          quantity: count,
          vat: 0,
          discount: 0,
-         image: product?.images[0].image
+         image: product?.images[0] ? product?.images[0].image : 'https://i.ibb.co/YFJ7gB5R/pexels-dhanno-25184994.jpg'
       }
    }, [selectedVariation,count])
-   console.log(cartItemSend.current)
+   // console.log(cartItemSend.current)
 
 
    return (
@@ -63,7 +65,7 @@ function AddToCart({
             className="p-8 px-24 rounded-none"
             disabled={
                !selectedVariation ||
-               disabled ||
+               disabled || 
                (selectedVariation?.stocks?.reduce((total: number, stock: any) => total + stock.quantity, 0) === 0)
             }
             onClick={() => {

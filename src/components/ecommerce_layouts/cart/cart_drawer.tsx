@@ -51,7 +51,7 @@ function CartDrawer() {
                                  <h1 className='font-semibold '>{invoice.name?.slice(0,25)}...</h1> <Trash2 onClick={() => dispatch(removeItemFromCart(invoice))} className='text-red-600 size-[20px]  cursor-pointer  ' />
                               </div>
 
-                              <span className='text-gray-400 text-xs w-full flex gap-2'><h1>Variation:{invoice?.variation} </h1></span>
+                              <span className='text-gray-400 text-xs w-full flex gap-2'><h1>Variation: {invoice?.variation} </h1></span>
                               {/* <span className='text-gray-400 text-xs w-full flex flex-row items-center gap-5'>Ratings:  <Rating className=''
                                                               style={{ maxWidth: 60 }}
                                                               value={4}
@@ -59,7 +59,7 @@ function CartDrawer() {
                                                            /></span> */}
                               <div className='flex flex-col-reverse gap-3 w-full'>
                                  <>
-                                    <span className='text-sm'>Amount: {(invoice.quantity * invoice.price).toFixed(2)} BDT</span>
+                                    <span className='text-sm'>Price: {(invoice.quantity * invoice.price).toFixed(2)} BDT</span>
                                  </>
 
                                  <div className='flex gap-2 items-center w-fit  justify-center '>

@@ -27,6 +27,7 @@ function CartPage() {
    const totalPrice = useRef(0)
    const dispatch=useDispatch()
    const cart = useSelector((state:RootState) =>state.cart.cart)
+   console.log(cart)
    const calculationResult = useSelector((state:RootState) =>state.cart.calculationResult);
    const couponCode = "DISCOUNT10"
    const couponCodeInput = useRef(' ')

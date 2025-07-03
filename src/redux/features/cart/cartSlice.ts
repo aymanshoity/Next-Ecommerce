@@ -1,6 +1,6 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 type cartItem = {
-   id: string,
+   id: number,
    name: string,
    price: number,
    variation:string,
