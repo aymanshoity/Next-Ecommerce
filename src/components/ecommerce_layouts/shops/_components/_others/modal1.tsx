@@ -22,13 +22,40 @@ import { addToWishBucket } from '@/redux/features/wishList/wishListSlice';
 
 
 
-interface ProductProps {
-   item: {
-      id: number;
-      title: string;
-      selling_price: number;
-   }
+type ProductImage = {
+  id: number;
+  image: string;
+};
+
+type Variation = {
+  id: number;
+  title: string;
+  price: number;
+  sku: string;
+};
+
+type ProductProps = {
+  item: {
+    id: number;
+    title: string;
+    selling_price: number;
+    images: ProductImage[];
+    variations: Variation[];
+    vat?: number;
+    discount?: number;
+    has_variation?: boolean;
+  }
 }
+type CartItem = {
+  id: number;
+  name: string;
+  price: number;
+  quantity: number;
+  vat: number;
+  discount: number;
+  variation: string;
+  image: string;
+};
 
 function Modal1({ item }: ProductProps) {
    const [count, setCount] = useState(1)
@@ -36,14 +63,28 @@ function Modal1({ item }: ProductProps) {
    const [open, setOpen] = React.useState(false);
    const [disabled, setDisabled] = useState(false)
    const dispatch = useDispatch()
-   let cartItemSend = useRef({
-      id: item?.title,
-      name: item?.title,
-      price: item?.selling_price,
-      quantity: 1,
-      vat: 0,
-      discount: 0
+  let cartItemSend = React.useRef<CartItem>({
+     id: item?.variations[0]?.id,
+     name: item?.variations[0]?.title,
+     price: item?.variations[0]?.price,
+     variation: item?.variations[0]?.sku,
+     quantity: 1,
+     vat: item?.vat ?? 0,
+     discount: item?.discount ?? 0,
+     image: item?.images[0] ? item?.images[0]?.image : 'https://i.ibb.co/YFJ7gB5R/pexels-dhanno-25184994.jpg'
    })
+   React.useEffect(() => {
+     cartItemSend.current = {
+       id: item?.variations[0]?.id,
+       name: item?.variations[0]?.title,
+       price: item?.variations[0]?.price,
+       variation: item?.variations[0]?.sku,
+       quantity: 1,
+       vat: item?.vat ?? 0,
+       discount: item?.discount ?? 0,
+       image: item?.images[0] ? item?.images[0]?.image : 'https://i.ibb.co/YFJ7gB5R/pexels-dhanno-25184994.jpg'
+     }
+   }, [item])
    return (
       <div>
          <Dialog open={open} onOpenChange={setOpen}>

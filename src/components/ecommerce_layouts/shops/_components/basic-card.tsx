@@ -18,12 +18,29 @@ type ItemIdProps = {
   id: number;
 };
 
-type ProductProps ={
+type ProductImage = {
+  id: number;
+  image: string;
+};
+
+type Variation = {
+  id: number;
+  title: string;
+  price: number;
+  sku: string;
+};
+
+type ProductProps = {
   item: {
-      id: number;
-      title: string;
-      selling_price: number;
-   }
+    id: number;
+    title: string;
+    selling_price: number;
+    images: ProductImage[];
+    variations: Variation[];
+    vat?: number;
+    discount?: number;
+    has_variation?: boolean;
+  }
 }
 
 function BasicCard({ item }: ProductProps): JSX.Element {
@@ -34,9 +51,9 @@ function BasicCard({ item }: ProductProps): JSX.Element {
       // key={item.id}
       className='relative product_card hover:shadow-2xl'
       >
-         <CardImage3 item={item}/>
+         <CardImage3 item={{ ...item, id: item.id }}/>
          {/* <Magnify item={item} /> */}
-         <Animated item={item} />
+         <Animated item={{ ...item, id: item.id }} />
       </Link>
    )
 }

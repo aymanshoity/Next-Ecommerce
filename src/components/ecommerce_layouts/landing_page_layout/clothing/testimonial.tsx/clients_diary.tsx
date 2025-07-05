@@ -58,14 +58,14 @@ const slides = [
 ];
 
 
-const groupSlides = (slides, itemsPerGroup = 2) => {
+const groupSlides = (slides:any, itemsPerGroup = 2) => {
    const grouped = [];
    for (let i = 0; i < slides.length; i += itemsPerGroup) {
       grouped.push(slides.slice(i, i + itemsPerGroup));
    }
    return grouped;
 };
-const groupSlidesMobile = (slides, itemsPerGroup = 1) => {
+const groupSlidesMobile = (slides:any, itemsPerGroup = 1) => {
    const grouped = [];
    for (let i = 0; i < slides.length; i += itemsPerGroup) {
       grouped.push(slides.slice(i, i + itemsPerGroup));
@@ -104,7 +104,7 @@ export const ClientsDiary: React.FC = () => {
                         className={`absolute inset-0 transition-opacity duration-1000 hidden xl:flex  xl:flex-row gap-5 px-5
                   ${index === currentIndex ? "opacity-100" : "opacity-0"}`}
                      >
-                        {group.map((slide) => (
+                        {group.map((slide:any) => (
                            <div key={slide.id} className="w-full lg:w-1/2 h-full p-5  rounded bg-white">
 
                               <div className="flex  flex-row items-center  mb-3">

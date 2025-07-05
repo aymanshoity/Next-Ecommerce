@@ -2,7 +2,7 @@
 import * as React from "react"
 import { Button } from "@/components/ui/button";
 import { Rating } from "@smastrom/react-rating";
-import { Facebook, Heart, Instagram, Loader2, Minus, Plus, Share2, Twitter} from "lucide-react";
+import { Facebook, Heart, Instagram, Loader2, Minus, Plus, Share2, Twitter } from "lucide-react";
 import '@smastrom/react-rating/style.css'
 import { useState } from "react";
 import { toast } from "sonner"
@@ -32,7 +32,7 @@ interface ProductProps {
       brand_id: number | null;
       category: Category;
       category_id: number;
-      images: string[]; // or a more specific type if images are objects
+      images: any[]; // or a more specific type if images are objects
       purchase_price: number;
       selling_price: number;
       discount: number;
@@ -41,30 +41,44 @@ interface ProductProps {
       variations: any[]; // replace 'any' with a specific type if you know it
    };
 }
+type CartItem = {
+   id: number;
+   name: string;
+   price: number;
+   quantity: number;
+   vat: number;
+   discount: number;
+   variation: string;
+   image: string;
+};
 
 
 function ProductDescription_ButtonSelect({ product }: ProductProps) {
-    const [count, setCount] = useState(1)
+   const [count, setCount] = useState(1)
    const [content, setContent] = useState<React.ReactNode>('Add to Cart')
    const [disabled, setDisabled] = useState(false)
    const [hovered, setHovered] = useState(false)
    const dispatch = useDispatch()
-   let cartItemSend = React.useRef({
-      id: product?.title,
+   let cartItemSend = React.useRef<CartItem>({
+      id: product?.id,
       name: product?.title,
       price: product?.selling_price,
       quantity: 1,
       vat: 0,
-      discount: 0
+      discount: 0,
+      variation: product?.variations[0]?.sku,
+      image: product?.images[0] ? product?.images[0]?.image : 'https://i.ibb.co/YFJ7gB5R/pexels-dhanno-25184994.jpg'
    })
    React.useEffect(() => {
       cartItemSend.current = {
-         id: product?.title,
+         id: product?.id,
          name: product?.title,
          price: product?.selling_price,
+         variation: product?.variations[0]?.sku, // Add default or selected variation here
          quantity: 1,
          vat: 0,
-         discount: 0
+         discount: 0,
+         image: product?.images[0] ? product?.images[0]?.image : 'https://i.ibb.co/YFJ7gB5R/pexels-dhanno-25184994.jpg'
       }
    }, [product])
    return (
@@ -101,7 +115,7 @@ function ProductDescription_ButtonSelect({ product }: ProductProps) {
                </Button>
             </div>
             <Button className="cursor-pointer"
-             disabled={disabled}
+               disabled={disabled}
                onClick={() => {
                   setDisabled(true);
                   setContent(
@@ -133,7 +147,7 @@ function ProductDescription_ButtonSelect({ product }: ProductProps) {
                <a href="https://twitter.com/intent/tweet?url=https://yourwebsite.com&text=Check%20this%20out!" target="_blank">
                   <Twitter className="text-xs rounded-full p-1 size-8 hover:bg-black hover:text-white" />
                </a>
-         
+
                <a href="https://www.instagram.com/ayman_shoity/" target="_blank">
                   <Instagram className="text-xs rounded-full p-1 size-8 hover:bg-black hover:text-white" />
                </a>

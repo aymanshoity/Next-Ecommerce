@@ -17,11 +17,12 @@ import { Button } from '@/components/ui/button';
 import { usePathname } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import { get_single_invoice } from "@/actions/productActions/invoiceAction";
-type FixedUseReactToPrintOptions = {
-  contentRef: HTMLDivElement | null;
-  documentTitle?: string;
-  removeAfterPrint?: boolean;
-};
+// type FixedUseReactToPrintOptions = {
+//   contentRef: HTMLDivElement | null;
+//   documentTitle?: string;
+//   removeAfterPrint?: boolean;
+// };
+
 // Printable component with forwardRef
 const InvoiceContent = forwardRef<HTMLDivElement, React.HTMLProps<HTMLDivElement>>((props, ref) => {
   const cart = useSelector((state: RootState) => state.cart.cart);
@@ -33,20 +34,32 @@ const InvoiceContent = forwardRef<HTMLDivElement, React.HTMLProps<HTMLDivElement
        queryFn: get_single_invoice,
       //  enabled: !isNaN(id),
    });
+   const date = new Date(singleInvoice?.createdAt);
+   const options = {
+  weekday: 'long',
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  hour: 'numeric',
+  minute: 'numeric',
+  hour12: true,
+  timeZone: 'Asia/Dhaka', // for GMT+6
+};
   // Extract invoice number from URL or use a default
   return (
     <div ref={ref} className=" bg-white min-h-[1024px] p-10 border">
       <h1 className='text-3xl font-semibold mb-5'>Order Invoice</h1>
       <Separator />
-      <div className='flex flex-row justify-between items-start  my-10'>
-        <div className='flex flex-col items-start gap-1 '>
-          <h1 className='text-lg font-semibold'>INVOICE NO: #123456789</h1>
-          <span className='flex gap-2'><span>DATE:</span><span className='font-semibold'>2023-10-01</span></span>
+      <div className='flex flex-row justify-between items-center gap-5 my-10'>
+        <div className='flex flex-col items-start gap-1 w-[300px] '>
+          <h1 className='text-lg font-semibold'>INVOICE NO: {singleInvoice?.invoice_number}</h1>
+          <span className='flex gap-2'><span>DATE:</span><span className='font-semibold'>{date.toLocaleString('en-US')}</span></span>
           <span className='flex gap-2'><span>SHOWROOM CONTACT:</span><span className='font-semibold'>01973406153</span></span>
-          <span className='flex gap-2'><span>CUSTOMER CONTACT:</span><span className='font-semibold'>01973406153</span></span>
         </div>
-        <div className="">
-          <h1 className='text-lg font-semibold '>INVOICE STATUS: <span className="text-red-600">PENDING</span></h1>
+        <div className='w-[300px]'>
+          <h1 className='text-lg font-semibold '>INVOICE STATUS: <span className="text-red-600">{singleInvoice?.status.toUpperCase()}</span></h1>
+        <span className='flex gap-2'><span>PAYMENT METHOD:</span><span className='font-semibold'>{singleInvoice?.payment_method}</span></span>
+        <span className='flex gap-2'><span>DELIVERY METHOD:</span><span className='font-semibold'>{singleInvoice?.delivery_method}</span></span>
         </div>
       </div>
 
@@ -55,17 +68,17 @@ const InvoiceContent = forwardRef<HTMLDivElement, React.HTMLProps<HTMLDivElement
       <div className='flex flex-row justify-between items-center gap-5 my-10'>
         <div className='w-[300px]'>
           <h1 className='text-lg font-semibold'>Billing Address</h1>
-          <p>Syeda Umme Ayman</p>
-          <p>H# 223/A ,R#4, Mohammadia Housing Society,Mohammadpur ,Dhaka-1207</p>
-          <p>Bangladesh</p>
-          <p>01973507252</p>
+          <p>{singleInvoice?.customer?.name}</p>
+          <p>{singleInvoice?.customer?.address} ,{singleInvoice?.customer?.city} ,{singleInvoice?.customer?.state}</p>
+          <p>{singleInvoice?.customer?.country}</p>
+          <p>{singleInvoice?.customer?.phone}</p>
         </div>
         <div className='w-[300px]'>
           <h1 className='text-lg font-semibold'>Shipping Address</h1>
-          <p>Syeda Umme Ayman</p>
-          <p>H# 223/A ,R#4, Mohammadia Housing Society,Mohammadpur ,Dhaka-1207</p>
-          <p>Bangladesh</p>
-          <p>01973507252</p>
+          <p>{singleInvoice?.customer?.name}</p>
+          <p>{singleInvoice?.customer?.address} ,{singleInvoice?.customer?.city} ,{singleInvoice?.customer?.state}</p>
+          <p>{singleInvoice?.customer?.country}</p>
+          <p>{singleInvoice?.customer?.phone}</p>
         </div>
       </div>
 
@@ -77,17 +90,17 @@ const InvoiceContent = forwardRef<HTMLDivElement, React.HTMLProps<HTMLDivElement
           <TableHeader className='border-0'>
             <TableRow className='font-semibold text-black'>
               <TableHead>Item</TableHead>
-              <TableHead className="text-right">Variation</TableHead>
+              {/* <TableHead className="text-right">Variation</TableHead> */}
               <TableHead className="text-right">Price</TableHead>
               <TableHead className="text-right">Quantity</TableHead>
               <TableHead className="text-right">Amount</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
-            {cart.map((invoice, idx) => (
-              <TableRow key={idx}>
-                <TableCell>{invoice.name}</TableCell>
-                <TableCell className="text-right">{invoice.variation}</TableCell>
+            {singleInvoice?.invoice_items?.map((invoice:any, idx:number) => (
+              <TableRow key={invoice?.product_variation_id}>
+                <TableCell>{invoice.product_variation_name}</TableCell>
+                {/* <TableCell className="text-right">{invoice.variation}</TableCell> */}
                 <TableCell className="text-right">{invoice.price}</TableCell>
                 <TableCell className="text-right">
                   {invoice.quantity}
@@ -102,17 +115,17 @@ const InvoiceContent = forwardRef<HTMLDivElement, React.HTMLProps<HTMLDivElement
       {/* Totals */}
       <div className='flex justify-end'>
         <div className='w-1/3  flex flex-col text-sm py-10 gap-3'>
-          <div className='flex justify-between'><h1>SubTotal</h1><h1>{calculationResult?.totalPrice} BDT</h1></div>
+          <div className='flex justify-between'><h1>SubTotal</h1><h1>{singleInvoice?.payment} BDT</h1></div>
           <hr />
-          <div className='flex justify-between'><h1>Vat Included</h1><h1>{calculationResult?.single_product_totalVat} BDT</h1></div>
+          <div className='flex justify-between'><h1>Vat Included</h1><h1>{singleInvoice?.payment} BDT</h1></div>
           <hr />
-          <div className='flex justify-between'><h1>Discounted Amount</h1><h1>{calculationResult?.single_product_totalDiscount} BDT</h1></div>
+          <div className='flex justify-between'><h1>Discounted Amount</h1><h1>{singleInvoice?.discount} BDT</h1></div>
           <hr />
-          <div className='flex justify-between font-bold'><h1>Total Amount</h1><h1>{calculationResult?.product_sum_without_delivery_charge} BDT</h1></div>
+          <div className='flex justify-between font-bold'><h1>Total Amount</h1><h1>{singleInvoice?.bill} BDT</h1></div>
           <hr />
-          <div className='flex justify-between font-bold'><h1>Received</h1><h1>{calculationResult?.product_sum_without_delivery_charge} BDT</h1></div>
+          <div className='flex justify-between font-bold'><h1>Received</h1><h1>{singleInvoice?.payment} BDT</h1></div>
           <hr />
-          <div className='flex justify-between font-bold'><h1>Due</h1><h1>0 BDT</h1></div>
+          <div className='flex justify-between font-bold'><h1>Due</h1><h1>{singleInvoice?.due} BDT</h1></div>
         </div>
       </div>
 
@@ -143,9 +156,7 @@ function Invoice() {
   const handlePrint = useReactToPrint({
     contentRef: invoiceRef,
     documentTitle: 'Invoice',
-    removeAfterPrint: true,
-   
-  } as FixedUseReactToPrintOptions);
+  } );
 
 
   return (

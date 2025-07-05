@@ -110,7 +110,7 @@ function CartCheckout() {
    const [selectedShippingCountryId, setSelectedShippingCountryId] = useState<string | number | null>(null);
    const [selectedState, setSelectedState] = useState<(State & { cities?: City[] }) | null>(null);
    const [selectedShippingState, setSelectedShippingState] = useState<(State & { cities?: City[] }) | null>(null);
-   console.log(selectedState)
+   // console.log(selectedState)
    const dispatch=useDispatch()
    // ✅ Derived state
    const selectedCountryObj = countryList.find(
@@ -164,7 +164,7 @@ function CartCheckout() {
 
    const onSubmit = (data: BillingData) => {
 
-      console.log("Form Data:", data);
+      // console.log("Form Data:", data);
       const generatedInvoice = {
          invoice_number: invoiceNumber,
          bill: calculationResult?.product_sum_without_delivery_charge ?? 0,
@@ -417,7 +417,7 @@ function CartCheckout() {
                                     <Select
                                        onValueChange={(value) => {
                                           const selected = JSON.parse(value);
-                                          console.log("Selected Country Name:", selected.name);
+                                          // console.log("Selected Country Name:", selected.name);
                                           field.onChange(selected.name);
                                        }}
                                     >
@@ -506,7 +506,7 @@ function CartCheckout() {
                                     <Select
                                        onValueChange={(value) => {
                                           const selected = JSON.parse(value);
-                                          console.log('Selected Country:', selected);
+                                          // console.log('Selected Country:', selected);
                                           setSelectedShippingCountryId(selected.id);
                                           field.onChange(selected.name);
                                        }}
@@ -540,7 +540,7 @@ function CartCheckout() {
                                     <Select
                                        onValueChange={(value) => {
                                           const selected = JSON.parse(value);
-                                          console.log("Selected State", selected);
+                                          // console.log("Selected State", selected);
                                           setSelectedShippingState(selected?.state);
                                           field.onChange(selected?.state.name);
                                        }}
@@ -575,7 +575,7 @@ function CartCheckout() {
                                     <Select
                                        onValueChange={(value) => {
                                           const selected = JSON.parse(value);
-                                          console.log("Selected Country Name:", selected.name);
+                                          // console.log("Selected Country Name:", selected.name);
                                           field.onChange(selected.name);
 
                                        }}

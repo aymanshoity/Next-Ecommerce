@@ -14,36 +14,68 @@ type ProductImage = {
   image: string;
 };
 
+type Variation = {
+  id: number;
+  title: string;
+  price: number;
+  sku: string;
+};
+
 type ProductProps = {
   item: {
     id: number;
     title: string;
     selling_price: number;
     images: ProductImage[];
+    variations: Variation[];
+    vat?: number;
+    discount?: number;
+    has_variation?: boolean;
   }
 }
-
+type CartItem = {
+  id: number;
+  name: string;
+  price: number;
+  quantity: number;
+  vat: number;
+  discount: number;
+  variation: string;
+  image: string;
+};
 function AnimatedSlider({ item }: ProductProps) {
   const wishBucket = useSelector((state: RootState) => state.wishList.wishBucket);
   const shoppingCart = useSelector((state: RootState) => state.cart.cart);
   const dispatch = useDispatch()
-  const cartItemSend = {
+  let cartItemSend = React.useRef<CartItem>({
     id: item?.variations[0]?.id,
     name: item?.variations[0]?.title,
     price: item?.variations[0]?.price,
     variation: item?.variations[0]?.sku,
     quantity: 1,
-    vat: item?.vat,
-    discount: item?.discount,
+    vat: item?.vat ?? 0,
+    discount: item?.discount ?? 0,
     image: item?.images[0] ? item?.images[0]?.image : 'https://i.ibb.co/YFJ7gB5R/pexels-dhanno-25184994.jpg'
-  }
-    const wishListItemSend = {
+  })
+  React.useEffect(() => {
+    cartItemSend.current = {
+      id: item?.variations[0]?.id,
+      name: item?.variations[0]?.title,
+      price: item?.variations[0]?.price,
+      variation: item?.variations[0]?.sku,
+      quantity: 1,
+      vat: item?.vat ?? 0,
+      discount: item?.discount ?? 0,
+      image: item?.images[0] ? item?.images[0]?.image : 'https://i.ibb.co/YFJ7gB5R/pexels-dhanno-25184994.jpg'
+    }
+  }, [item])
+  const wishListItemSend = {
     id: item?.id,
     name: item?.title,
     price: item?.selling_price,
     quantity: 1,
-    vat: item?.vat,
-    discount: item?.discount,
+     vat: item?.vat ?? 0,
+    discount: item?.discount ?? 0,
     image: item?.images[0] ? item?.images[0]?.image : 'https://i.ibb.co/YFJ7gB5R/pexels-dhanno-25184994.jpg'
   }
   return (
@@ -61,7 +93,7 @@ function AnimatedSlider({ item }: ProductProps) {
               if (isExists) {
                 return toast("Already added to Cart", { description: `${item.title} Look at the Cart..It is already added`, })
               }
-              dispatch(addToCart(cartItemSend))
+              dispatch(addToCart(cartItemSend.current))
               return toast("New In to Cart", { description: `${item.title} Added to the Cart`, })
             }
             } className='cursor-pointer my-2 text-sm font-semibold'

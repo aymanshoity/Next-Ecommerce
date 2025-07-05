@@ -33,7 +33,7 @@ export const TilesProductPage = () => {
          </div>
          <RelatedProduct id={Number(id)}/>
 
-         <FloatingCart product={singleProduct}/>
+         {/* <FloatingCart product={singleProduct}/> */}
       </div>
    )
 };

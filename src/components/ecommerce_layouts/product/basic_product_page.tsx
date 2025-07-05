@@ -29,7 +29,7 @@ export const BasicProductPage = () => {
             {/* <ProductTabs /> */}
             <RelatedProduct id={Number(id)}/>
 
-            <FloatingCart product={singleProduct}/>
+            {/* <FloatingCart product={singleProduct}/> */}
          </div>
 
       </div>
