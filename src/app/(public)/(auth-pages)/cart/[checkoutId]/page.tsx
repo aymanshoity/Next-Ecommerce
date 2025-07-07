@@ -320,13 +320,13 @@ function CartCheckout() {
                      {/* Billing Info */}
                      <div>
                         <h1 className='font-semibold text-lg'>BILLING INFORMATION</h1>
-                        <div className='grid lg:grid-cols-3 grid-cols-1 gap-5 mt-5'>
+                        <div className='grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-5 mt-5'>
 
                            <FormField
                               control={form.control}
                               name="billingAddress"
                               render={({ field }) => (
-                                 <FormItem className="col-span-3">
+                                 <FormItem className="md:col-span-3">
                                     <FormLabel>Address Line</FormLabel>
                                     <FormControl>
                                        <Input placeholder="Enter your address" {...field} />
@@ -335,8 +335,6 @@ function CartCheckout() {
                                  </FormItem>
                               )}
                            />
-
-
 
                            <FormField
                               control={form.control}
@@ -479,13 +477,13 @@ function CartCheckout() {
                      {/* Shipping Info */}
                      <div>
                         <h1 className='font-semibold text-lg'>SHIPPING INFORMATION</h1>
-                        <div className='grid lg:grid-cols-3 grid-cols-1 gap-5 mt-5'>
+                        <div className='grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-5 mt-5'>
 
                            <FormField
                               control={form.control}
                               name="shippingAddress"
                               render={({ field }) => (
-                                 <FormItem className="col-span-3">
+                                 <FormItem className="md:col-span-3">
                                     <FormLabel>Address Line</FormLabel>
                                     <FormControl>
                                        <Input placeholder="Shipping Address" {...field} />

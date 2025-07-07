@@ -18,7 +18,7 @@ function Reviews() {
    return (
       <Sheet>
          <SheetTrigger asChild>
-            <p className='cursor-pointer'>reviews</p>
+            <p className='cursor-pointer px-3 py-1 bg-[#eeeeee] w-fit rounded-full shadow-sm'>Reviews</p>
          </SheetTrigger>
          <SheetContent>
             <SheetHeader>

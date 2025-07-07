@@ -80,8 +80,8 @@ function AuthBar() {
    const auth = () => {
       return user ? (
          <div className="flex items-center gap-3">
-            <DropdownMenu>
-               <DropdownMenuTrigger className="bg-white hover:bg-[#eeeeee] rounded-full p-0.5" asChild>
+            <DropdownMenu >
+               <DropdownMenuTrigger className="hidden lg:flex bg-white hover:bg-[#eeeeee] rounded-full p-0.5" asChild>
                   <UserRound className="size-6  cursor-pointer rounded-full" />
 
                </DropdownMenuTrigger>

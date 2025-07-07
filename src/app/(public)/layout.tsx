@@ -99,6 +99,34 @@ const navMenu = [
     children: [],
   },
 ];
+const bottomNavMenu = [
+  {
+    title: "Home",
+    path: "/",
+    icon: 'House',
+    menuType: "none",
+  },
+  {
+    title: "Shop",
+    path: "/shop",
+    icon: 'Store',
+    menuType: "none",
+  },
+  
+ 
+  {
+    title: "Cart",
+    path: "/cart",
+    icon: 'ShoppingCart',
+    menuType: "none",
+  },
+  {
+    title: "Profile",
+    path: "/customer_dashboard",
+    icon: 'User',
+    menuType: "none",
+  },
+];
 const navSideBarElectronicsMenu = [
     {
         "id": 100,
@@ -419,7 +447,7 @@ function PublicLayout({ children }: { children: ReactNode }) {
                 <Toaster />
               </div>
               {!noNavbar && <FooterComponent footerData={footerData} />}
-              <BottomBar navMenu={navMenu} />
+              <BottomBar navMenu={bottomNavMenu} />
             </div>
           </PersistGate>
         ) } 

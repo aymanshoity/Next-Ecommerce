@@ -5,19 +5,31 @@ import { usePathname } from 'next/navigation'
 import { title } from 'process'
 import React from 'react'
 import DashMenu from './_components/DashMenu'
-
+import * as lucideIcons from 'lucide-react';
 
 function CustomerDashboardLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
+  
   const navItems = [
-    { title: 'Profile', path: '/customer_dashboard/profile' },
-    { title: 'Address', path: '/customer_dashboard/address' },
-    { title: 'Order History', path: '/customer_dashboard/order_history' },
-    { title: 'Return Policy', path: '/customer_dashboard/return_policy' },
-    { title: 'Terms & Conditions', path: '/customer_dashboard/terms&condition' },
-  ]
+    { title: 'Profile', path: '/customer_dashboard/profile' ,icon:'UserRoundPen'},
+    { title: 'Address', path: '/customer_dashboard/address' ,icon:'MapPinHouse'},
+    { title: 'Order History', path: '/customer_dashboard/order_history' ,icon:'NotebookPen' },
+    { title: 'Return Policy', path: '/customer_dashboard/return_policy' ,icon:'RotateCcw'},
+    { title: 'Terms & Conditions', path: '/customer_dashboard/terms&condition' ,icon:'ClipboardCheck'},
+  ];
+   const iconMap = navItems.reduce((acc, item) => {
+      const Icon = lucideIcons[item.icon as keyof typeof lucideIcons];
+      // Only add if Icon is a valid React component (function or object with $$typeof)
+      if (
+        typeof Icon === 'function' ||
+        (typeof Icon === 'object' && Icon !== null && '$$typeof' in Icon)
+      ) {
+        acc[item.icon] = Icon as React.ElementType;
+      }
+      return acc;
+    }, {} as Record<string, React.ElementType>);
   return (
-    <div className="flex lg:flex-row flex-col  bg-stone-100 p-8">
+    <div className="flex lg:flex-row flex-col-reverse gap-5  bg-stone-100 p-8">
       {/* Sidebar */}
       <div className="h-screen w-64  text-black p-6 hidden lg:block">
         {/* Logo or Title */}
@@ -25,27 +37,41 @@ function CustomerDashboardLayout({ children }: { children: React.ReactNode }) {
 
         {/* Menu Items */}
         <ul className="space-y-4">
-        {navItems.map((item) => (
-        <li
-          key={item.path}
-          className={`p-2 rounded-md cursor-pointer ${
-            pathname === item.path
-              ? 'bg-stone-200 font-semibold'
-              : 'hover:underline'
-          }`}
-        >
-          <Link href={item.path}>{item.title}</Link>
-        </li>
-      ))}
+          {navItems.map((item) => (
+            <li
+              key={item.path}
+              className={`p-2 rounded-md cursor-pointer ${pathname === item.path
+                  ? 'bg-stone-200 font-semibold'
+                  : 'hover:underline'
+                }`}
+            >
+              <Link href={item.path}>{item.title}</Link>
+            </li>
+          ))}
         </ul>
 
       </div>
-      
+      <div className='lg:hidden rounded-md w-full grid grid-cols-3 gap-5 bg-white p-4 shadow-md mb-4'>
+        {navItems.map((item) => {
+          const Icon = iconMap[item?.icon];
+          return(
+          <div
+            key={item.path}
+            className={`p-2 rounded-md cursor-pointer border shadow-md  ${pathname === item.path
+                ? 'bg-stone-200 font-semibold'
+                : 'hover:underline'
+              }`}
+          >
+            <Link href={item.path} className='flex flex-col items-center'> {Icon && <Icon className={``} size={20} />} <h1 className='text-center text-sm'>{item.title}</h1></Link>
+          </div>
+)})}
+      </div>
+
       {/* Main Content */}
-      <div className="flex-1 p-8 bg-white min-h-[400px]">
+      <div className="flex-1 p-8 bg-white lg:min-h-[400px]">
         {children}
       </div>
-      <DashMenu navMenu={navItems}/>
+      <DashMenu navMenu={navItems} />
     </div>
   )
 }

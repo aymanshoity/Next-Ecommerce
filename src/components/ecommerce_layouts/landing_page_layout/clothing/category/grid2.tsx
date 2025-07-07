@@ -3,6 +3,8 @@ import { Separator } from '@/components/ui/separator'
 import Image from 'next/image'
 import Link from 'next/link'
 import React from 'react'
+import VerticalGallery2 from './mobile_category'
+import HorizontalGallery from './mobile_category2'
 
 type Props = {}
 
@@ -22,9 +24,9 @@ function ProductCollections({ }: Props) {
 
    return (
       <div className='container'>
-         <h1 className='my-5 text-2xl md:text-left text-center font-semibold'>Top Collection</h1>
+         <h1 className=' my-5 text-2xl md:text-left text-center font-semibold'>Top Collection</h1>
          <Separator className="my-4 bg-black" />
-         <div className='grid xl:grid-cols-5  md:grid-cols-3  grid-cols-1 gap-5'>
+         <div className='hidden lg:grid xl:grid-cols-5  lg:grid-cols-3  gap-5'>
             {category?.map((item, idx) => (
                <Link href={`/shop/${item.category_id}`} key={idx} className=' relative product_card hover:shadow-2xl'>
                   <Image style={{width:'100%'}}
@@ -42,6 +44,8 @@ function ProductCollections({ }: Props) {
 
             ))}
          </div>
+         <VerticalGallery2/>
+         <HorizontalGallery/>
       </div>
    )
 }

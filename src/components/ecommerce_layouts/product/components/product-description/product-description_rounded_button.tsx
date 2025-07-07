@@ -137,9 +137,9 @@ function ProductDescription_RoundedButton({
                
          </div>
 
-         <p className='mb-1 text-xs '>SKU:</p>
+         {/* <p className='mb-1 text-xs '>SKU:</p>
          <p className='mb-1 text-xs '>Category:</p>
-         <p className='mb-5 text-xs '>Tag:</p>
+         <p className='mb-5 text-xs '>Tag:</p> */}
          {/* <div className="flex xl:justify-between gap-5 text-sm my-5 items-center ">
             <span className="flex gap-3 cursor-pointer" onClick={() => {
                dispatch(addToWishBucket(cartItemSend.current))
@@ -167,7 +167,7 @@ function ProductDescription_RoundedButton({
 
                </span> : <span className="flex gap-3 items-center"><Share2 className="text-xs size-7" /> <h1 >Share</h1></span>}
             </span></div> */}
-         <div className="flex xl:justify-between gap-5 text-sm items-center my-5">
+         <div className="flex flex-col  gap-5 text-sm  my-5">
             <Description />
             <AdditionalInfo />
             <Reviews />

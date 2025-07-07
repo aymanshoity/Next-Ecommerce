@@ -35,58 +35,49 @@ const InvoiceContent = forwardRef<HTMLDivElement, React.HTMLProps<HTMLDivElement
       //  enabled: !isNaN(id),
    });
    const date = new Date(singleInvoice?.createdAt);
-   const options = {
-  weekday: 'long',
-  year: 'numeric',
-  month: 'long',
-  day: 'numeric',
-  hour: 'numeric',
-  minute: 'numeric',
-  hour12: true,
-  timeZone: 'Asia/Dhaka', // for GMT+6
-};
+
   // Extract invoice number from URL or use a default
   return (
     <div ref={ref} className=" bg-white min-h-[1024px] p-10 border">
       <h1 className='text-3xl font-semibold mb-5'>Order Invoice</h1>
       <Separator />
-      <div className='flex flex-row justify-between items-center gap-5 my-10'>
-        <div className='flex flex-col items-start gap-1 w-[300px] '>
-          <h1 className='text-lg font-semibold'>INVOICE NO: {singleInvoice?.invoice_number}</h1>
-          <span className='flex gap-2'><span>DATE:</span><span className='font-semibold'>{date.toLocaleString('en-US')}</span></span>
-          <span className='flex gap-2'><span>SHOWROOM CONTACT:</span><span className='font-semibold'>01973406153</span></span>
+      <div className='flex md:flex-row flex-col md:justify-between md:items-center gap-5 my-10'>
+        <div className='lg:w-[300px] w-[250px] '>
+          <h1 className='invoice_title font-semibold'>INVOICE NO: {singleInvoice?.invoice_number}</h1>
+          <span className='flex invoice_text gap-2'><span>DATE:</span><span className='font-semibold'>{date.toLocaleString('en-US')}</span></span>
+          <span className='flex invoice_text gap-2'><span>SHOWROOM CONTACT:</span><span className='font-semibold'>01973406153</span></span>
         </div>
-        <div className='w-[300px]'>
-          <h1 className='text-lg font-semibold '>INVOICE STATUS: <span className="text-red-600">{singleInvoice?.status.toUpperCase()}</span></h1>
-        <span className='flex gap-2'><span>PAYMENT METHOD:</span><span className='font-semibold'>{singleInvoice?.payment_method}</span></span>
-        <span className='flex gap-2'><span>DELIVERY METHOD:</span><span className='font-semibold'>{singleInvoice?.delivery_method}</span></span>
+        <div className='lg:w-[300px] w-[250px] '>
+          <h1 className='invoice_title font-semibold '>INVOICE STATUS: <span className="text-red-600">{singleInvoice?.status.toUpperCase()}</span></h1>
+        <span className='flex invoice_text gap-2'><span>PAYMENT METHOD:</span><span className='font-semibold'>{singleInvoice?.payment_method}</span></span>
+        <span className='flex invoice_text gap-2'><span>DELIVERY METHOD:</span><span className='font-semibold'>{singleInvoice?.delivery_method}</span></span>
         </div>
       </div>
 
 
       {/* Billing and Shipping Address */}
-      <div className='flex flex-row justify-between items-center gap-5 my-10'>
-        <div className='w-[300px]'>
-          <h1 className='text-lg font-semibold'>Billing Address</h1>
-          <p>{singleInvoice?.customer?.name}</p>
-          <p>{singleInvoice?.customer?.address} ,{singleInvoice?.customer?.city} ,{singleInvoice?.customer?.state}</p>
-          <p>{singleInvoice?.customer?.country}</p>
-          <p>{singleInvoice?.customer?.phone}</p>
+      <div className='flex  md:flex-row flex-col md:justify-between md:items-center gap-5 my-10 '>
+        <div className='lg:w-[300px] w-[250px]'>
+          <h1 className='invoice_title font-semibold'>Billing Address</h1>
+          <p className="invoice_text">{singleInvoice?.customer?.name}</p>
+          <p className="invoice_text">{singleInvoice?.customer?.address} ,{singleInvoice?.customer?.city} ,{singleInvoice?.customer?.state}</p>
+          <p className="invoice_text">{singleInvoice?.customer?.country}</p>
+          <p className="invoice_text">{singleInvoice?.customer?.phone}</p>
         </div>
-        <div className='w-[300px]'>
-          <h1 className='text-lg font-semibold'>Shipping Address</h1>
-          <p>{singleInvoice?.customer?.name}</p>
-          <p>{singleInvoice?.customer?.address} ,{singleInvoice?.customer?.city} ,{singleInvoice?.customer?.state}</p>
-          <p>{singleInvoice?.customer?.country}</p>
-          <p>{singleInvoice?.customer?.phone}</p>
+        <div className='lg:w-[300px] w-[250px] '>
+          <h1 className='invoice_title font-semibold'>Shipping Address</h1>
+          <p className="invoice_text">{singleInvoice?.customer?.name}</p>
+          <p className="invoice_text">{singleInvoice?.customer?.address} ,{singleInvoice?.customer?.city} ,{singleInvoice?.customer?.state}</p>
+          <p className="invoice_text">{singleInvoice?.customer?.country}</p>
+          <p className="invoice_text">{singleInvoice?.customer?.phone}</p>
         </div>
       </div>
 
       <Separator />
 
       {/* Items Table */}
-      <div className='lg:w-full border-0  text-black'>
-        <Table className="text-md">
+      <div className='w-full border-0  text-black'>
+        <Table className="md:text-md invoice_text">
           <TableHeader className='border-0'>
             <TableRow className='font-semibold text-black'>
               <TableHead>Item</TableHead>
@@ -113,8 +104,8 @@ const InvoiceContent = forwardRef<HTMLDivElement, React.HTMLProps<HTMLDivElement
       </div>
 
       {/* Totals */}
-      <div className='flex justify-end'>
-        <div className='w-1/3  flex flex-col text-sm py-10 gap-3'>
+      <div className='md:flex md:justify-end'>
+        <div className='lg::w-1/3 md:w-1/2 w-full flex flex-col lg:text-sm invoice_text py-10 gap-3'>
           <div className='flex justify-between'><h1>SubTotal</h1><h1>{singleInvoice?.payment} BDT</h1></div>
           <hr />
           <div className='flex justify-between'><h1>Vat Included</h1><h1>{singleInvoice?.payment} BDT</h1></div>
@@ -131,9 +122,9 @@ const InvoiceContent = forwardRef<HTMLDivElement, React.HTMLProps<HTMLDivElement
 
       {/* Terms & Conditions */}
       <div className='my-10 flex flex-col py-10 gap-3'>
-        <h1 className='text-lg font-semibold'>Terms & Conditions</h1>
+        <h1 className='invoice_title font-semibold'>Terms & Conditions</h1>
         <Separator />
-        <ul className='list-inside list-disc pl-5'>
+        <ul className='list-inside list-disc pl-5 lg:text-md invoice_text'>
           <li>All sales are final.</li>
           <li>No returns or exchanges after purchase.</li>
           <li>Warranty claims must be made within 30 days of purchase.</li>
@@ -141,8 +132,8 @@ const InvoiceContent = forwardRef<HTMLDivElement, React.HTMLProps<HTMLDivElement
           <li>For any queries, contact us at</li>
         </ul>
         <Separator />
-        <p className='text-lg text-gray-700 font font-semibold'>Powered by:The ICT HUB</p>
-        <Link href={'https://theicthub.com'} className='text-gray-700 font-semibold'>Visit: https://theicthub.com</Link>
+        <p className='invoice_title text-gray-700 font font-semibold'>Powered by:The ICT HUB</p>
+        <Link href={'https://theicthub.com'} className='lg:text-md invoice_text text-gray-700 font-semibold'>Visit: https://theicthub.com</Link>
       </div>
     </div>
   );

@@ -127,6 +127,13 @@
     @apply bg-background text-foreground;
   }
 }
+
+.invoice_title{
+  @apply lg:text-lg text-sm
+}
+.invoice_text{
+  @apply lg:text-sm text-xs
+}
 .container{
   width: 90%;
   margin-inline: auto
