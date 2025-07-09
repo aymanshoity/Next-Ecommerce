@@ -3,12 +3,42 @@
 import Image from 'next/image'
 import React, { useState } from 'react'
 
-interface ProductItem {
-   image: string;
+interface ImageData {
+  id: number;
+  product_id: number;
+  attribute_variation_id: number;
+  image: string;
+  key: string;
+  is_cover: boolean;
 }
 
-interface ProductProps {
-   item: ProductItem;
+type ProductImage = {
+  id: number;
+  product_id: number;
+  attribute_variation_id: number;
+  image: string;
+  key: string;
+  is_cover: boolean;
+};
+
+type Variation = {
+  id: number;
+  title: string;
+  price: number;
+  sku: string;
+};
+
+type ProductProps = {
+  item: {
+    id: number;
+    title: string;
+    selling_price: number;
+    images: ProductImage[];
+    variations: Variation[];
+    vat?: number;
+    discount?: number;
+    has_variation?: boolean;
+  }
 }
 
 function CardImage5({ item }: ProductProps) {
@@ -18,7 +48,7 @@ function CardImage5({ item }: ProductProps) {
 
          <Image
             fill
-            loading="lazy" src={'/product_image/electronic.png'}
+            loading="lazy" src={item?.images[0]?.image}
             alt='image1'
             className='w-full aspect-[2/3] object-cover transition-transform duration-2000 ease-in-out transform hover:scale-110 hover:opacity-80'
          />

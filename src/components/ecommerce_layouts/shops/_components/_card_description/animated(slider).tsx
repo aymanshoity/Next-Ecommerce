@@ -74,7 +74,7 @@ function AnimatedSlider({ item }: ProductProps) {
     name: item?.title,
     price: item?.selling_price,
     quantity: 1,
-     vat: item?.vat ?? 0,
+    vat: item?.vat ?? 0,
     discount: item?.discount ?? 0,
     image: item?.images[0] ? item?.images[0]?.image : 'https://i.ibb.co/YFJ7gB5R/pexels-dhanno-25184994.jpg'
   }

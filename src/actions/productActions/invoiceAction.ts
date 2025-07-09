@@ -73,3 +73,13 @@ export const get_single_invoice = async ({ queryKey }: { queryKey: [string, { in
   }
 
 };
+
+export const get_user_invoices = async ({ queryKey }: { queryKey: [string, { page: number, pageSize: number, email: string, phone: string,  }] }) => {
+  const [, { page, pageSize, email,phone }] = queryKey;
+  const config = await getConfig();
+  const response = await Axios.get(process.env.NEXT_PUBLIC_BACKEND_API_URL + `invoice/all?page=${page}&pageSize=${pageSize}&customerEmail=${email}&Phone=${phone}`,config);
+  console.log(response)
+  if (response.status === 200) {
+    return response?.data?.data;
+  }
+};

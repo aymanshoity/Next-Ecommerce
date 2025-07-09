@@ -78,9 +78,9 @@ function Basic({ item }: ProductProps) {
   return (
      
 <div className='p-2 details bg-white'>
-      <span className=''>
-        <p className='my-2 text-xl font-semibold'>{item?.title}</p>
-        <p className=''>{item?.selling_price} $</p>
+      <span className='my-2'>
+        <Link href={`/product/${item.id}`}><p className='font-regular'>{item?.title}</p></Link>
+        <Link href={`/product/${item.id}`}> <p className='text-sm font-semibold mt-1'>{item?.selling_price} BDT</p></Link>
       </span>
       <Link href={`/shop/${item.id}`}>
       <span onClick={() => {

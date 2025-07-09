@@ -3,14 +3,6 @@ import { signOutAction } from "@/features/auth/actions/actions";
 import Link from "next/link";
 import { createClient } from "@/utils/supabase/client";
 import { Button } from "@/components/ui/button";
-import {
-   DropdownMenu,
-   DropdownMenuContent,
-   DropdownMenuGroup,
-   DropdownMenuItem,
-   DropdownMenuSeparator,
-   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
 import { Heart, ShoppingCart, UserRound } from "lucide-react";
 import userList from '../../../../../user.json'
 import { Cart, CartKey } from "@/utils/components/component-list";
@@ -33,17 +25,19 @@ function AuthBar() {
    const [loading, setLoading] = useState<boolean>(true)
    const wishBucket = useSelector((state: RootState) => state.wishList.wishBucket)
    const [mounted, setMounted] = useState(false)
-    const path=useParams()
+   const path = useParams()
 
    const lookUser = async () => {
       // const { data: { user }, } = await supabase.auth.getUser();
       // setUser(user)
       // dispatch(login(user?.email))
       // setMounted(!mounted)
-       
+
    }
    useEffect(() => {
       const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+         // console.log("Event:", _event); // 'SIGNED_OUT'
+         // console.log("Session:", session);
          const newUser = session?.user ?? null;
          setUser(newUser);
          if (newUser) {
@@ -55,23 +49,23 @@ function AuthBar() {
             setMounted(!mounted);
          }
       });
-         return () => listener.subscription.unsubscribe();
+      return () => listener.subscription.unsubscribe();
    }, [path]);
 
-    useEffect(() => {
-    // This gives you all cookies as a single string
-    const rawCookie = document.cookie;
-   //  console.log('All cookies:', rawCookie); // e.g. "sb-access-token=abc123; theme=dark"
+   useEffect(() => {
+      // This gives you all cookies as a single string
+      const rawCookie = document.cookie;
+      //  console.log('All cookies:', rawCookie); // e.g. "sb-access-token=abc123; theme=dark"
 
-    // Optional: extract specific cookie
-    const getCookie = (name: string) => {
-      const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
-      return match ? match[2] : null;
-    };
+      // Optional: extract specific cookie
+      const getCookie = (name: string) => {
+         const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+         return match ? match[2] : null;
+      };
 
-    const token = getCookie('sb-bujmlhvufkcsrmxhdhed-auth-token'); // or whatever your cookie is
-   //  console.log('Token:', token);
-  }, [user]);
+      const token = getCookie('sb-bujmlhvufkcsrmxhdhed-auth-token'); // or whatever your cookie is
+      //  console.log('Token:', token);
+   }, [user]);
    // lookUser()
    const handleLogout = () => {
       dispatch(logout())
@@ -80,30 +74,10 @@ function AuthBar() {
    const auth = () => {
       return user ? (
          <div className="flex items-center gap-3">
-            <DropdownMenu >
-               <DropdownMenuTrigger className="hidden lg:flex bg-white hover:bg-[#eeeeee] rounded-full p-0.5" asChild>
-                  <UserRound className="size-6  cursor-pointer rounded-full" />
+            <Link className="hidden lg:flex" href="/customer_dashboard/profile"><UserRound className="size-6  cursor-pointer rounded-full" />
+            </Link>
 
-               </DropdownMenuTrigger>
-               <DropdownMenuContent className="w-20">
 
-                  <DropdownMenuGroup>
-                     <DropdownMenuItem>
-                        <Button variant={"ghost"}>
-                           <Link href="/customer_dashboard/profile">Profile</Link>
-                        </Button>
-                     </DropdownMenuItem>
-                  </DropdownMenuGroup>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem>
-                     <form action={signOutAction}>
-                        <Button onClick={handleLogout} type="submit" variant={"ghost"}>
-                           Sign out
-                        </Button>
-                     </form>
-                  </DropdownMenuItem>
-               </DropdownMenuContent>
-            </DropdownMenu>
             <Link href="/wishlist">
                <Button variant={'ghost'} className="relative w-fit cursor-pointer rounded-full mr-0">
                   <Heart className="size-5 " />

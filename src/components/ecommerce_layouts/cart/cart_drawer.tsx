@@ -13,8 +13,6 @@ import {
 } from "@/components/ui/sheet"
 import { Minus, Plus, Section, ShoppingCart, Trash2 } from 'lucide-react'
 import Image from 'next/image';
-import { Input } from 'antd';
-import Link from 'next/link';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@/redux/store';
 import { decrementCartItem, incrementCartItem, removeItemFromCart } from '@/redux/features/cart/cartSlice';
@@ -26,7 +24,7 @@ function CartDrawer() {
    const dispatch = useDispatch()
    const router = useRouter()
    const user = useSelector((state: RootState) => state.user.is_authenticated)
-   console.log(user)
+   // console.log(user)
    const cart = useSelector((state: RootState) => state.cart.cart)
    const calculationResult = useSelector((state: RootState) => state.cart.calculationResult);
    const couponCode = "DISCOUNT10"

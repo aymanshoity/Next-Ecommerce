@@ -1,3 +1,4 @@
+"use client"
 import React from 'react'
 import {
   Table,
@@ -9,6 +10,9 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import { useQuery } from '@tanstack/react-query';
+import { useSelector } from 'react-redux';
+import { get_user_invoices } from '@/actions/productActions/invoiceAction';
 type Props = {}
 const orders = [
   {
@@ -61,14 +65,21 @@ const orders = [
 
 
 function OrderHistory({ }: Props) {
+  const user=useSelector((state:any)=>state.user);
+  console.log(user)
+  const { data: invoices, isLoading  } = useQuery({ 
+       queryKey: ['getUserInvoices', { page: 1, pageSize: 10,  email: "sadik061@gmail.com", phone: "", }], 
+       queryFn: get_user_invoices,
+    });
+    console.log(invoices)
   return (
     <div className='w-full'>
-      <h1 className='text-center lg:hidden my-10 font-semibold text-2xl'> My Orders</h1>
-      <Table className='border hidden lg:block '>
-        <TableCaption>A list of your recent orders.</TableCaption>
+      <h1 className='text-center  my-10 font-semibold text-2xl'> My Orders</h1>
+      {!isLoading && <Table className='w-full lg:table hidden'>
+       
         <TableHeader>
           <TableRow>
-            <TableHead className="w-[140px]">Order ID</TableHead>
+            <TableHead className="">Order ID</TableHead>
             <TableHead>Order Date</TableHead>
             <TableHead>Payment</TableHead>
             <TableHead>Status</TableHead>
@@ -79,22 +90,22 @@ function OrderHistory({ }: Props) {
         </TableHeader>
 
         <TableBody>
-          {orders.map((order) => (
-            <TableRow key={order.orderId}>
-              <TableCell className="font-medium">{order.orderId}</TableCell>
-              <TableCell>{order.orderDate}</TableCell>
-              <TableCell>{order.payment}</TableCell>
-              <TableCell>{order.status}</TableCell>
+          { invoices?.map((invoice:any) => (
+            <TableRow key={invoice.id}>
+              <TableCell className="font-medium">{invoice.invoice_number}</TableCell>
+              <TableCell>{invoice.createdAt}</TableCell>
+              <TableCell>{invoice.payment}</TableCell>
+              <TableCell>{invoice.status}</TableCell>
               <TableCell>
                 <span
-                  className={`font-semibold ${order.paidStatus === "Paid" ? "text-green-600" : "text-red-600"
+                  className={`font-semibold ${invoice?.status === "Paid" ? "text-green-600" : "text-red-600"
                     }`}
                 >
-                  {order.paidStatus}
+                  {invoice.status}
                 </span>
               </TableCell>
-              <TableCell className="text-right">{order.amount}৳</TableCell>
-              <TableCell className="text-right">{order.due}৳</TableCell>
+              <TableCell className="text-right">{invoice.amount}৳</TableCell>
+              <TableCell className="text-right">{invoice.due}৳</TableCell>
             </TableRow>
           ))}
         </TableBody>
@@ -103,12 +114,12 @@ function OrderHistory({ }: Props) {
           <TableRow>
             <TableCell colSpan={5}>Total Amount</TableCell>
             <TableCell className="text-right font-bold" colSpan={2}>
-              {orders.reduce((total, order) => total + order.amount, 0)}৳
+              {invoices?.reduce((total:any, order:any) => total + order.payment, 0)}৳
             </TableCell>
           </TableRow>
         </TableFooter>
-      </Table>
-      <div className='lg:hidden w-full '>
+      </Table>}
+      {/* <div className='lg:hidden w-full '>
         {orders.map((invoice, idx) => (
           <div key={idx} className='flex flex-col items-start gap-2 my-5 border-b-2 p-2'>
             <p className=''>Order No: {invoice?.orderId} </p>
@@ -135,7 +146,7 @@ function OrderHistory({ }: Props) {
 
           </div>)
         )}
-      </div>
+      </div> */}
     </div >
   )
 }

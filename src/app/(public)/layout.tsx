@@ -121,7 +121,7 @@ const bottomNavMenu = [
     menuType: "none",
   },
   {
-    title: "Profile",
+    title: "My Account",
     path: "/customer_dashboard",
     icon: 'User',
     menuType: "none",

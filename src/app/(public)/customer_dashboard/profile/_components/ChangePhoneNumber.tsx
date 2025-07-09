@@ -41,7 +41,7 @@ function ChangePhoneNumber() {
             htmlFor="terms"
             className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
           >
-            Accept terms and conditions
+            Change Phone Number
           </label>
         </div>
 
@@ -57,7 +57,7 @@ function ChangePhoneNumber() {
                 rules={{ required: true }}
                 render={({ field }) => (
                   <PhoneInput
-                    country={'us'}
+                    country={'bd'}
                     value={field.value}
                     onChange={(phone) => field.onChange(phone)}
                     inputProps={{

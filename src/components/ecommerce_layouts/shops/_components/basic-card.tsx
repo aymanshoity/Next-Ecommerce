@@ -13,14 +13,16 @@ import CardImage3 from './_card_images/card_image3_zoom'
 import CardImage4 from './_card_images/card_image4_hover_flip'
 import CardImage2 from './_card_images/card_image2_basic'
 import CardImage5 from './_card_images/card_image5_hover_scale'
+import Basic from './_card_description/basic'
 
-type ItemIdProps = {
-  id: number;
-};
 
 type ProductImage = {
   id: number;
   image: string;
+  product_id: number;
+  attribute_variation_id: number;
+  key: string;
+  is_cover: boolean;
 };
 
 type Variation = {
@@ -51,9 +53,9 @@ function BasicCard({ item }: ProductProps): JSX.Element {
       // key={item.id}
       className='relative product_card hover:shadow-2xl'
       >
-         <CardImage3 item={{ ...item, id: item.id }}/>
+         <CardImage5 item={{ ...item, id: item.id }}/>
          {/* <Magnify item={item} /> */}
-         <Animated item={{ ...item, id: item.id }} />
+         <Basic item={{ ...item, id: item.id }} />
       </Link>
    )
 }

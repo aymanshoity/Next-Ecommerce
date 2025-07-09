@@ -68,6 +68,7 @@ function Shop2(category: any) {
          
            {/* {!filtersIsLoading && <FilterDropdown filters={filters} showCategory={true} category={category} />} */}
          </div>
+         
          <section className='w-full flex md:flex-row flex-col mb-10  gap-10'>
             {/* for large devices  */}
             <div className='md:w-1/5 hidden md:flex flex-col lg:p-4 '>
