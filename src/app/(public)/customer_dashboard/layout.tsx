@@ -40,25 +40,28 @@ function CustomerDashboardLayout({ children }: { children: React.ReactNode }) {
       {/* Sidebar */}
       <div className="h-screen w-64  text-black p-6 hidden lg:block">
         {/* Logo or Title */}
-        <h1 className="text-xl  font-semibold mb-10">My Profile</h1>
+        <h1 className="xl:text-xl  font-semibold mb-10">My Profile</h1>
 
         {/* Menu Items */}
         <ul className="space-y-4">
-          {navItems.map((item) => (
+          {navItems.map((item) =>{
+            const Icon = iconMap[item?.icon];
+            return (
+            
             <li
               key={item.path}
-              className={`p-2 rounded-md cursor-pointer ${pathname === item.path
+              className={`p-2 rounded-md  cursor-pointer ${pathname === item.path
                 ? 'bg-stone-200 font-semibold'
                 : 'hover:underline'
                 }`}
             >
-              <Link href={item.path}>{item.title}</Link>
+              <Link className='flex gap-3' href={item.path}>{Icon && <Icon className={``} size={20} />}{item.title}</Link>
             </li>
 
-          ))}
+          )})}
           <form action={signOutAction}>
-            <button type='submit' onClick={handleSignOut} className={`w-full text-left`}>
-            <li  className={`p-2 rounded-md cursor-pointer hover:underline`}>Log out</li></button>
+            <button type='submit' onClick={handleSignOut} className={`w-full cursor-pointer  flex gap-2 items-center ml-2 text-left`}>    <lucideIcons.LogOut />
+            <li  className={` rounded-md hover:underline`}>Log out</li></button>
           </form>
 
         </ul>
