@@ -111,7 +111,7 @@ function CartCheckout() {
    const [selectedState, setSelectedState] = useState<(State & { cities?: City[] }) | null>(null);
    const [selectedShippingState, setSelectedShippingState] = useState<(State & { cities?: City[] }) | null>(null);
    // console.log(selectedState)
-   const dispatch=useDispatch()
+   const dispatch = useDispatch()
    // ✅ Derived state
    const selectedCountryObj = countryList.find(
       (country) => country.id === selectedCountryId
@@ -344,10 +344,13 @@ function CartCheckout() {
                                     <FormLabel>Country *</FormLabel>
                                     <Select
                                        onValueChange={(value) => {
-                                          const selected = JSON.parse(value);
-                                          console.log('Selected Country:', selected);
-                                          setSelectedCountryId(selected.id);
-                                          field.onChange(selected.name);
+                                          const selected = countryList.find(c => c.name === value);
+                                          if (selected) {
+                                             console.log('Selected Country:', selected);
+                                             setSelectedCountryId(selected.id);
+                                             field.onChange(selected.name);
+                                          }
+
                                        }}
                                     >
                                        <FormControl>
@@ -359,7 +362,7 @@ function CartCheckout() {
                                           {countryList.map((country) => (
                                              <SelectItem
                                                 key={country.id}
-                                                value={JSON.stringify({ id: country.id, name: country.name })}
+                                                value={country.name}
                                              >
                                                 {country.name}
                                              </SelectItem>
@@ -379,10 +382,12 @@ function CartCheckout() {
                                     <FormLabel>State *</FormLabel>
                                     <Select
                                        onValueChange={(value) => {
-                                          const selected = JSON.parse(value);
-                                          console.log("Selected State", selected);
-                                          setSelectedState(selected?.state);
-                                          field.onChange(selected?.state.name);
+                                          const selected = selectedCountryObj?.states?.find(s => s.name === value);
+                                          if (selected) {
+                                             console.log("Selected State", selected);
+                                             setSelectedState(selected);
+                                             field.onChange(selected.name);
+                                          }
                                        }}
                                     >
                                        <FormControl>
@@ -503,10 +508,13 @@ function CartCheckout() {
                                     <FormLabel>Country</FormLabel>
                                     <Select
                                        onValueChange={(value) => {
-                                          const selected = JSON.parse(value);
+                                          const selected = countryList.find(c => c.name === value);
                                           // console.log('Selected Country:', selected);
-                                          setSelectedShippingCountryId(selected.id);
-                                          field.onChange(selected.name);
+                                          if (selected) {
+                                             setSelectedShippingCountryId(selected.id);
+                                             field.onChange(selected.name);
+                                          }
+
                                        }}
                                     >
                                        <FormControl>
@@ -518,7 +526,7 @@ function CartCheckout() {
                                           {countryList.map((country) => (
                                              <SelectItem
                                                 key={country.id}
-                                                value={JSON.stringify({ id: country.id, name: country.name })}
+                                                value={country.name}
                                              >
                                                 {country.name}
                                              </SelectItem>
@@ -537,10 +545,12 @@ function CartCheckout() {
                                     <FormLabel>State</FormLabel>
                                     <Select
                                        onValueChange={(value) => {
-                                          const selected = JSON.parse(value);
+                                          const selected = selectedShippingCountryObj?.states?.find(s => s.name === value);
                                           // console.log("Selected State", selected);
-                                          setSelectedShippingState(selected?.state);
-                                          field.onChange(selected?.state.name);
+                                         if (selected) {
+                                           setSelectedShippingState(selected);
+                                          field.onChange(selected?.name);
+                                         }
                                        }}
                                     >
                                        <FormControl>
@@ -552,7 +562,7 @@ function CartCheckout() {
                                           {selectedShippingCountryObj?.states?.map((state) => (
                                              <SelectItem
                                                 key={state.id}
-                                                value={JSON.stringify({ state })}
+                                                value={state.name}
                                              >
                                                 {state.name}
                                              </SelectItem>
@@ -587,7 +597,7 @@ function CartCheckout() {
                                           {selectedShippingState?.cities?.map((city) => (
                                              <SelectItem
                                                 key={city.id}
-                                                value={JSON.stringify({ name: city.name })}
+                                                value={city.name}
                                              >
                                                 {city.name}
                                              </SelectItem>

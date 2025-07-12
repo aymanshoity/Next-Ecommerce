@@ -42,7 +42,7 @@ function AuthBar() {
          setUser(newUser);
          if (newUser) {
             console.log(newUser)
-            dispatch(login(newUser.email));
+            dispatch(login(newUser.email ?? ""));
             setMounted(!mounted);
          } else {
             dispatch(logout());

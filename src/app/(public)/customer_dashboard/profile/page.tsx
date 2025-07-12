@@ -1,8 +1,9 @@
 'use client'
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useForm, SubmitHandler, Controller } from "react-hook-form"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { toast } from "sonner"
 import {
   Select,
   SelectContent,
@@ -15,28 +16,46 @@ import {
 import { Button } from '@/components/ui/button'
 import { Form, FormField, FormItem, FormLabel, FormControl, FormMessage } from "@/components/ui/form"
 import ChangePhoneNumber from './_components/ChangePhoneNumber'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
+import { updateUserProfile } from '@/redux/features/user/userSlice'
 
 type Inputs = {
-  username: string;
+  name: string;
   email: string;
   phone: string;
   gender: string;
 }
 
 function CustomerProfile() {
+  const user=useSelector((state:any)=>state.user.userInfo)
+  const [reload,setReload]=React.useState(false);
   const form = useForm<Inputs>({
     defaultValues: {
-      username: "",
-      email: "",
-      phone: "",
-      gender: "",
+      name: user?.name || "",
+      email: user?.email || "",
+      phone: user?.phone || "",
+      gender: user?.gender || "",
     }
   });
+  useEffect(()=>{
+    form.reset({
+      name: user?.name || "",
+      email: user?.email || "",
+      phone: user?.phone || "",
+      gender: user?.gender || "",
+  })
+  },[reload])
   const dispatch=useDispatch()
   const onSubmit: SubmitHandler<Inputs> = (data) => {
     console.log(data)
-  
+    dispatch(updateUserProfile(data))
+    toast("Updated", { description: `User Profile Updated`, })
+    form.reset({
+      name: user.name || "",
+      email: user.email || "",
+      phone: user.phone || "",
+      gender: user.gender || "",
+    });
   };
 
   return (
@@ -45,24 +64,24 @@ function CustomerProfile() {
       
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className='grid lg:grid-cols-2 grid-cols-1 gap-5'>
-          {/* Username Field */}
+          {/* name Field */}
           <FormField
             control={form.control}
-            name="username"
+            name="name"
             render={({ field }) => (
               <FormItem>
                 <FormLabel>User Name</FormLabel>
                 <FormControl>
                   <Input 
                     type="text" 
-                    placeholder="Username"  
+                    placeholder="name"  
                     {...field} 
                   />
                 </FormControl>
                 <FormMessage />
               </FormItem>
             )}
-            rules={{ required: "Username is required" }}
+            rules={{ required: "name is required" }}
           />
 
           {/* Email Field */}
@@ -74,6 +93,7 @@ function CustomerProfile() {
                 <FormLabel>Email</FormLabel>
                 <FormControl>
                   <Input 
+                  disabled
                     type="email" 
                     placeholder="Email"  
                     {...field} 
@@ -149,7 +169,7 @@ function CustomerProfile() {
         </form>
       </Form>
       
-      <ChangePhoneNumber />
+      <ChangePhoneNumber reload={reload} setReload={setReload} />
     </div>
   )
 }
