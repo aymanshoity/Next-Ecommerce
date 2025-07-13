@@ -68,10 +68,10 @@ const orders = [
 
 
 function OrderHistory({ }: Props) {
-  const user = useSelector((state: any) => state.user);
+  const user = useSelector((state: any) => state.user.userInfo);
   console.log(user)
   const { data: invoices, isLoading } = useQuery({
-    queryKey: ['getUserInvoices', { page: 1, pageSize: 10, email: "sadik061@gmail.com", phone: "", }],
+    queryKey: ['getUserInvoices', { page: 1, pageSize: 10, email: user?.email, phone:user?.phone, }],
     queryFn: get_user_invoices,
   });
   console.log(invoices)

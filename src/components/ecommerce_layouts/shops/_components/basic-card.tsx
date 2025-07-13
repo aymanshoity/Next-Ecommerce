@@ -49,7 +49,7 @@ function BasicCard({ item }: ProductProps): JSX.Element {
    const [hover, setHover] = useState<number | null>(null)
    return (
       <Link 
-      href={`/shop/${item.id}`}
+      href={`/product/${item.id}`}
       // key={item.id}
       className='relative product_card hover:shadow-2xl'
       >

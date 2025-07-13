@@ -41,7 +41,7 @@ function AuthBar() {
          const newUser = session?.user ?? null;
          setUser(newUser);
          if (newUser) {
-            console.log(newUser)
+            // console.log(newUser)
             dispatch(login(newUser.email ?? ""));
             setMounted(!mounted);
          } else {

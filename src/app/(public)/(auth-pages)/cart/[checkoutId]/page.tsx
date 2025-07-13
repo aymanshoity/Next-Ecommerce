@@ -39,6 +39,7 @@ const shippingMethods = [
    {
       id: 2,
       value: 2,
+      title: "Outside Dhaka",
       deliveryTime: "8–10 business days",
       cost: 300,
    },
@@ -99,8 +100,8 @@ type Inputs = {
    shippingCity: string;
    shippingPostalCode: string;
    shippingPhone: number;
-   shippingMethod: number;
-   paymentMethod: number;
+   shippingMethod: string;
+   paymentMethod: string;
    terms: boolean;
 };
 
@@ -110,7 +111,7 @@ function CartCheckout() {
    const [selectedShippingCountryId, setSelectedShippingCountryId] = useState<string | number | null>(null);
    const [selectedState, setSelectedState] = useState<(State & { cities?: City[] }) | null>(null);
    const [selectedShippingState, setSelectedShippingState] = useState<(State & { cities?: City[] }) | null>(null);
-   // console.log(selectedState)
+   const user = useSelector((state: any) => state.user?.userInfo)
    const dispatch = useDispatch()
    // ✅ Derived state
    const selectedCountryObj = countryList.find(
@@ -131,26 +132,81 @@ function CartCheckout() {
       resolver: zodResolver(billingSchema),
       defaultValues: {
          coupon: '',
-         name: "",
-         email: "",
-         contactNumber: '',
-         billingAddress: "",
-         billingCountry: "",
-         billingState: "",
-         billingCity: "",
-         billingPostalCode: "",
-         billingPhone: '',
+         name: user?.name || "",
+         email: user?.email || "",
+         contactNumber: user?.phone || "",
+         billingAddress: user.address1 ?? "",
+         billingCountry: user.country1 ?? "",
+         billingState: user.state1 ?? "",
+         billingCity: user.city1 ?? "",
+         billingPostalCode: user.postalCode1 ?? "",
+         billingPhone: user?.phone || "",
          shippingAddress: "",
          shippingCountry: "",
          shippingState: "",
          shippingCity: "",
          shippingPostalCode: "",
          shippingPhone: '',
-         shippingMethod: 1,
-         paymentMethod: 1,
+         shippingMethod: shippingMethods[0]?.title ||"",
+         paymentMethod: paymentMethods[0]?.label ||"",
          terms: false,
       }
    });
+   useEffect(() => {
+      if (user) {
+         let selected1: Country | undefined;
+         let selected2: Country | undefined;
+
+         if (user.country1) {
+            selected1 = countryList.find(c => c.name === user.country1);
+            if (selected1) {
+               setSelectedCountryId(selected1.id);
+               if (user.state1) {
+                  const state1 = selected1.states?.find(s => s.name === user.state1);
+                  if (state1) {
+                     setSelectedState(state1);
+                  }
+               }
+            }
+         }
+
+         if (user.country2) {
+            selected2 = countryList.find(c => c.name === user.country2);
+            if (selected2) {
+               setSelectedShippingCountryId(selected2.id);
+               if (user.state2) {
+                  const state2 = selected2.states?.find(s => s.name === user.state2);
+                  if (state2) {
+                     setSelectedShippingState(state2);
+                  }
+               }
+            }
+         }
+
+         // Reset form with user data
+         form.reset({
+            coupon: '',
+            name: user?.name || "",
+            email: user?.email || "",
+            contactNumber: user?.phone || "",
+            billingAddress: user.address1 ?? "",
+            billingCountry: user.country1 ?? "",
+            billingState: user.state1 ?? "",
+            billingCity: user.city1 ?? "",
+            billingPostalCode: user.postalCode1 ?? "",
+            billingPhone: user?.phone || "",
+            shippingAddress: "",
+            shippingCountry: "",
+            shippingState: "",
+            shippingCity: "",
+            shippingPostalCode: "",
+            shippingPhone: '',
+            shippingMethod: shippingMethods[0]?.title ||"",
+            paymentMethod: paymentMethods[0]?.label ||"",
+            terms: false,
+         });
+      }
+   }, [user, form]);
    const selectedShipping = form.watch("shippingMethod");
    var currentdate = new Date();
    var invoiceNumber =
@@ -171,11 +227,12 @@ function CartCheckout() {
          due: 0,
          payment: calculationResult?.product_sum_without_delivery_charge ?? 0,
          discount: 0,
-         payment_method: "COD",
-         delivery_method: "Inside Dhaka",
+         payment_method: data?.paymentMethod,
+         delivery_method: data?.shippingMethod,
          shippingAddress: {
             phone: data?.shippingPhone,
             name: data?.name,
+            email: data?.email,
             address: data?.shippingAddress,
             city: data?.shippingCity,
             postalCode: data?.shippingPostalCode,
@@ -185,13 +242,14 @@ function CartCheckout() {
          billingAddress: {
             phone: data?.billingPhone,
             name: data?.name,
+            email: data?.email,
             address: data?.billingAddress,
             city: data?.billingCity,
             postalCode: data?.billingPostalCode,
             state: data?.billingState,
             country: data?.billingCountry
          },
-         products: cart?.map((item, idx) => {
+         products: cart?.map((item:any, idx:number) => {
             return (
                {
                   product_variation_id: item?.id,
@@ -289,7 +347,7 @@ function CartCheckout() {
                                  <FormItem>
                                     <FormLabel>Email</FormLabel>
                                     <FormControl>
-                                       <Input type="email" placeholder="Enter your email" {...field}
+                                       <Input disabled type="email" placeholder="Enter your email" {...field}
                                        />
                                     </FormControl>
                                     <FormMessage />
@@ -343,6 +401,7 @@ function CartCheckout() {
                                  <FormItem>
                                     <FormLabel>Country *</FormLabel>
                                     <Select
+                                       value={field.value}
                                        onValueChange={(value) => {
                                           const selected = countryList.find(c => c.name === value);
                                           if (selected) {
@@ -350,6 +409,7 @@ function CartCheckout() {
                                              setSelectedCountryId(selected.id);
                                              field.onChange(selected.name);
                                           }
+
 
                                        }}
                                     >
@@ -381,6 +441,7 @@ function CartCheckout() {
                                  <FormItem>
                                     <FormLabel>State *</FormLabel>
                                     <Select
+                                    value={field.value}
                                        onValueChange={(value) => {
                                           const selected = selectedCountryObj?.states?.find(s => s.name === value);
                                           if (selected) {
@@ -388,7 +449,9 @@ function CartCheckout() {
                                              setSelectedState(selected);
                                              field.onChange(selected.name);
                                           }
+
                                        }}
+                                       disabled={!selectedCountryObj?.states?.length}
                                     >
                                        <FormControl>
                                           <SelectTrigger className='w-full'>
@@ -399,7 +462,7 @@ function CartCheckout() {
                                           {selectedCountryObj?.states?.map((state) => (
                                              <SelectItem
                                                 key={state.id}
-                                                value={JSON.stringify({ state })}
+                                                value={state.name}
                                              >
                                                 {state.name}
                                              </SelectItem>
@@ -418,11 +481,10 @@ function CartCheckout() {
                                  <FormItem>
                                     <FormLabel>City *</FormLabel>
                                     <Select
-                                       onValueChange={(value) => {
-                                          const selected = JSON.parse(value);
-                                          // console.log("Selected Country Name:", selected.name);
-                                          field.onChange(selected.name);
+                                    value={field.value}
+                                       onValueChange={(value) => {field.onChange(value);
                                        }}
+                                       disabled={!selectedState?.cities?.length}
                                     >
                                        <FormControl>
                                           <SelectTrigger className='w-full'>
@@ -433,7 +495,7 @@ function CartCheckout() {
                                           {selectedState?.cities?.map((city) => (
                                              <SelectItem
                                                 key={city.id}
-                                                value={JSON.stringify({ name: city.name })}
+                                                value={city.name}
                                              >
                                                 {city.name}
                                              </SelectItem>
@@ -547,11 +609,12 @@ function CartCheckout() {
                                        onValueChange={(value) => {
                                           const selected = selectedShippingCountryObj?.states?.find(s => s.name === value);
                                           // console.log("Selected State", selected);
-                                         if (selected) {
-                                           setSelectedShippingState(selected);
-                                          field.onChange(selected?.name);
-                                         }
+                                          if (selected) {
+                                             setSelectedShippingState(selected);
+                                             field.onChange(selected?.name);
+                                          }
                                        }}
+                                       disabled={!selectedShippingCountryObj?.states?.length}
                                     >
                                        <FormControl>
                                           <SelectTrigger className='w-full'>
@@ -582,11 +645,11 @@ function CartCheckout() {
                                     <FormLabel>City</FormLabel>
                                     <Select
                                        onValueChange={(value) => {
-                                          const selected = JSON.parse(value);
-                                          // console.log("Selected Country Name:", selected.name);
-                                          field.onChange(selected.name);
+
+                                          field.onChange(value);
 
                                        }}
+                                       disabled={!selectedShippingState?.cities?.length}
                                     >
                                        <FormControl>
                                           <SelectTrigger className='w-full'>
@@ -650,9 +713,9 @@ function CartCheckout() {
                            {shippingMethods.map((item, idx) => (
                               <div
                                  key={item?.id}
-                                 onClick={() => form.setValue('shippingMethod', item.value as 1 | 2 | 3)}
+                                 onClick={() => form.setValue('shippingMethod', item?.title ?? "")}
 
-                                 className={`h-32 border rounded-md p-5 cursor-pointer ${selectedShipping === item?.value ? 'border-red-600' : 'border-gray-300'}`}
+                                 className={`h-32 border rounded-md p-5 cursor-pointer ${selectedShipping === item?.title ? 'border-red-600' : 'border-gray-300'}`}
                               >
                                  <h1 className='text-sm mb-3'>Method: {item.title}</h1>
                                  <h1 className='text-sm mb-3'>Delivery Time: {item.deliveryTime}</h1>
@@ -676,7 +739,7 @@ function CartCheckout() {
                                  <FormItem className="space-y-3">
                                     <FormControl>
                                        <RadioGroup
-                                          onValueChange={(val) => field.onChange(Number(val))}
+                                          onValueChange={(val) => field.onChange(val)}
                                           value={String(field.value)}
                                           className="flex flex-col space-y-2"
                                        >
@@ -685,7 +748,7 @@ function CartCheckout() {
                                                 <FormControl>
                                                    <RadioGroupItem
                                                       {...field}
-                                                      value={String(method.value)} // Ensure it's a string for the UI
+                                                      value={String(method.label)} // Ensure it's a string for the UI
                                                    />
                                                 </FormControl>
                                                 <FormLabel className="font-normal">
