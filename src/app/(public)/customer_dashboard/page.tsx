@@ -41,13 +41,13 @@ function CustomerDashboard() {
       <div className="flex gap-5 mb-4">
         <div>
           <Avatar className="md:size-20 size-16">
-            <AvatarImage  src="https://github.com/shadcn.png" />
+            <AvatarImage src="https://github.com/shadcn.png" />
             <AvatarFallback>CN</AvatarFallback>
           </Avatar>
         </div>
         <div>
           <h1 className='md:text-3xl text-lg font-semibold mb-2'>Username</h1>
-          <Separator/>
+          <Separator />
           <p className='md:text-sm text-[10px] text-gray-500 mt-2'>aymanshoity@gmail.com</p>
         </div>
       </div>
@@ -71,7 +71,13 @@ function CustomerDashboard() {
           className={`p-2 rounded-md cursor-pointer border shadow-md `}
         >
           <form action={signOutAction}>
-            <button className='w-full cursor-pointer flex flex-col items-center' type='submit' onClick={handleSignOut} > <lucideIcons.LogOut size={20} /> <h1 className='text-center text-sm'>Sign Out</h1></button>
+            <button
+              className='w-full cursor-pointer flex flex-col items-center'
+              type='submit'
+            >
+              <lucideIcons.LogOut size={20} />
+              <h1 className='text-center text-sm'>Sign Out</h1>
+            </button>
           </form>
 
         </div>

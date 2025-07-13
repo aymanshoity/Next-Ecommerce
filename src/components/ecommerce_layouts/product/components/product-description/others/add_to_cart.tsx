@@ -71,10 +71,10 @@ function AddToCart({
             onClick={() => {
                setDisabled(true);
                setContent(
-                  <>
+                  <span className='flex gap-1 items-center'>
                      <Loader2 className="animate-spin mr-2" />
                      Please Wait
-                  </>
+                  </span>
                );
                cartItemSend.current.quantity = count;
                setTimeout(() => {

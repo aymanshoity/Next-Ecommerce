@@ -16,6 +16,8 @@ import { get_user_invoices } from '@/actions/productActions/invoiceAction';
 import dayjs from 'dayjs'
 import Link from 'next/link';
 import { NotebookPen } from 'lucide-react';
+import CustomPagination from '@/components/custom-pagination';
+import { useSearchParams } from 'next/navigation';
 type Props = {}
 const orders = [
   {
@@ -69,16 +71,19 @@ const orders = [
 
 function OrderHistory({ }: Props) {
   const user = useSelector((state: any) => state.user.userInfo);
+   const searchParams = useSearchParams();
+     const page = searchParams.get('page') ? Number(searchParams.get('page')) : 1;
+     const pageSize = searchParams.get('pageSize') ? Number(searchParams.get('pageSize')) : 10;
   console.log(user)
   const { data: invoices, isLoading } = useQuery({
-    queryKey: ['getUserInvoices', { page: 1, pageSize: 10, email: user?.email, phone:user?.phone, }],
+    queryKey: ['getUserInvoices', { page: page, pageSize: pageSize, email: user?.email, phone:user?.phone, }],
     queryFn: get_user_invoices,
   });
   console.log(invoices)
   return (
     <div className='w-full'>
       <h1 className='text-center  my-10 font-semibold text-2xl'> My Orders</h1>
-      {!isLoading && <Table className='w-full lg:table hidden'>
+      {!isLoading && <Table className='w-full lg:table hidden mb-5'>
 
         <TableHeader>
           <TableRow>
@@ -95,7 +100,7 @@ function OrderHistory({ }: Props) {
         </TableHeader>
 
         <TableBody>
-          {invoices?.map((invoice: any) => (
+          {invoices?.data?.data?.map((invoice: any) => (
             <TableRow key={invoice.id}>
               <TableCell className="font-medium">{invoice.invoice_number}</TableCell>
               <TableCell>{dayjs(invoice.createdAt).format("D MMMM, YYYY")}</TableCell>
@@ -127,8 +132,8 @@ function OrderHistory({ }: Props) {
           </TableRow>
         </TableFooter> */}
       </Table>}
-      <div className='lg:hidden w-full '>
-        {invoices?.map((invoice: any, idx: number) => (
+      <div className='lg:hidden w-full mb-5'>
+        {invoices?.data?.data?.map((invoice: any, idx: number) => (
           <div key={idx} className='flex flex-col items-start gap-2 my-5 border-b-2 p-2'>
              <span className='flex gap-3'> <NotebookPen /><p className=''>Order No: {invoice?.id} </p></span>
             <div className=' flex flex-row  items-start justify-between w-full'>
@@ -163,6 +168,7 @@ function OrderHistory({ }: Props) {
           </div>)
         )}
       </div>
+      <CustomPagination data={invoices?.data} isLoading={isLoading}/>
     </div >
   )
 }

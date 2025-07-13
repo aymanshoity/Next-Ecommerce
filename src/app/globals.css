@@ -261,3 +261,19 @@
     opacity: 1;
   }
 }
+
+@media print {
+  .print-flex-between-center {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    flex-direction: row !important;
+  }
+  .print-w-40 {
+    width: 40% !important;
+    
+  }
+ .print-align-right {
+    margin-left: auto !important;
+  }
+}

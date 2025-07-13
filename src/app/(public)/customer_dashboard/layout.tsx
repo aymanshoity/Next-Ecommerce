@@ -2,80 +2,125 @@
 import BottomBar from '@/components/ecommerce_layouts/bottom_bar/bottom_bar'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
-import { title } from 'process'
 import React from 'react'
 import DashMenu from './_components/DashMenu'
 import * as lucideIcons from 'lucide-react';
 import { useDispatch } from 'react-redux'
 import { logout } from '@/redux/features/user/userSlice'
 import { signOutAction } from "@/features/auth/actions/actions"
+import ProtectedRoute from '@/utils/Protected_Route/ProtectedRoute'
 
-function CustomerDashboardLayout({ children }: { children: React.ReactNode }) {
+// Type definitions for better type safety
+interface NavItem {
+  title: string;
+  path: string;
+  icon: keyof typeof lucideIcons;
+}
+
+interface CustomerDashboardLayoutProps {
+  children: React.ReactNode;
+}
+
+function CustomerDashboardLayout({ children }: CustomerDashboardLayoutProps) {
   const pathname = usePathname()
   const dispatch = useDispatch();
   const router = useRouter()
-  const handleSignOut = () => {
-    dispatch(logout());
+
+  const handleSignOut = async () => {
+    alert('Signing out...');
+    try {
+      dispatch(logout());
+      // Optional: Add redirect logic here if needed
+      // router.push('/login');
+    } catch (error) {
+      console.error('Error signing out:', error);
+    }
   };
-  const navItems = [
+
+  const navItems: NavItem[] = [
     { title: 'Profile', path: '/customer_dashboard/profile', icon: 'UserRoundPen' },
     { title: 'Address', path: '/customer_dashboard/address', icon: 'MapPinHouse' },
     { title: 'Order History', path: '/customer_dashboard/order_history', icon: 'NotebookPen' },
     { title: 'Return Policy', path: '/customer_dashboard/return_policy', icon: 'RotateCcw' },
     { title: 'Terms & Conditions', path: '/customer_dashboard/terms&condition', icon: 'ClipboardCheck' },
   ];
-  const iconMap = navItems.reduce((acc, item) => {
-    const Icon = lucideIcons[item.icon as keyof typeof lucideIcons];
-    // Only add if Icon is a valid React component (function or object with $$typeof)
-    if (
-      typeof Icon === 'function' ||
-      (typeof Icon === 'object' && Icon !== null && '$$typeof' in Icon)
-    ) {
-      acc[item.icon] = Icon as React.ElementType;
+
+  // More robust icon mapping with fallback
+  const getIcon = (iconName: keyof typeof lucideIcons) => {
+    const Icon = lucideIcons[iconName];
+    // Check if it's a valid React component
+    if (typeof Icon === 'function' || (typeof Icon === 'object' && Icon !== null && '$$typeof' in Icon)) {
+      return Icon as React.ElementType;
     }
-    return acc;
-  }, {} as Record<string, React.ElementType>);
+    // Fallback to a default icon if the specified icon doesn't exist
+    return lucideIcons.Circle as React.ElementType;
+  };
+
   return (
-    <div className="flex lg:flex-row flex-col gap-5  bg-stone-100 p-8">
-      {/* Sidebar */}
-      <div className="h-screen w-64  text-black p-6 hidden lg:block">
-        {/* Logo or Title */}
-        <h1 className="xl:text-xl  font-semibold mb-10">My Profile</h1>
+    <ProtectedRoute>
+      <div className="min-h-screen bg-stone-100">
+        <div className="flex lg:flex-row flex-col gap-5 p-8">
+          {/* Desktop Sidebar */}
+          <aside className="lg:w-64 lg:h-screen lg:sticky lg:top-8 text-black p-6 hidden lg:block bg-white rounded-lg shadow-sm">
+            {/* Logo or Title */}
+            <h1 className="xl:text-xl text-lg font-semibold mb-10 text-stone-800">My Profile</h1>
 
-        {/* Menu Items */}
-        <ul className="space-y-4">
-          {navItems.map((item) =>{
-            const Icon = iconMap[item?.icon];
-            return (
-            
-            <li
-              key={item.path}
-              className={`p-2 rounded-md  cursor-pointer ${pathname === item.path
-                ? 'bg-stone-200 font-semibold'
-                : 'hover:underline'
-                }`}
-            >
-              <Link className='flex gap-3' href={item.path}>{Icon && <Icon className={``} size={20} />}{item.title}</Link>
-            </li>
+            {/* Menu Items */}
+            <nav>
+              <ul className="space-y-2">
+                {navItems.map((item) => {
+                  const Icon = getIcon(item.icon);
+                  const isActive = pathname === item.path;
 
-          )})}
-          <form action={signOutAction}>
-            <button type='submit' onClick={handleSignOut} className={`w-full cursor-pointer  flex gap-2 items-center ml-2 text-left`}>    <lucideIcons.LogOut />
-            <li  className={` rounded-md hover:underline`}>Log out</li></button>
-          </form>
+                  return (
+                    <li key={item.path}>
+                      <Link
+                        href={item.path}
+                        className={`flex items-center gap-3 p-3 rounded-md transition-all duration-200 ${isActive
+                          ? 'bg-stone-200 font-semibold text-stone-900 shadow-sm'
+                          : 'hover:bg-stone-50 hover:text-stone-900 text-stone-700'
+                          }`}
+                      >
+                        <Icon size={20} className={isActive ? 'text-stone-900' : 'text-stone-600'} />
+                        <span className="text-sm">{item.title}</span>
+                      </Link>
+                    </li>
+                  );
+                })}
 
-        </ul>
+                {/* Logout Button */}
+                <li className="pt-4 border-t border-stone-200 mt-6">
+                  <form action={signOutAction}>
+                    <button
+                      type="submit"
+                      className="cursor-pointer w-full flex items-center gap-3 p-3 rounded-md text-left transition-all duration-200 hover:bg-red-50 hover:text-red-700 text-stone-700"
+                    >
+                      <lucideIcons.LogOut size={20} className="text-stone-600" />
+                      <span className="text-sm">Log out</span>
+                    </button>
+                  </form>
+                </li>
+              </ul>
+            </nav>
+          </aside>
 
+          {/* Mobile Menu (you can implement DashMenu here) */}
+          <div className="lg:hidden">
+            <DashMenu navMenu={navItems} />
+          </div>
+
+          {/* Main Content */}
+          <main className="flex-1 bg-white rounded-lg shadow-sm min-h-[600px]">
+            <div className="p-6 lg:p-8">
+
+              {children}
+
+            </div>
+          </main>
+        </div>
       </div>
-     
-
-      {/* Main Content */}
-      <div className="flex-1 p-8 bg-white lg:min-h-[400px]">
-        {children}
-      </div>
-      {/* <DashMenu navMenu={navItems} /> */}
-    </div>
-  )
+    </ProtectedRoute>
+  );
 }
 
-export default CustomerDashboardLayout
+export default CustomerDashboardLayout;

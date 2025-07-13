@@ -38,10 +38,10 @@ const InvoiceContent = forwardRef<HTMLDivElement, React.HTMLProps<HTMLDivElement
 
   // Extract invoice number from URL or use a default
   return (
-    <div ref={ref} className=" bg-white min-h-[1024px] p-10 border">
+    <div ref={ref} className="print-container bg-white min-h-[1024px] p-10 border">
       <h1 className='text-3xl font-semibold mb-5'>Order Invoice</h1>
       <Separator />
-      <div className='flex md:flex-row flex-col md:justify-between md:items-center gap-5 my-10'>
+      <div className='print-flex-between-center flex md:flex-row flex-col  md:justify-between md:items-center gap-5 my-10'>
         <div className='lg:w-[300px] w-[250px] '>
           <h1 className='invoice_title font-semibold'>INVOICE NO: {singleInvoice?.invoice_number}</h1>
           <span className='flex invoice_text gap-2'><span>DATE:</span><span className='font-semibold'>{date.toLocaleString('en-US')}</span></span>
@@ -56,7 +56,7 @@ const InvoiceContent = forwardRef<HTMLDivElement, React.HTMLProps<HTMLDivElement
 
 
       {/* Billing and Shipping Address */}
-      <div className='flex  md:flex-row flex-col md:justify-between md:items-center gap-5 my-10 '>
+      <div className='print-flex-between-center flex  md:flex-row flex-col md:justify-between md:items-center gap-5 my-10 '>
         <div className='lg:w-[300px] w-[250px]'>
           <h1 className='invoice_title font-semibold'>Billing Address</h1>
           <p className="invoice_text">{singleInvoice?.customer?.name}</p>
@@ -105,7 +105,7 @@ const InvoiceContent = forwardRef<HTMLDivElement, React.HTMLProps<HTMLDivElement
 
       {/* Totals */}
       <div className='md:flex md:justify-end'>
-        <div className='lg::w-1/3 md:w-1/2 w-full flex flex-col lg:text-sm invoice_text py-10 gap-3'>
+        <div className=' print-w-40  print-align-right lg::w-1/3 md:w-1/2 w-full flex flex-col lg:text-sm invoice_text py-10 gap-3'>
           <div className='flex justify-between'><h1>SubTotal</h1><h1>{singleInvoice?.payment} BDT</h1></div>
           <hr />
           <div className='flex justify-between'><h1>Vat Included</h1><h1>{singleInvoice?.payment} BDT</h1></div>

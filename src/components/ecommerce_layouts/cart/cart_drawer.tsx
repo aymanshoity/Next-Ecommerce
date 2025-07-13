@@ -90,16 +90,9 @@ function CartDrawer() {
                <div className='flex justify-between font-bold'><h1>Total Amount</h1><h1>$ {calculationResult?.product_sum_without_delivery_charge}</h1></div>
             
                   <Button onClick={() => {
-                     if (user===false) {
-                        setOpen(false)
-                        router.push('/sign-in')
-                     } else {
-                        setOpen(false)
-                        router.push(`/cart/1`)
-                     }
-                  }
-
-                  } variant={"default"} className='mt-5 w-full cursor-pointer'>CHECKOUT</Button>
+                   setOpen(false)
+                   router.push(`/cart/1`)
+                  }} variant={"default"} className='mt-5 w-full cursor-pointer'>CHECKOUT</Button>
               
 
             </SheetFooter>

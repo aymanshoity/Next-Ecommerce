@@ -21,9 +21,11 @@ import { count } from 'console';
 import { useDispatch, useSelector } from 'react-redux';
 import { decrementCartItem, incrementCartItem, removeItemFromCart } from '@/redux/features/cart/cartSlice';
 import store from '@/redux/store';
+import { useRouter } from 'next/navigation';
 
 
 function CartPage() {
+   const router=useRouter()
    const totalPrice = useRef(0)
    const dispatch=useDispatch()
    const cart = useSelector((state:RootState) =>state.cart.cart)
@@ -158,9 +160,9 @@ function CartPage() {
                   <hr />
                  
                   <div className='flex justify-between font-bold'><h1>Total Amount</h1><h1>$ {calculationResult?.product_sum_without_delivery_charge}</h1></div>
-                  <Link className='mt-5' href={`/cart/${1}`}>
-                     <Button variant={"default"} className='w-full cursor-pointer'>CHECKOUT</Button>
-                  </Link>
+                 
+                  <Button onClick={()=>router.push(`/cart/1`)} variant={"default"} className='w-full cursor-pointer'>CHECKOUT</Button>
+                 
                </div>
             </div>
          </div>
