@@ -148,7 +148,7 @@ const InfiniteCarousel = ({
 
   return (
     <div className={`relative w-full  mx-auto  overflow-hidden  ${className}`}>
-      {/* Carousel Container */}
+      {/* Carousel container-ecommerce */}
       <div 
         className="relative overflow-hidden"
         onMouseEnter={handleMouseEnter}

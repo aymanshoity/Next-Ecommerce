@@ -15,7 +15,7 @@ function Subscription2() {
    } = useForm<Inputs>()
    const onSubmit: SubmitHandler<Inputs> = (data) => console.log(data)
    return (
-      <div className="container flex flex-col md:items-start gap-3 items-center justify-center">
+      <div className="container-ecommerce flex flex-col md:items-start gap-3 items-center justify-center">
          <h1 className="text-2xl ">Join Our List</h1>
          <p className="md:text-left text-center">Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
          <div className='w-full'>

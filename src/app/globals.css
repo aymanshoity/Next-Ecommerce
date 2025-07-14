@@ -128,17 +128,17 @@
   }
 }
 
+.container-ecommerce{
+  @apply w-[90%] mx-auto;
+  
+}
 .invoice_title{
   @apply lg:text-lg text-sm
 }
 .invoice_text{
   @apply lg:text-sm text-xs
 }
-.container{
-  width: 90%;
-  margin-inline: auto
-  
-}
+
 
 .product_card{
   overflow: hidden;

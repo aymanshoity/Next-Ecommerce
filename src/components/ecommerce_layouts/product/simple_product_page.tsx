@@ -6,6 +6,7 @@ import { useParams, usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { get_single_products, get_all_attributes } from "@/actions/productActions/productActions";
 import { useQuery } from "@tanstack/react-query";
+import FloatingCart from "./components/floating_cart";
 
 export const SimpleProductPage = () => {
    const idParam = useParams()
@@ -30,7 +31,7 @@ export const SimpleProductPage = () => {
          <ProductDetail1 product={singleProduct} allAttributes={allAttributes.data} />
 
          <RelatedProduct id={Number(id)}/>
-
+         {/* <FloatingCart product={singleProduct}/> */}
       </div>
    )
 };

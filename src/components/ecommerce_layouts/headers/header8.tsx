@@ -32,7 +32,7 @@ export default function Header8({navMenu,sidebarMenu}: HeaderProps) {
 
   return (
     <nav className="bg-white   shadow-md ">
-    <div className="container relative bg-background md:px-10 px-5  h-fit">
+    <div className="container-ecommerce relative bg-background md:px-10 px-5  h-fit">
       <section className="my-3 hidden lg:flex items-center justify-center">
         {/* Logo */}
         <Link href="/" className=" text-center lg:text-2xl md:text-xl font-semibold ">

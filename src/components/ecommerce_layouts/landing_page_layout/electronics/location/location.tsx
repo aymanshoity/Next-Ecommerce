@@ -6,7 +6,7 @@ type Props = {}
 
 function TechLocation({}: Props) {
   return (
-    <div className='my-20 container bg-[#262626] rounded-md p-5 flex justify-between items-center lg:flex-row flex-col gap-5'>
+    <div className='my-20 container-ecommerce bg-[#262626] rounded-md p-5 flex justify-between items-center lg:flex-row flex-col gap-5'>
       <div className='text-white flex justify-center items-center gap-3'>
          <MapPin className='text-white size-10'/>
          <div >

@@ -81,7 +81,7 @@ function ImageSlider({ item }: ProductProps) {
         <ChevronRight className="text-black/50 " />
       </Button>
 
-       {/* Image Container */}
+       {/* Image container */}
        <Link href={`/product/${item.id}`}> 
        <div onMouseEnter={()=>setArrowOpacity(100)} onMouseLeave={()=>setArrowOpacity(0)} className="overflow-hidden border  aspect-[2/3]">
         <div

@@ -38,7 +38,7 @@ const InvoiceContent = forwardRef<HTMLDivElement, React.HTMLProps<HTMLDivElement
 
   // Extract invoice number from URL or use a default
   return (
-    <div ref={ref} className="print-container bg-white min-h-[1024px] p-10 border">
+    <div ref={ref} className="print-container-ecommerce bg-white min-h-[1024px] p-10 border">
       <h1 className='text-3xl font-semibold mb-5'>Order Invoice</h1>
       <Separator />
       <div className='print-flex-between-center flex md:flex-row flex-col  md:justify-between md:items-center gap-5 my-10'>
@@ -152,10 +152,10 @@ function Invoice() {
 
   return (
     <div className='bg-[#eeeeee] min-h-screen '>
-      <div className="no-print container  p-4 flex justify-end">
+      <div className="no-print container-ecommerce  p-4 flex justify-end">
         <Button onClick={handlePrint}>Print Invoice</Button>
       </div>
-      <div className="container">
+      <div className="container-ecommerce">
         <InvoiceContent ref={invoiceRef} />
       </div>
     </div>

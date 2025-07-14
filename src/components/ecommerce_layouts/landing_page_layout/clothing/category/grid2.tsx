@@ -23,9 +23,9 @@ function ProductCollections({ }: Props) {
    ]
 
    return (
-      <div className='container'>
+      <div className='container-ecommerce'>
          <h1 className=' my-5 text-2xl md:text-left text-center font-semibold'>Top Collection</h1>
-         <Separator className="my-4 bg-black" />
+         {/* <Separator className="my-4 bg-black" /> */}
          <div className='hidden lg:grid xl:grid-cols-5  lg:grid-cols-3  gap-5'>
             {category?.map((item, idx) => (
                <Link href={`/shop/${item.category_id}`} key={idx} className=' relative product_card hover:shadow-2xl'>

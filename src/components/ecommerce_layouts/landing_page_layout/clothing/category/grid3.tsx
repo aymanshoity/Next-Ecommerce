@@ -26,9 +26,9 @@ function Grid3({ }: Props) {
    ]
 
    return (
-      <div className='container my-20'>
+      <div className='container-ecommerce my-20'>
          <h1 className='my-5 text-2xl md:text-left text-center font-semibold'>Top Categories</h1>
-         <Separator className="my-4 bg-black" />
+         {/* <Separator className="my-4 bg-black" /> */}
         
           <section className='flex md:flex-row flex-col gap-5  '>
             <div className='md:w-[25%] '>

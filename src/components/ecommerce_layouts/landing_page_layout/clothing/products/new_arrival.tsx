@@ -37,7 +37,7 @@ function NewArrivalProducts() {
    });
 
    return (
-      <div className='container my-20 flex  flex-col gap-5'>
+      <div className='container-ecommerce my-20 flex  flex-col gap-5'>
          <div className=' bg-gradient-to-b from-[#fce4ec] from-10% via-[#e8eaf6] via-50% to-[#eceff1] to-90% flex flex-col justify-center items-center'>
             <h1 className='my-5 text-2xl  font-semibold'>New Innnn</h1>
             <p>See what we are bringing for you</p>

@@ -31,7 +31,7 @@ export default function Header3({ navMenu, sidebarMenu }: HeaderProps) {
 
   return (
     <nav className="bg-white   shadow-md ">
-      <div className=" container relative flex flex-row justify-between  items-center   h-20 ">
+      <div className=" container-ecommerce relative flex flex-row justify-between  items-center   h-20 ">
         {/* left--mobile menu */}
         <div className="flex flex-row items-center justify-start  gap-4  h-full">
           {/* Mobile Dropdown Menu */}

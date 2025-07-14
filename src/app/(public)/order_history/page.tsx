@@ -62,7 +62,7 @@ const invoices = [
 
 function orderHistory() {
   return (
-   <div className='container '>
+   <div className='container-ecommerce '>
    <h1 className='text-2xl text-center font-semibold mb-10'>My Last Orders</h1>
    <Table >
             <TableHeader>
