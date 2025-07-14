@@ -51,7 +51,7 @@ export const submitOrder = async (
 ): Promise<any | false> => {
   try {
     const config = await getConfig();
-    const response = await Axios.post<any>(`/api/v1/invoice/order`, props, config);
+    const response = await Axios.post<any>(`invoice/order`, props, config);
     console.log(response)
     if (response?.status === 201) {
       return response.data[0];
