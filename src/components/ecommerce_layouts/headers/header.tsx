@@ -31,7 +31,7 @@ export default  function Header1({navMenu,sidebarMenu}: HeaderProps) {
 
   return (
     <nav className="bg-white w-full ">
-    <div className=" container-ecommerce border relative flex flex-row  items-center justify-between  h-20  " aria-label="Global">
+    <div className=" container-ecommerce  relative flex flex-row  items-center justify-between  h-20  " aria-label="Global">
       {/* logo */}
 
       <div className="flex flex-row items-center justify-start lg:flex-1 gap-4  h-full">

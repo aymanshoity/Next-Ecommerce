@@ -26,7 +26,7 @@ export default function Home() {
       <ProductCollections/>
       <Grid3 />
       <NewArrivalProducts />
-      <BannerBasic/>
+      {/* <BannerBasic/> */}
       <Offer />
       <Address/>
       <ClientsDiary />

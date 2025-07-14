@@ -23,8 +23,8 @@ function ProductCollections({ }: Props) {
    ]
 
    return (
-      <div className='container-ecommerce'>
-         <h1 className=' my-5 text-2xl md:text-left text-center font-semibold'>Top Collection</h1>
+      <div className='container-ecommerce my-20'>
+         <h1 className=' my-5 text-2xl  text-center font-semibold'>TOP COLLECTION</h1>
          {/* <Separator className="my-4 bg-black" /> */}
          <div className='hidden lg:grid xl:grid-cols-5  lg:grid-cols-3  gap-5'>
             {category?.map((item, idx) => (
@@ -37,7 +37,7 @@ function ProductCollections({ }: Props) {
                      className='aspect-[2/3]'
                   />
                   <div className='category p-2 flex justify-between bg-white absolute bottom-0 left-0 w-full'>
-                     <h1>Category Name</h1>
+                     <h1 className='text-center'>Category Name</h1>
                   </div>
                </Link>
 

@@ -5,7 +5,7 @@ import React, { useEffect, useState, } from 'react'
 import { get_all_products } from '@/actions/productActions/productActions';
 import { useQuery } from '@tanstack/react-query';
 import { Button } from '@/components/ui/button';
-
+import BasicCard from '@/components/ecommerce_layouts/shops/_components/basic-card';
 
 
 
@@ -23,7 +23,7 @@ type Product = {
 
 function NewArrivalProducts() {
    const [hover, setHover] = useState<number | null>(null)
-   const { data: homeproducts, isLoading } = useQuery({
+   const { data: products, isLoading } = useQuery({
       queryKey: ['getAllProducts', {
          page: 1,
          pageSize: 12,
@@ -39,36 +39,16 @@ function NewArrivalProducts() {
    return (
       <div className='container-ecommerce my-20 flex  flex-col gap-5'>
          <div className=' bg-gradient-to-b from-[#fce4ec] from-10% via-[#e8eaf6] via-50% to-[#eceff1] to-90% flex flex-col justify-center items-center'>
-            <h1 className='my-5 text-2xl  font-semibold'>New Innnn</h1>
-            <p>See what we are bringing for you</p>
-            <Link href={`/shop`}><Button className='my-5 text-xl'>Shop Now</Button></Link>
+            <h1 className='my-5  text-2xl  font-semibold'>NEW IN</h1>
+            <p className='text-lg'>See what we are bringing for you</p>
+            <Link href={`/shop`}><Button className='my-5  text-xl'>SHOP NOW</Button></Link>
          </div>
 
-         <div className=' grid xl:grid-cols-5  lg:grid-cols-4 md: md:grid-cols-3 grid-cols-1 gap-5'>
+         <div className=' grid   lg:grid-cols-4 md: md:grid-cols-3 grid-cols-1 gap-5'>
             {
-               homeproducts?.data?.map(( item : Product) =>
+               products?.data?.map(( item :any) =>
                (
-                  <div key={item?.id} style={{ width: '250' }} className=' relative product_card hover:shadow-2xl'
-                     onMouseEnter={() => setHover(item?.id)}
-                     onMouseLeave={() => setHover(null)}
-                  >
-                     <Link href={`/shop/${item?.id}`}>
-                        <Image
-                           height={350} width={250} style={{ width: '100%' }}
-                           loading="lazy" src={hover === item?.id ? 'https://i.ibb.co/YFJ7gB5R/pexels-dhanno-25184994.jpg' : 'https://i.ibb.co/SwqHnmns/pexels-dhanno-20690508.jpg'}
-                           alt='image1'
-                           className=''
-                        />
-                     </Link>
-
-                     <div className='pt-5 details bg-white'>
-                        <span className='flex flex-col items-start ml-4 gap-2'>
-                           <p className=' '>{item?.title}</p>
-                           <p className='text-sm'>{item?.selling_price} $</p>
-                        </span>
-                        <Link href={`/shop/${item?.id}`}> <span className='cart ml-4' >Product Details</span></Link>
-                     </div>
-                  </div>
+                  <BasicCard key={item?.id} item={item} />
                ))
 
             }

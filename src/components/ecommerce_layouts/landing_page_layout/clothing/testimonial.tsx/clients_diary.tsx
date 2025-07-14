@@ -91,7 +91,7 @@ export const ClientsDiary: React.FC = () => {
 
    return (
       <div className="container-ecommerce mt-20">
-         <h1 className='my-5 text-2xl md:text-left text-center font-semibold'>What Our Client&apos;s Say....</h1>
+         <h1 className='my-5 text-2xl text-center font-semibold'>WHAT OUR CLIENT&apos;S SAY....</h1>
          {/* <Separator className="my-4 bg-black" /> */}
          <div className="w-full lg:h-[500px]  py-10 flex lg:flex-row flex-col justify-center gap-10 lg:gap-0 lg:justify-between">
             <div className="flex-1 flex flex-col justify-between gap-5 lg:gap-0">
