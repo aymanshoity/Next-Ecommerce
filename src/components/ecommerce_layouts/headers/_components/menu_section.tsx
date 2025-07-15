@@ -19,7 +19,7 @@ type MenuProps = {
 function MenuSection({ navMenu }: MenuProps) {
   return (
 
-    <ul className="hidden  lg:flex flex-row justify-center gap-5  z-50 w-full  h-full  text-sm font-medium ">
+    <ul className="hidden  lg:flex flex-row justify-center gap-5  z-50   h-full  text-sm font-medium ">
 
       {navMenu.map((menu, idx) => (
         <li key={idx} className=" group flex flex-col items-center justify-center ">

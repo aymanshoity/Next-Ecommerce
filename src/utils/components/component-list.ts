@@ -15,6 +15,7 @@ import Header5 from "@/components/ecommerce_layouts/headers/header5";
 import Header6 from "@/components/ecommerce_layouts/headers/header6";
 import Header7 from "@/components/ecommerce_layouts/headers/header7";
 import Header8 from "@/components/ecommerce_layouts/headers/header8";
+import Header9 from "@/components/ecommerce_layouts/headers/header9";
 import SubHeader1 from "@/components/ecommerce_layouts/headers/subheader1";
 import { SubHeader2 } from "@/components/ecommerce_layouts/headers/subheader2";
 import { BasicProductPage } from "@/components/ecommerce_layouts/product/basic_product_page";
@@ -46,6 +47,7 @@ export const Headers={
    header6: Header6,
    header7: Header7,
    header8: Header8,
+   header9: Header9,
 }
 export const SubHeaders={
     subheader1:SubHeader1,

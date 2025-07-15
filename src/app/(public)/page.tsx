@@ -13,6 +13,7 @@ import NewArrivalProducts from "@/components/ecommerce_layouts/landing_page_layo
 import { ClientsDiary } from "@/components/ecommerce_layouts/landing_page_layout/clothing/testimonial.tsx/clients_diary";
 import Dropdown from "@/components/ecommerce_layouts/landing_page_layout/electronics/banner/Dropdown/dropdown";
 import TechSlider from "@/components/ecommerce_layouts/landing_page_layout/electronics/banner/slider";
+
 import TechCategory from "@/components/ecommerce_layouts/landing_page_layout/electronics/category/category";
 import TechLocation from "@/components/ecommerce_layouts/landing_page_layout/electronics/location/location";
 import TechProducts from "@/components/ecommerce_layouts/landing_page_layout/electronics/products/products";
@@ -22,21 +23,20 @@ export default function Home() {
   return (
     <>
       {/* clothing  */}
-      <BannerSlider />
+      {/* <BannerSlider />
       <ProductCollections/>
       <Grid3 />
       <NewArrivalProducts />
-      {/* <BannerBasic/> */}
       <Offer />
       <Address/>
-      <ClientsDiary />
+      <ClientsDiary /> */}
       {/* electronic product */}
-      {/* <Dropdown />
+      {/* <Dropdown /> */}
       <TechSlider />
       <TechServices />
       <TechCategory />
       <TechLocation />
-      <TechProducts />  */}
+      <TechProducts /> 
     </>
   );
 }

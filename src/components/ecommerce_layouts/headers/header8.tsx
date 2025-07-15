@@ -5,6 +5,8 @@ import Link from "next/link";
 import MobileMenu from "./_components/mobile_menu";
 import MenuSection from "./_components/menu_section";
 import AuthBar from "./_components/auth_bar";
+import { Button } from "@/components/ui/button";
+import { Search } from "lucide-react";
 
 type HeaderProps ={
   navMenu: {
@@ -32,7 +34,7 @@ export default function Header8({navMenu,sidebarMenu}: HeaderProps) {
 
   return (
     <nav className="bg-white   shadow-md ">
-    <div className="container-ecommerce relative bg-background md:px-10 px-5  h-fit">
+    <div className="container-ecommerce relative bg-background   h-fit">
       <section className="my-3 hidden lg:flex items-center justify-center">
         {/* Logo */}
         <Link href="/" className=" text-center lg:text-2xl md:text-xl font-semibold ">
@@ -50,7 +52,12 @@ export default function Header8({navMenu,sidebarMenu}: HeaderProps) {
             LOGO
           </Link>
           {/* Search Filter */}
-          <Input className="w-1/2 hidden  lg:flex " type="text" placeholder="Search Product..." />
+          <div className="hidden lg:flex  items-center  ">
+          <input placeholder='search products' className="w-[400px] bg-white h-10 border-2 border-black/20   rounded-full p-2  font-medium" />
+          <Button className="rounded-full -ml-10" size={'sm'} type="submit" variant={"default"}>
+            <Search className="text-white my-2"  size={3}/>
+          </Button>
+        </div>
         </div>
 
         {/* Center - Desktop Menu */}

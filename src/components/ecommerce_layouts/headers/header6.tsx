@@ -5,6 +5,8 @@ import Link from "next/link";
 import MobileMenu from "./_components/mobile_menu";
 import MenuSection4 from "./_components/menu_section4";
 import AuthBar from "./_components/auth_bar";
+import { Search } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 type HeaderProps ={
   navMenu: {
@@ -43,7 +45,12 @@ export default function Header6({navMenu,sidebarMenu}: HeaderProps) {
           LOGO
         </Link>
         {/* Search Filter */}
-        <Input className="w-[300px] hidden lg:flex   " type="text" placeholder="Search Product..." />
+        <div className="hidden lg:flex  items-center  mr-5">
+          <input placeholder='search products' className="w-full bg-white h-10 border-2 border-black/20  ml-5 rounded-full p-2  font-medium" />
+          <Button className="rounded-full -ml-10" size={'sm'} type="submit" variant={"default"}>
+            <Search className="text-white my-2"  size={3}/>
+          </Button>
+        </div>
       </div>
 
       {/* Center - Desktop Menu */}
