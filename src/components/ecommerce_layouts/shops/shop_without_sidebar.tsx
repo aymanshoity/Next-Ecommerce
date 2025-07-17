@@ -22,45 +22,48 @@ function Shop1(category: any) {
    const max = searchParams.get('max') ? Number(searchParams.get('max')) : 999999999999999;
    const raw = searchParams.get('attribute');
    let attributeArray: any[] = raw ? raw.split(',') : [];
-   const { data: products, isLoading } = useQuery({
-      queryKey: ['getAllProducts', { page: page, pageSize: pageSize, category: category, brand: brand, attributeArray: attributeArray, min: min, max: max }],
-      queryFn: get_all_products,
-   });
-
-   console.log(products)
-    const { data: filters, isLoading: filtersIsLoading  } = useQuery({ 
-          queryKey: ['getAllFilters', {category: category, brand:brand }], 
-          queryFn: get_all_filters,
-       });
+   console.log(gridNum)
    const gridClasses: Record<number, string> = {
       2: "xl:grid-cols-2",
       3: "xl:grid-cols-3",
       4: "xl:grid-cols-4",
       6: "xl:grid-cols-6",
    };
+   console.log(gridClasses[gridNum])
+   const { data: products, isLoading } = useQuery({
+      queryKey: ['getAllProducts', { page: page, pageSize: pageSize, category: category, brand: brand, attributeArray: attributeArray, min: min, max: max }],
+      queryFn: get_all_products,
+   });
+
+   console.log(products)
+   const { data: filters, isLoading: filtersIsLoading } = useQuery({
+      queryKey: ['getAllFilters', { category: category, brand: brand }],
+      queryFn: get_all_filters,
+   });
+
    return (
       <div className='bg-white  w-full my-4 '>
-          <div className=' mb-5'>
-            {!filtersIsLoading && <FilterDropdown filters={filters} showCategory={true} category={category} />}
-         </div>
-         <div className='hidden  lg:flex lg:flex-row lg:items-center  lg:visible gap w-full lg:justify-end my-4'>
-            {
-               [2, 3, 4].map((num, ind) => (
-                  <Button className='cursor-pointer ' onClick={() => setGridNum(num)} variant={'ghost'} key={ind}>
-                     {num == 2 ? <Columns2 size={16} /> : null}
-                     {num == 3 ? <Columns3 size={16} /> : null}
-                     {num == 4 ? <Columns4 size={16} /> : null}
+         <div className='lg:flex flex-col items-end hidden md:flex  xl:visible gap w-full justify-end my-4'>
+            <div className=''>
+               {
+               [2,3,4].map((num, ind) => (
+                  <Button className='cursor-pointer ml-2' onClick={() => setGridNum(num)} variant={'secondary'} key={ind}>
+                  {num == 2 ? <Columns2 size={16} /> : null}
+                  {num == 3 ? <Columns3 size={16} /> : null}
+                  {num == 4 ? <Columns4 size={16} /> : null}
                   </Button>
                ))
             }
-
-
-            {/* {!filtersIsLoading && <FilterDropdown filters={filters} showCategory={true} category={category} />} */}
+            </div>
+          
+         
+           {!filtersIsLoading && <FilterDropdown filters={filters} showCategory={true} category={category} />}
          </div>
+         
          <div className='lg:hidden mb-5  lg:p-4'>
             {!filtersIsLoading && <FilterDrawer filters={filters} showCategory={true} category={category} />}
          </div>
-        
+
 
          <div className='md:w-5/5'>
             <div className={clsx("h-fit grid gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3",

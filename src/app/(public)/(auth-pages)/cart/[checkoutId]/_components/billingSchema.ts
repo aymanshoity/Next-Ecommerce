@@ -14,7 +14,7 @@ export const billingSchema = z.object({
       .min(8, { message: 'Contact number should be at least 8 digits ' })
       .max(15, { message: 'Contact number should be at least 15 digits' }),
    billingAddress: z.string()
-      .min(5, { message: 'Address is too short' })
+      .min(1, { message: 'Address is too short' })
       .max(100, { message: 'Address is too long' })
       .regex(/^[A-Za-z0-9\s.,#\/\-]+$/, "Invalid signs in address"),
    billingCountry: z.string().min(1, { message: 'Please provide your country  here' }),
@@ -28,7 +28,7 @@ export const billingSchema = z.object({
       .min(8, { message: 'Billing number should be at least 8 digits ' })
       .max(15, { message: 'Billing number should be at least 15 digits' }),
    shippingAddress: z.string()
-      .min(5, { message: 'Address is too short' })
+      .min(1, { message: 'Address is too short' })
       .max(100, { message: 'Address is too long' })
       .regex(/^[A-Za-z0-9\s.,#\/\-]+$/, "Invalid signs in address"),
    shippingCountry: z.string().min(1, { message: 'it is required' }),

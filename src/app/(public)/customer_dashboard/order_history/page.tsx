@@ -118,7 +118,7 @@ function OrderHistory({ }: Props) {
               <TableCell className="text-right">{invoice?.delivery_method} </TableCell>
               <TableCell className="text-right">{invoice?.payment} </TableCell>
               <TableCell className="text-right">{invoice?.due} </TableCell>
-              <TableCell className="text-right"><Link href={`/invoice/${invoice.id}`}>View Invoice</Link></TableCell>
+              <TableCell className="text-right"><Link href={`/customer_dashboard/invoice/${invoice.id}`}>View Invoice</Link></TableCell>
             </TableRow>
           ))}
         </TableBody>

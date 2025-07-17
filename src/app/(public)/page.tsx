@@ -12,11 +12,14 @@ import Offer from "@/components/ecommerce_layouts/landing_page_layout/clothing/o
 import NewArrivalProducts from "@/components/ecommerce_layouts/landing_page_layout/clothing/products/new_arrival";
 import { ClientsDiary } from "@/components/ecommerce_layouts/landing_page_layout/clothing/testimonial.tsx/clients_diary";
 import Dropdown from "@/components/ecommerce_layouts/landing_page_layout/electronics/banner/Dropdown/dropdown";
+import TechImageGrid from "@/components/ecommerce_layouts/landing_page_layout/electronics/banner/grid";
 import TechSlider from "@/components/ecommerce_layouts/landing_page_layout/electronics/banner/slider";
 
 import TechCategory from "@/components/ecommerce_layouts/landing_page_layout/electronics/category/category";
 import TechLocation from "@/components/ecommerce_layouts/landing_page_layout/electronics/location/location";
+import TechOffer from "@/components/ecommerce_layouts/landing_page_layout/electronics/offer/offer";
 import TechProducts from "@/components/ecommerce_layouts/landing_page_layout/electronics/products/products";
+import SellingProducts from "@/components/ecommerce_layouts/landing_page_layout/electronics/sale/sellingProducts";
 import TechServices from "@/components/ecommerce_layouts/landing_page_layout/electronics/services/services";
 
 export default function Home() {
@@ -36,7 +39,11 @@ export default function Home() {
       <TechServices />
       <TechCategory />
       <TechLocation />
-      <TechProducts /> 
+      <TechOffer/>
+      <TechProducts />
+      
+      <TechImageGrid/>
+      <SellingProducts/> 
     </>
   );
 }

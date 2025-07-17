@@ -1,14 +1,9 @@
 "use client"
 import React, { useEffect, useRef, useState } from 'react'
-// import CategoryBox from './_components/_others/category-box';
-// import FilterSideBar from './_components/_others/filter-sidebar';
 import FilterDrawer from './_components/_others/filter-drawer';
 import FilterSideBar2 from './_components/_others/filter-sidebar2';
 import clsx from "clsx";
-// import { Filter } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-// import FilterDropdown from './_components/_others/filter-dropdown';
-// import BasicCard from './_components/basic-card';
 import SliderCard from './_components/slider-card';
 import BasicCard from './_components/basic-card';
 import FilterDropdown from './_components/_others/filter-dropdown';
@@ -38,7 +33,7 @@ function Shop2(category: any) {
       4: "xl:grid-cols-4",
       6: "xl:grid-cols-6",
    };
-
+console.log(gridClasses[gridNum])
     const { data: products, isLoading  } = useQuery({ 
        queryKey: ['getAllProducts', { page: page, pageSize: pageSize, category: category, brand:brand, attributeArray:attributeArray, min:min, max:max }], 
        queryFn: get_all_products,
@@ -54,19 +49,21 @@ function Shop2(category: any) {
 
    return (
       <div className='bg-white  w-full  '>
-         <div className='lg:flex flex-row items-center hidden md:flex  xl:visible gap w-full justify-end my-4'>
-            {
+         <div className='lg:flex flex-col items-end hidden md:flex  xl:visible gap w-full justify-end my-4'>
+            <div className=''>
+               {
                [2,3,4].map((num, ind) => (
-                  <Button className='cursor-pointer ' onClick={() => setGridNum(num)} variant={'ghost'} key={ind}>
+                  <Button className='cursor-pointer ml-2' onClick={() => setGridNum(num)} variant={'secondary'} key={ind}>
                   {num == 2 ? <Columns2 size={16} /> : null}
                   {num == 3 ? <Columns3 size={16} /> : null}
                   {num == 4 ? <Columns4 size={16} /> : null}
                   </Button>
                ))
             }
+            </div>
           
          
-           {/* {!filtersIsLoading && <FilterDropdown filters={filters} showCategory={true} category={category} />} */}
+           {!filtersIsLoading && <FilterDropdown filters={filters} showCategory={true} category={category} />}
          </div>
          
          <section className='w-full flex md:flex-row flex-col mb-10  gap-10'>

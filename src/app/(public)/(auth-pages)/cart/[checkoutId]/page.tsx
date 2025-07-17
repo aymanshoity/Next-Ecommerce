@@ -10,6 +10,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useForm, SubmitHandler, set } from "react-hook-form";
 import { Input } from '@/components/ui/input';
+import { toast } from "sonner"
 import {
    Select,
    SelectContent,
@@ -147,8 +148,8 @@ function CartCheckout() {
          shippingCity: "",
          shippingPostalCode: "",
          shippingPhone: '',
-         shippingMethod: shippingMethods[0]?.title ||"",
-         paymentMethod: paymentMethods[0]?.label ||"",
+         shippingMethod: shippingMethods[0]?.title || "",
+         paymentMethod: paymentMethods[0]?.label || "",
          terms: false,
       }
    });
@@ -201,8 +202,8 @@ function CartCheckout() {
             shippingCity: "",
             shippingPostalCode: "",
             shippingPhone: '',
-            shippingMethod: shippingMethods[0]?.title ||"",
-            paymentMethod: paymentMethods[0]?.label ||"",
+            shippingMethod: shippingMethods[0]?.title || "",
+            paymentMethod: paymentMethods[0]?.label || "",
             terms: false,
          });
       }
@@ -249,7 +250,7 @@ function CartCheckout() {
             state: data?.billingState,
             country: data?.billingCountry
          },
-         products: cart?.map((item:any, idx:number) => {
+         products: cart?.map((item: any, idx: number) => {
             return (
                {
                   product_variation_id: item?.id,
@@ -264,7 +265,16 @@ function CartCheckout() {
             console.log(result)
             if (result !== undefined) {
                dispatch(clearCart())
-               router.push(`/invoice/${result?.id}`)
+               toast("Purchase Successful!!!", {
+                  description: "Your order has been placed!",
+                  // action: {
+                  //    label: "Undo",
+                  //    onClick: () => console.log("Undo"),
+                  // },
+               })
+             {user?.email && router.push(`/customer_dashboard/invoice/${result?.id}`)}
+             {!user?.email && router.push(`/`)}
+               
             }
          })
 
@@ -347,7 +357,7 @@ function CartCheckout() {
                                  <FormItem>
                                     <FormLabel>Email</FormLabel>
                                     <FormControl>
-                                       <Input disabled type="email" placeholder="Enter your email" {...field}
+                                       <Input type="email" placeholder="Enter your email" {...field}
                                        />
                                     </FormControl>
                                     <FormMessage />
@@ -441,7 +451,7 @@ function CartCheckout() {
                                  <FormItem>
                                     <FormLabel>State *</FormLabel>
                                     <Select
-                                    value={field.value}
+                                       value={field.value}
                                        onValueChange={(value) => {
                                           const selected = selectedCountryObj?.states?.find(s => s.name === value);
                                           if (selected) {
@@ -481,8 +491,9 @@ function CartCheckout() {
                                  <FormItem>
                                     <FormLabel>City *</FormLabel>
                                     <Select
-                                    value={field.value}
-                                       onValueChange={(value) => {field.onChange(value);
+                                       value={field.value}
+                                       onValueChange={(value) => {
+                                          field.onChange(value);
                                        }}
                                        disabled={!selectedState?.cities?.length}
                                     >

@@ -1,10 +1,6 @@
 "use client"
 import Image from 'next/image';
-import Link from 'next/link';
 import React, { useEffect, useState, useRef } from 'react'
-import Modal1 from '../../shops/_components/_others/modal1';
-import { ChartNoAxesColumnDecreasing, Heart } from 'lucide-react';
-// Import Swiper React components
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 // Import Swiper styles
@@ -100,7 +96,8 @@ function RelatedProduct({ id }: ItemIdProps) {
             className="mySwiper "
          >
             {
-               restProducts.map(item => <SwiperSlide style={{ width: '250' }} className='border ' key={item.id}>
+               restProducts.map(item => 
+               <SwiperSlide style={{ width: '250' }} className='border ' key={item.id}>
 
                   <div className=' relative product_card '
                      onMouseEnter={() => setHover(item?.id)}
