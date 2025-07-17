@@ -7,13 +7,24 @@ import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
 import PhoneInput from 'react-phone-input-2'
 import 'react-phone-input-2/lib/style.css'
+import { useDispatch, useSelector } from "react-redux"
+import { updateUserProfile } from "@/redux/features/user/userSlice"
+import { toast } from "sonner"
+import { set } from "zod"
 
 type Inputs = {
   phone: string,
   terms_condition: boolean,
 }
 
-function ChangePhoneNumber() {
+type profileProps = {
+  reload: boolean,
+  setReload: React.Dispatch<React.SetStateAction<boolean>>,
+}
+
+function ChangePhoneNumber({ reload, setReload }: profileProps) {
+  const dispatch=useDispatch()
+  const user=useSelector((state:any)=>state.user?.userInfo)
   const {
     register,
     handleSubmit,
@@ -22,7 +33,13 @@ function ChangePhoneNumber() {
     formState: { errors },
   } = useForm<Inputs>()
 
-  const onSubmit: SubmitHandler<Inputs> = (data) => console.log(data)
+  const onSubmit: SubmitHandler<Inputs> = (data) => {
+    console.log(data)
+    dispatch(updateUserProfile({ ...user,phone: data.phone }))
+    setReload(!reload)
+    setIsChecked(!isChecked) // Reset checkbox state after submission
+    toast("Updated", { description: `Phone Number Updated`, })
+  }
 
   const [isChecked, setIsChecked] = useState(false)
 
@@ -41,7 +58,7 @@ function ChangePhoneNumber() {
             htmlFor="terms"
             className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
           >
-            Accept terms and conditions
+            Change Phone Number
           </label>
         </div>
 
@@ -57,7 +74,7 @@ function ChangePhoneNumber() {
                 rules={{ required: true }}
                 render={({ field }) => (
                   <PhoneInput
-                    country={'us'}
+                    country={'bd'}
                     value={field.value}
                     onChange={(phone) => field.onChange(phone)}
                     inputProps={{

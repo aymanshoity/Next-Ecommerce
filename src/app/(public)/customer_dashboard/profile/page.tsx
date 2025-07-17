@@ -1,8 +1,9 @@
 'use client'
-import React, { useState } from 'react'
+import React, { useEffect } from 'react'
 import { useForm, SubmitHandler, Controller } from "react-hook-form"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { toast } from "sonner"
 import {
   Select,
   SelectContent,
@@ -13,89 +14,162 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { Button } from '@/components/ui/button'
-import { Divide } from 'lucide-react'
+import { Form, FormField, FormItem, FormLabel, FormControl, FormMessage } from "@/components/ui/form"
 import ChangePhoneNumber from './_components/ChangePhoneNumber'
+import { useDispatch, useSelector } from 'react-redux'
+import { updateUserProfile } from '@/redux/features/user/userSlice'
 
 type Inputs = {
-  username: string,
-  email: string,
-  phone: string,
-  gender: string,
-  terms_condition: boolean,
+  name: string;
+  email: string;
+  phone: string;
+  gender: string;
 }
 
 function CustomerProfile() {
-  const {
-    register,
-    handleSubmit,
-    watch, control,
-    formState: { errors },
-  } = useForm<Inputs>()
-  const onSubmit: SubmitHandler<Inputs> = (data) => console.log(data)
+  const user=useSelector((state:any)=>state.user.userInfo)
+  const [reload,setReload]=React.useState(false);
+  const form = useForm<Inputs>({
+    defaultValues: {
+      name: user?.name || "",
+      email: user?.email || "",
+      phone: user?.phone || "",
+      gender: user?.gender || "",
+    }
+  });
+  useEffect(()=>{
+    form.reset({
+      name: user?.name || "",
+      email: user?.email || "",
+      phone: user?.phone || "",
+      gender: user?.gender || "",
+  })
+  },[reload])
+  const dispatch=useDispatch()
+  const onSubmit: SubmitHandler<Inputs> = (data) => {
+    console.log(data)
+    dispatch(updateUserProfile(data))
+    toast("Updated", { description: `User Profile Updated`, })
+    form.reset({
+      name: user.name || "",
+      email: user.email || "",
+      phone: user.phone || "",
+      gender: user.gender || "",
+    });
+  };
 
-
-  // console.log(watch("example"))
   return (
     <div className='w-full'>
-      <h1 className='text-center lg:hidden my-10 font-semibold text-2xl'> My Profile</h1>
-      <form onSubmit={handleSubmit(onSubmit)} className='grid lg:grid-cols-2 grid-cols-1 gap-5'>
-        {/* register your input into the hook by invoking the "register" function */}
-        <div className="grid w-full  items-center gap-4">
-          <Label >User Name</Label>
-          <Input type="text" placeholder="Username"  {...register("username", { required: true })} />
-          {errors.username && <span className="text-red-500 text-xs">This field is required</span>}
-        </div>
-
-
-
-        <div className="grid w-full  items-center gap-4">
-          <Label htmlFor="email">Email</Label>
-          <Input type="email" id="email" placeholder="Email"  {...register("email", { required: true })} />
-          {errors.email && <span className="text-red-500 text-xs">This field is required</span>}
-        </div>
-
-        <div className="grid w-full  items-center gap-4">
-          <Label >Phone Number</Label>
-          <Input type="text" placeholder="Phone Number"  {...register("phone", { required: true })} />
-          {errors.phone && <span className="text-red-500 text-xs">This field is required</span>}
-        </div>
-
-        <div className="grid w-full items-center gap-4">
-          <Label>Gender</Label>
-          <Controller
-            name="gender"
-            control={control}
-            rules={{ required: true }}
+      <h1 className='text-center lg:hidden my-10 font-semibold text-2xl'>My Profile</h1>
+      
+      <Form {...form}>
+        <form onSubmit={form.handleSubmit(onSubmit)} className='grid lg:grid-cols-2 grid-cols-1 gap-5'>
+          {/* name Field */}
+          <FormField
+            control={form.control}
+            name="name"
             render={({ field }) => (
-              <Select onValueChange={field.onChange} value={field.value}>
-                <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Select Gender" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectGroup>
-                    <SelectLabel>Gender</SelectLabel>
-                    <SelectItem value="male">Male</SelectItem>
-                    <SelectItem value="female">Female</SelectItem>
-                    <SelectItem value="other">Other</SelectItem>
-                  </SelectGroup>
-                </SelectContent>
-              </Select>
+              <FormItem>
+                <FormLabel>User Name</FormLabel>
+                <FormControl>
+                  <Input 
+                    type="text" 
+                    placeholder="name"  
+                    {...field} 
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
             )}
+            rules={{ required: "name is required" }}
           />
-          {errors.gender && <span className="text-red-500 text-xs">This field is required</span>}
-        </div>
 
+          {/* Email Field */}
+          <FormField
+            control={form.control}
+            name="email"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Email</FormLabel>
+                <FormControl>
+                  <Input 
+                  disabled
+                    type="email" 
+                    placeholder="Email"  
+                    {...field} 
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+            rules={{ 
+              required: "Email is required",
+              pattern: {
+                value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
+                message: "Invalid email address"
+              }
+            }}
+          />
 
-        <Button variant={'default'} type="submit" className='w-fit'>Submit</Button>
+          {/* Phone Field */}
+          <FormField
+            control={form.control}
+            name="phone"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Phone Number</FormLabel>
+                <FormControl>
+                  <Input 
+                    type="tel" 
+                    placeholder="Phone Number"  
+                    {...field} 
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+            rules={{ 
+              required: "Phone number is required",
+              pattern: {
+                value: /^[0-9+\- ]+$/,
+                message: "Invalid phone number"
+              }
+            }}
+          />
 
+          {/* Gender Field */}
+          <FormField 
+            control={form.control}
+            name="gender"
+            render={({ field }) => (
+              <FormItem className='w-full'>
+                <FormLabel>Gender</FormLabel>
+                <Select  onValueChange={field.onChange} value={field.value}>
+                  <FormControl>
+                    <SelectTrigger className='w-full'>
+                      <SelectValue placeholder="Select Gender" />
+                    </SelectTrigger>
+                  </FormControl>
+                  <SelectContent>
+                    <SelectGroup>
+                      <SelectLabel>Gender</SelectLabel>
+                      <SelectItem value="male">Male</SelectItem>
+                      <SelectItem value="female">Female</SelectItem>
+                      <SelectItem value="other">Other</SelectItem>
+                    </SelectGroup>
+                  </SelectContent>
+                </Select>
+                <FormMessage />
+              </FormItem>
+            )}
+            rules={{ required: "Gender is required" }}
+          />
 
-
-
-
-
-      </form>
-     
-            <ChangePhoneNumber/>
+          <Button variant={'default'} type="submit" className='w-fit'>Submit</Button>
+        </form>
+      </Form>
+      
+      <ChangePhoneNumber reload={reload} setReload={setReload} />
     </div>
   )
 }

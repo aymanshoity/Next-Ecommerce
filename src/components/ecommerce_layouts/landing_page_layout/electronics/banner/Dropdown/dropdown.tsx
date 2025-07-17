@@ -118,20 +118,20 @@ function Dropdown({ }: Props) {
    const [isSubmenuOpen, setIsSubmenuOpen] = useState(false);
    const [openMobileSubmenu, setOpenMobileSubmenu] = useState<string | null>(null);
    return (
-      <section className='my-20 container  h-[10px] relative'>
-         <div className="absolute top-0 left-0  z-50">
+      <section className=' h-fit relative'>
+         <div className="cursor-pointer top-0 left-0  z-50">
             <button
                onClick={() => setIsOpen(!isOpen)}
-               className="border flex h-full md:w-[220px] w-full items-center justify-between font-medium text-white outline-none bg-black px-4 py-2 rounded"
+               className=" flex h-full md:w-[220px] w-full items-center gap-5 font-medium outline-none  py-2 rounded"
             >
-               <span className='flex gap-2'><Menu />CATEGORIES</span>
+               <span className='flex gap-2'><Menu  className=''/>CATEGORIES</span>
                <span>
                   {isOpen ? <ChevronUp className="size-4" /> : <ChevronDown className="size-4" />}
                </span>
             </button>
             {/* dekstop */}
             <div
-               className={`hidden  lg:grid  bg-white z-50   text-zinc-400 transition-all duration-300 ease-in-out ${isOpen ? 'grid-rows-[1fr]  pt-3 opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
+               className={`hidden absolute lg:grid  bg-white z-50   text-zinc-400 transition-all duration-300 ease-in-out ${isOpen ? 'grid-rows-[1fr]  mt-3 opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
             >
                <div className=" overflow-visible text-sm rounded-md">
                   <ul className='w-[220px] border relative overflow-visible'>

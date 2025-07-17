@@ -58,14 +58,14 @@ const slides = [
 ];
 
 
-const groupSlides = (slides, itemsPerGroup = 2) => {
+const groupSlides = (slides:any, itemsPerGroup = 2) => {
    const grouped = [];
    for (let i = 0; i < slides.length; i += itemsPerGroup) {
       grouped.push(slides.slice(i, i + itemsPerGroup));
    }
    return grouped;
 };
-const groupSlidesMobile = (slides, itemsPerGroup = 1) => {
+const groupSlidesMobile = (slides:any, itemsPerGroup = 1) => {
    const grouped = [];
    for (let i = 0; i < slides.length; i += itemsPerGroup) {
       grouped.push(slides.slice(i, i + itemsPerGroup));
@@ -90,9 +90,9 @@ export const ClientsDiary: React.FC = () => {
    };
 
    return (
-      <div className="container mt-20">
-         <h1 className='my-5 text-2xl md:text-left text-center font-semibold'>What Our Client&apos;s Say....</h1>
-         <Separator className="my-4 bg-black" />
+      <div className="container-ecommerce mt-20">
+         <h1 className='my-5 text-2xl text-center font-semibold'>WHAT OUR CLIENT&apos;S SAY....</h1>
+         {/* <Separator className="my-4 bg-black" /> */}
          <div className="w-full lg:h-[500px]  py-10 flex lg:flex-row flex-col justify-center gap-10 lg:gap-0 lg:justify-between">
             <div className="flex-1 flex flex-col justify-between gap-5 lg:gap-0">
                <div className="relative w-full h-[500px] md:h-[350px] overflow-hidden">
@@ -104,7 +104,7 @@ export const ClientsDiary: React.FC = () => {
                         className={`absolute inset-0 transition-opacity duration-1000 hidden xl:flex  xl:flex-row gap-5 px-5
                   ${index === currentIndex ? "opacity-100" : "opacity-0"}`}
                      >
-                        {group.map((slide) => (
+                        {group.map((slide:any) => (
                            <div key={slide.id} className="w-full lg:w-1/2 h-full p-5  rounded bg-white">
 
                               <div className="flex  flex-row items-center  mb-3">

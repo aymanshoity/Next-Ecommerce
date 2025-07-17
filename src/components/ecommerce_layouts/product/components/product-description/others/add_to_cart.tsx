@@ -46,8 +46,8 @@ function AddToCart({
 
 
    return (
-      <div className='flex  w-full gap-5 mb-8'>
-         <div className='flex items-center gap-5 border p-2'>
+      <div className='flex md:flex-row flex-col  w-full gap-5 mb-8 '>
+         <div className='flex md:w-fit w-full justify-between items-center gap-5 border p-2'>
             <Button variant="ghost" onClick={() => {
                if (count === 1) return setCount(1)
                else return setCount(count - 1)
@@ -71,10 +71,10 @@ function AddToCart({
             onClick={() => {
                setDisabled(true);
                setContent(
-                  <>
+                  <span className='flex gap-1 items-center'>
                      <Loader2 className="animate-spin mr-2" />
                      Please Wait
-                  </>
+                  </span>
                );
                cartItemSend.current.quantity = count;
                setTimeout(() => {

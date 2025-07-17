@@ -21,9 +21,11 @@ import { count } from 'console';
 import { useDispatch, useSelector } from 'react-redux';
 import { decrementCartItem, incrementCartItem, removeItemFromCart } from '@/redux/features/cart/cartSlice';
 import store from '@/redux/store';
+import { useRouter } from 'next/navigation';
 
 
 function CartPage() {
+   const router=useRouter()
    const totalPrice = useRef(0)
    const dispatch=useDispatch()
    const cart = useSelector((state:RootState) =>state.cart.cart)
@@ -31,24 +33,10 @@ function CartPage() {
    const calculationResult = useSelector((state:RootState) =>state.cart.calculationResult);
    const couponCode = "DISCOUNT10"
    const couponCodeInput = useRef(' ')
-   // const handleCouponValidation = () => {
-   //    if (couponCodeInput.current === couponCode) {
-   //       const couponDiscount = parseFloat(((calculationResult?.totalPrice - calculationResult?.product_totalDiscount + calculationResult?.product_totalVat) * 0.1).toFixed(2));
-   //       console.log(couponDiscount)
-   //        setCountTotal((calculationResult?.totalPrice - calculationResult?.product_totalDiscount + calculationResult?.product_totalVat) -couponDiscount)
-   //       alert("Coupon code applied successfully")
-
-   //    } else {
-   //       alert("Invalid coupon code")
-   //    }
-
-   // }
-
-
-
+  
    return (
 
-      <div className='container my-24'>
+      <div className='container-ecommerce my-24'>
          <div className='flex md:flex-row flex-col md:items-start  justify-between '>
             <h1 className=' text-2xl  font-semibold mb-10'>My Shopping Cart</h1>
             <Link className=' flex justify-end mb-5' href='/shop'>
@@ -109,7 +97,7 @@ function CartPage() {
                {cart.map((invoice, idx) => (
                   <div key={idx} className='flex flex-row items-start gap-5 my-5 border-b-2 p-2'>
 
-                     <Image style={{ height: '100%' }} className='rounded-md' width={120} height={180} src='/product_image/bag.png' alt='dress' />
+                     <Image style={{ height: '100%' }} className='rounded-md' width={120} height={180} src={invoice?.image} alt='dress' />
                      <div className='flex-1 flex flex-col gap-2 w-full'>
                         <div className=' flex flex-row items-center justify-between w-full'>
                            <h1 className='font-semibold '>{invoice.name}</h1> <Trash2 onClick={() => dispatch(removeItemFromCart(invoice))} className='text-red-600 size-[20px]  cursor-pointer  ' />
@@ -149,10 +137,7 @@ function CartPage() {
             <div className='lg:w-[30%] w-full '>
                <div className='hidden lg:flex flex-col p-5 gap-5 border  shadow-md'>
                   <h1 className='font-semibold text-xl'>Order Summary</h1>
-                  <div className='flex gap-5'>
-                     <Input onChange={(e) => couponCodeInput.current = e.target.value} />
-                     {/* <Button onClick={handleCouponValidation} variant={"default"} className='cursor-pointer'>Apply</Button> */}
-                  </div>
+                 
                   <div className='flex justify-between'><h1>SubTotal</h1><h1>$ {calculationResult?.totalPrice} </h1></div>
                   <hr />
                   <div className='flex justify-between'><h1>Vat Included</h1><h1>$ {calculationResult?.single_product_totalVat}</h1></div>
@@ -173,15 +158,11 @@ function CartPage() {
                   <hr />
                   <div className='flex justify-between'><h1>Discounted Amount</h1><h1>{calculationResult?.single_product_totalDiscount}</h1></div>
                   <hr />
-                  <div className='flex gap-10 '>
-                     <Input className='w-[150px]' />
-                     <Button variant={"secondary"} className='cursor-pointer'>Apply</Button>
-                  </div>
-                  <hr />
+                 
                   <div className='flex justify-between font-bold'><h1>Total Amount</h1><h1>$ {calculationResult?.product_sum_without_delivery_charge}</h1></div>
-                  <Link className='mt-5' href={`/cart/${1}`}>
-                     <Button variant={"default"} className='w-full cursor-pointer'>CHECKOUT</Button>
-                  </Link>
+                 
+                  <Button onClick={()=>router.push(`/cart/1`)} variant={"default"} className='w-full cursor-pointer'>CHECKOUT</Button>
+                 
                </div>
             </div>
          </div>

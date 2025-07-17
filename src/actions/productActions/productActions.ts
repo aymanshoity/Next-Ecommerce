@@ -29,7 +29,7 @@ export const getAllProducts = async (
 
   try {
     const config = await getConfig();
-    const response = await Axios.get<any>(`/api/v1/products/all?page=${page}&pageSize=${pageSize}}`, config);
+    const response = await Axios.get<any>(`products/all?page=${page}&pageSize=${pageSize}}`, config);
     if (response?.status === 200) {
       return response.data;
     }
@@ -61,7 +61,7 @@ export const getSingleProduct = async (props: GetSingleProductsProps): Promise<a
 
   try {
     const config = await getConfig();
-    const response = await Axios.get<any>(`/api/v1/products/${id}`, config);
+    const response = await Axios.get<any>(`products/${id}`, config);
     if (response?.status === 200) {
       return response.data;
     }

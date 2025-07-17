@@ -47,11 +47,11 @@ function TechProducts() {
    }
    console.log(homeproducts?.data, 'homeproducts');
    return (
-      <div className='container my-10 '>
+      <div className='container-ecommerce my-10 '>
 
          <h1 className='my-5 text-2xl font-semibold'>Featured</h1>
          {/* <Separator className="my-4 bg-zinc-300" /> */}
-         <div className='w-full grid lg:grid-cols-4 md: md:grid-cols-2 grid-cols-1 gap-5'>
+         <div className='w-full grid lg:grid-cols-6 md: md:grid-cols-3 grid-cols-1 gap-5'>
             {
                homeproducts?.data?.map((item:Product) =>
                (

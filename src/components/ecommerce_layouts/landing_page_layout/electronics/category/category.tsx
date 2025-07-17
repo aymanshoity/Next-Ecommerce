@@ -1,50 +1,34 @@
 import { Separator } from '@/components/ui/separator'
 import React from 'react'
-import tv from  '../../../../../../public/electronic_product_icons/tv.png'
-import action_camera from  '../../../../../../public/electronic_product_icons/action_camera.png'
-import bluetooth_speaker from  '../../../../../../public/electronic_product_icons/bluetoot_speaker.png'
-import charger_fan from  '../../../../../../public/electronic_product_icons/charger_fan.png'
-import drone from  '../../../../../../public/electronic_product_icons/earbuds.png'
-import earbuds from  '../../../../../../public/electronic_product_icons/earbuds.png'
-import earphone from  '../../../../../../public/electronic_product_icons/earphone.png'
-import gaming_console from  '../../../../../../public/electronic_product_icons/gaming_console.png'
-import gimble from  '../../../../../../public/electronic_product_icons/gimble.png'
-import mobile_accessories from  '../../../../../../public/electronic_product_icons/mobile_accessories.png'
-import mobile from  '../../../../../../public/electronic_product_icons/mobile.png'
-import portable_ssd from  '../../../../../../public/electronic_product_icons/portable_ssd.png'
-import portable_wifi_camera from  '../../../../../../public/electronic_product_icons/portable_wifi_camera.png'
-import smart_watch from  '../../../../../../public/electronic_product_icons/smart_watch.png'
-import trimmer from  '../../../../../../public/electronic_product_icons/trimmer.png'
-import weightscale from  '../../../../../../public/electronic_product_icons/weightscale.png'
 import Image from 'next/image'
 import Link from 'next/link'
 
 type Props = {}
 
 const categories = [
-  { icon: tv, name: 'tv' },
-  { icon: action_camera, name: 'action_camera' },
-  { icon: bluetooth_speaker, name: 'bluetooth_speaker' },
-  { icon: charger_fan, name: 'charger_fan' },
-  { icon: drone, name: 'drone' },
-  { icon: earbuds, name: 'earbuds' },
-  { icon: earphone, name: 'earphone' },
-  { icon: gaming_console, name: 'gaming_console' },
-  { icon: gimble, name: 'gimble' },
-  { icon: mobile_accessories, name: 'mobile_accessories' },
-  { icon: mobile, name: 'mobile' },
-  { icon: portable_ssd, name: 'portable_ssd' },
-  { icon: portable_wifi_camera, name: 'portable_wifi_camera' },
-  { icon: smart_watch, name: 'smart_watch' },
-  { icon: trimmer, name: 'trimmer' },
-  { icon: weightscale, name: 'weightscale' },
-  { icon: tv, name: 'tv' },
-  { icon: tv, name: 'tv' },
-]
+  { icon: '/electronic_product_icons/tv.png', name: 'tv' },
+  { icon: '/electronic_product_icons/action_camera.png', name: 'action_camera' },
+  { icon: '/electronic_product_icons/bluetoot_speaker.png', name: 'bluetooth_speaker' },
+  { icon: '/electronic_product_icons/charger_fan.png', name: 'charger_fan' },
+  { icon: '/electronic_product_icons/drone.png', name: 'drone' },
+  { icon: '/electronic_product_icons/earbuds.png', name: 'earbuds' },
+  { icon: '/electronic_product_icons/earphone.png', name: 'earphone' },
+  { icon: '/electronic_product_icons/gaming_console.png', name: 'gaming_console' },
+  { icon: '/electronic_product_icons/gimble.png', name: 'gimble' },
+  { icon: '/electronic_product_icons/mobile_accessories.png', name: 'mobile_accessories' },
+  { icon: '/electronic_product_icons/mobile.png', name: 'mobile' },
+  { icon: '/electronic_product_icons/portable_ssd.png', name: 'portable_ssd' },
+  { icon: '/electronic_product_icons/portable_wifi_camera.png', name: 'portable_wifi_camera' },
+  { icon: '/electronic_product_icons/smart_watch.png', name: 'smart_watch' },
+  { icon: '/electronic_product_icons/trimmer.png', name: 'trimmer' },
+  { icon: '/electronic_product_icons/weightscale.png', name: 'weightscale' },
+  { icon: '/electronic_product_icons/weightscale.png', name: 'weightscale' },
+  { icon: '/electronic_product_icons/weightscale.png', name: 'weightscale' },
+];
 
 function TechCategory({ }: Props) {
   return (
-    <div className='container  '>
+    <div className='container-ecommerce  '>
       <h1 className='my-5 text-2xl'>All Categories</h1>
       {/* <Separator className="my-4 bg-black" /> */}
 

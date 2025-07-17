@@ -13,16 +13,18 @@ import {
 } from "@/components/ui/sheet"
 import { Minus, Plus, Section, ShoppingCart, Trash2 } from 'lucide-react'
 import Image from 'next/image';
-import { Input } from 'antd';
-import Link from 'next/link';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@/redux/store';
 import { decrementCartItem, incrementCartItem, removeItemFromCart } from '@/redux/features/cart/cartSlice';
+import { useRouter } from 'next/navigation';
 
 function CartDrawer() {
    const [open, setOpen] = useState(false);
    const totalPrice = useRef(0)
    const dispatch = useDispatch()
+   const router = useRouter()
+   const user = useSelector((state: RootState) => state.user.is_authenticated)
+   // console.log(user)
    const cart = useSelector((state: RootState) => state.cart.cart)
    const calculationResult = useSelector((state: RootState) => state.cart.calculationResult);
    const couponCode = "DISCOUNT10"
@@ -48,7 +50,7 @@ function CartDrawer() {
                            <Image style={{ height: '100%' }} className='rounded-md' width={120} height={180} src={invoice?.image} alt='dress' />
                            <div className='flex-1 flex flex-col gap-2 w-full'>
                               <div className=' flex flex-row items-center justify-between w-full'>
-                                 <h1 className='font-semibold '>{invoice.name?.slice(0,25)}...</h1> <Trash2 onClick={() => dispatch(removeItemFromCart(invoice))} className='text-red-600 size-[20px]  cursor-pointer  ' />
+                                 <h1 className='font-semibold '>{invoice.name?.slice(0, 25)}...</h1> <Trash2 onClick={() => dispatch(removeItemFromCart(invoice))} className='text-red-600 size-[20px]  cursor-pointer  ' />
                               </div>
 
                               <span className='text-gray-400 text-xs w-full flex gap-2'><h1>Variation: {invoice?.variation} </h1></span>
@@ -84,11 +86,14 @@ function CartDrawer() {
                </SheetDescription>
             </SheetHeader>
             <SheetFooter>
-              
+
                <div className='flex justify-between font-bold'><h1>Total Amount</h1><h1>$ {calculationResult?.product_sum_without_delivery_charge}</h1></div>
-               <Link className='mt-5' href={`/cart/${1}`}>
-                  <Button onClick={() => setOpen(false)} variant={"default"} className='w-full cursor-pointer'>CHECKOUT</Button>
-               </Link>
+            
+                  <Button onClick={() => {
+                   setOpen(false)
+                   router.push(`/cart/1`)
+                  }} variant={"default"} className='mt-5 w-full cursor-pointer'>CHECKOUT</Button>
+              
 
             </SheetFooter>
          </SheetContent>

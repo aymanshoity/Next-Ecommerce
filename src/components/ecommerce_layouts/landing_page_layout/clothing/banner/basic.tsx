@@ -5,7 +5,7 @@ type Props = {}
 function BannerBasic({ }: Props) {
   return (
 
-    <div className='container  my-20'>
+    <div className='container-ecommerce  my-20'>
       <div className="relative w-full pb-[56.25%]  overflow-hidden">
         <iframe
           className="absolute top-0 left-0 w-full h-full"

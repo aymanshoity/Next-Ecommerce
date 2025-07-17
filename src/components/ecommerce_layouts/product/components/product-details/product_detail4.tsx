@@ -16,7 +16,6 @@ type Category = {
    updatedAt?: string;
 };
 
-
 interface ProductProps {
    product: {
       id: number;

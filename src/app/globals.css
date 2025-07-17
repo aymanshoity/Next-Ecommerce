@@ -43,6 +43,7 @@
   --sidebar-accent-foreground: hsl(240 5.9% 10%);
   --sidebar-border: hsl(220 13% 91%);
   --sidebar-ring: hsl(217.2 91.2% 59.8%);
+  --swiper-theme-color: #ff6d00;
 }
 
 .dark {
@@ -127,11 +128,25 @@
     @apply bg-background text-foreground;
   }
 }
-.container{
-  width: 90%;
-  margin-inline: auto
+
+.container-ecommerce{
+  @apply w-[90%] mx-auto;
   
 }
+.swiper-pagination-bullet {
+  @apply bg-gray-300 opacity-100;
+}
+
+.swiper-pagination-bullet-active {
+  @apply bg-orange-500;
+}
+.invoice_title{
+  @apply lg:text-lg text-sm
+}
+.invoice_text{
+  @apply lg:text-sm text-xs
+}
+
 
 .product_card{
   overflow: hidden;
@@ -252,5 +267,21 @@
   }
   to {
     opacity: 1;
+  }
+}
+
+@media print {
+  .print-flex-between-center {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    flex-direction: row !important;
+  }
+  .print-w-40 {
+    width: 40% !important;
+    
+  }
+ .print-align-right {
+    margin-left: auto !important;
   }
 }

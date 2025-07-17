@@ -18,7 +18,7 @@ const rootReducer = combineReducers({
 })
 
 const persistConfig = {
-   key: 'Saas-Ecommerce',
+   key: 'Amar_Cart',
    version: 1,
    storage: typeof window !== 'undefined' ? createWebStorage("local") : createNoopStorage(),
    whitelist: ['counter','cart', 'wishList', 'user'],

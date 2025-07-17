@@ -32,7 +32,7 @@ export default function Header2({ navMenu, sidebarMenu }: HeaderProps) {
   return (
 
     <nav className="bg-white shadow-md w-full " aria-label="Global">
-      <div className=" container relative flex flex-row  items-center gap-5  h-20 " aria-label="Global">
+      <div className=" container-ecommerce relative flex flex-row  items-center gap-5  h-20 " aria-label="Global">
         {/* logo+ mobile menu */}
         <div className="flex flex-row items-center justify-start gap-4  h-full">
           <div className="lg:hidden  h-auto min-h-[40px] flex items-center">

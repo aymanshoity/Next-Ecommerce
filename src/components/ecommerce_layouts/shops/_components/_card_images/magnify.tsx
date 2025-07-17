@@ -2,12 +2,42 @@
 import Image from "next/image";
 import React, { useState } from "react";
 
-interface ProductProps {
-    item: {
-      id: number;
-      title: string;
-      selling_price: number;
-   }
+interface ImageData {
+  id: number;
+  product_id: number;
+  attribute_variation_id: number;
+  image: string;
+  key: string;
+  is_cover: boolean;
+}
+
+type ProductImage = {
+  id: number;
+  product_id: number;
+  attribute_variation_id: number;
+  image: string;
+  key: string;
+  is_cover: boolean;
+};
+
+type Variation = {
+  id: number;
+  title: string;
+  price: number;
+  sku: string;
+};
+
+type ProductProps = {
+  item: {
+    id: number;
+    title: string;
+    selling_price: number;
+    images: ProductImage[];
+    variations: Variation[];
+    vat?: number;
+    discount?: number;
+    has_variation?: boolean;
+  }
 }
 function Magnify({ item }: ProductProps) {
   //  console.log(item?.image)
@@ -42,7 +72,7 @@ function Magnify({ item }: ProductProps) {
         onMouseOut={handleMouseOut}
       >
         <Image
-          src={image}
+          src={item?.images?.[0]?.image}
           width={600}
           height={600}
           alt="Zoom Image"
@@ -51,7 +81,7 @@ function Magnify({ item }: ProductProps) {
         <div
           className="absolute inset-0 bg-black"
           style={{
-            backgroundImage: `url(${image})`,
+            backgroundImage: `url(${item?.images?.[0]?.image})`,
             backgroundSize: "200%",
             backgroundPosition: `${zoomStyle.zoomX} ${zoomStyle.zoomY}`,
             display: zoomStyle.display,

@@ -34,7 +34,7 @@ interface ProductProps {
       brand_id: number | null;
       category: Category;
       category_id: number;
-      images: string[]; // or a more specific type if images are objects
+      images: any[]; // or a more specific type if images are objects
       purchase_price: number;
       selling_price: number;
       discount: number;
@@ -43,6 +43,16 @@ interface ProductProps {
       variations: any[]; // replace 'any' with a specific type if you know it
    };
 }
+type CartItem = {
+  id: number;
+  name: string;
+  price: number;
+  quantity: number;
+  vat: number;
+  discount: number;
+  variation: string;
+  image: string;
+};
 
 
 function CartAction_DropdownVertical({ product }: ProductProps) {
@@ -51,24 +61,28 @@ function CartAction_DropdownVertical({ product }: ProductProps) {
    const [disabled, setDisabled] = useState(false)
    const [hovered, setHovered] = useState(false)
    const dispatch = useDispatch()
-   let cartItemSend = React.useRef({
-      id: product?.title,
-      name: product?.title,
-      price: product?.selling_price,
-      quantity: 1,
-      vat: 0,
-      discount: 0
-   })
-   React.useEffect(() => {
-      cartItemSend.current = {
-         id: product?.title,
+   let cartItemSend = React.useRef<CartItem>({
+         id: product?.id,
          name: product?.title,
          price: product?.selling_price,
          quantity: 1,
          vat: 0,
-         discount: 0
-      }
-   }, [product])
+         discount: 0,
+         variation:product?.variations[0]?.sku,
+         image: product?.images[0] ? product?.images[0]?.image : 'https://i.ibb.co/YFJ7gB5R/pexels-dhanno-25184994.jpg'
+      })
+      React.useEffect(() => {
+         cartItemSend.current = {
+            id: product?.id,
+            name: product?.title,
+            price: product?.selling_price,
+            variation:product?.variations[0]?.sku, // Add default or selected variation here
+            quantity: 1,
+            vat: 0,
+            discount: 0,
+            image: product?.images[0] ? product?.images[0]?.image : 'https://i.ibb.co/YFJ7gB5R/pexels-dhanno-25184994.jpg'
+         }
+      }, [product])
    return (
       <div className=' '>
 

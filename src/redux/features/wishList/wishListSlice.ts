@@ -6,6 +6,7 @@ type wishBucketItem = {
    quantity: number,
    vat: number,
    discount: number,
+   image:string,
 }
 type wishBucketState = {
    wishBucket: wishBucketItem[],

@@ -32,7 +32,7 @@ export const ModernProductPage = () => {
          </div>
          <RelatedProduct id={Number(id)}/>
 
-         <FloatingCart product={singleProduct}/>
+         {/* <FloatingCart product={singleProduct}/> */}
       </div>
    )
 };

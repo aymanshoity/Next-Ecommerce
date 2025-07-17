@@ -137,8 +137,8 @@ const ProductImageSlider = ({ imageData, selectedVariationId = null }: ClassicPr
   const [isZoomed, setIsZoomed] = useState(false);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const imageRef = useRef<HTMLImageElement | null>(null);
-  const thumbnailContainerRef = useRef<HTMLDivElement | null>(null);
-  const verticalThumbnailContainerRef = useRef<HTMLDivElement | null>(null);
+  const thumbnailcontainerRef = useRef<HTMLDivElement | null>(null);
+  const verticalThumbnailcontainerRef = useRef<HTMLDivElement | null>(null);
 
   const maxVisibleThumbnails = 4;
 
@@ -150,8 +150,8 @@ const ProductImageSlider = ({ imageData, selectedVariationId = null }: ClassicPr
   // Auto-center selected thumbnail (for both mobile horizontal and desktop vertical)
   useEffect(() => {
     // Mobile horizontal scrolling
-    if (thumbnailContainerRef.current && images.length > 0) {
-      const container = thumbnailContainerRef.current;
+    if (thumbnailcontainerRef.current && images.length > 0) {
+      const container = thumbnailcontainerRef.current;
       const selectedThumbnail = container.children[selectedImage] as HTMLElement;
       
       if (selectedThumbnail) {
@@ -169,8 +169,8 @@ const ProductImageSlider = ({ imageData, selectedVariationId = null }: ClassicPr
     }
 
     // Desktop/tablet vertical scrolling
-    if (verticalThumbnailContainerRef.current && images.length > 0) {
-      const container = verticalThumbnailContainerRef.current;
+    if (verticalThumbnailcontainerRef.current && images.length > 0) {
+      const container = verticalThumbnailcontainerRef.current;
       const selectedThumbnail = container.children[selectedImage] as HTMLElement;
       
       if (selectedThumbnail) {
@@ -248,7 +248,7 @@ const ProductImageSlider = ({ imageData, selectedVariationId = null }: ClassicPr
       <div className="order-2 sm:order-1 sm:w-24">
         {/* All devices except mobile: Vertical thumbnails */}
         <div 
-          ref={verticalThumbnailContainerRef}
+          ref={verticalThumbnailcontainerRef}
           className="hidden sm:flex flex-col gap-4 h-96 md:h-[500px] lg:h-[600px] overflow-y-auto scrollbar-hide pr-2" 
           style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
         >
@@ -281,7 +281,7 @@ const ProductImageSlider = ({ imageData, selectedVariationId = null }: ClassicPr
         {/* Mobile only: Horizontal thumbnails at bottom */}
         <div className="sm:hidden">
           <div 
-            ref={thumbnailContainerRef}
+            ref={thumbnailcontainerRef}
             className="flex gap-2 overflow-x-auto scrollbar-hide px-2 py-1"
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
