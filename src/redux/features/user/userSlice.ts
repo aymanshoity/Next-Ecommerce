@@ -18,7 +18,7 @@ interface UserInfo {
 }
 
 interface UserState {
-   userInfo: UserInfo |null,
+   userInfo: UserInfo,
    is_authenticated: boolean
 }
 const initialState: UserState = {
