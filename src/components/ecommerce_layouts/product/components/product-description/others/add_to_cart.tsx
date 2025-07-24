@@ -26,6 +26,7 @@ function AddToCart({
       price: selectedVariation?.price,
       variation: selectedVariation?.title,
       quantity: count,
+      is_vat_included:product?.is_vat_included,
       vat: 0,
       discount: 0,
       image: product?.images[0] ? product?.images[0].image : 'https://i.ibb.co/YFJ7gB5R/pexels-dhanno-25184994.jpg'
@@ -37,6 +38,7 @@ function AddToCart({
          price: selectedVariation?.price,
          variation: selectedVariation?.title,
          quantity: count,
+         is_vat_included:product?.is_vat_included,
          vat: 0,
          discount: 0,
          image: product?.images[0] ? product?.images[0].image : 'https://i.ibb.co/YFJ7gB5R/pexels-dhanno-25184994.jpg'

@@ -3,26 +3,30 @@ type cartItem = {
    id: number,
    name: string,
    price: number,
-   variation:string,
+   variation: string,
    quantity: number,
+   is_vat_included: boolean,
    vat: number,
    discount: number,
-   image:string,
+   image: string,
 
 
 }
 
-type DeliveryMethod = 'inside_state' | 'outside_state' | 'in_store_pickup';
+type DeliveryMethod = string;
+// type DeliveryMethod = 'inside_state' | 'outside_state' | 'in_store_pickup';
 
 type totalCartCalculation = {
-   totalPrice: number,
-   single_product_totalVat: number,
-   product_totalVat: number,
-   single_product_totalDiscount: number,
-   product_totalDiscount: number,
-   product_sum_without_delivery_charge: number,
-   product_sum_with_delivery_charge: number,
-
+   subTotalPrice: number,
+   totalExcludedVat: number,
+   totalIncludedVat: number,
+   subtotal_withVAT: number,
+   productTotalDiscount: number,
+   couponDiscount: number,
+   couponDiscount_productTotalDiscount:number,
+   subtotal_withVAT_withDiscount: number,
+   deliveryCharge: number,
+   subtotal_withVAT_withDiscount_withDeliveryCharge: number,
 }
 
 type CartState = {
@@ -44,6 +48,8 @@ const cartSlice = createSlice({
       // setup deliveryMethod
       setDeliveryMethod: (state, action: PayloadAction<DeliveryMethod>) => {
          state.deliveryMethod = action.payload;
+         console.log(state.deliveryMethod)
+         cartSlice.caseReducers.calculation(state);
       },
       // funtion for adding items  into cart
       addToCart: (state, action: PayloadAction<cartItem>) => {
@@ -78,47 +84,82 @@ const cartSlice = createSlice({
          cartSlice.caseReducers.calculation(state);
       },
       // replace the cart item
-       replaceCart: (state, action: PayloadAction<cartItem[]>) => {
+      replaceCart: (state, action: PayloadAction<cartItem[]>) => {
          state.cart = action.payload;
          cartSlice.caseReducers.calculation(state);
       },
       // functions for calculation
       calculation: (state) => {
+         let subTotalPrice = 0
+         let totalExcludedVat = 0
+         let totalIncludedVat = 0
+         let subtotal_withVAT = 0
+         let productTotalDiscount = 0
+         let couponDiscount = 0
+         let couponDiscount_productTotalDiscount = 0
+         let subtotal_withVAT_withDiscount = 0
+         let deliveryCharge = 200
+         let subtotal_withVAT_withDiscount_withDeliveryCharge = 0
+
+
+
+
          const cart = state.cart;
-         const totalPrice = parseFloat(
+         subTotalPrice = parseFloat(
             cart?.reduce((sum, item) => sum + item.price * item.quantity, 0).toFixed(2)
          );
-         const single_product_totalVat = parseFloat(
-            cart?.reduce((sum, item) =>
-               sum + (item.quantity * item.price - (item.quantity * item.price / (1 + 7.5 / 100)))
-               , 0).toFixed(2)
+         cart?.map((item, index) => {
+            if (!item.is_vat_included) {
+               totalExcludedVat = parseFloat((totalExcludedVat + (item.quantity * item.price - (item.quantity * item.price / (1 + 7.5 / 100)))).toFixed(2))
+            }
+            if (item.is_vat_included) {
+               totalIncludedVat = parseFloat((totalIncludedVat + (item.quantity * item.price - (item.quantity * item.price / (1 + 7.5 / 100)))).toFixed(2))
+            }
+         })
+         // console.log(totalExcludedVat)
+         subtotal_withVAT = totalExcludedVat + subTotalPrice;
+
+         // const single_product_Vat = parseFloat(
+         //    cart?.reduce((sum, item) =>
+         //       sum + (item.quantity * item.price - (item.quantity * item.price / (1 + 7.5 / 100)))
+         //       , 0).toFixed(2)
+         // );
+         // const single_product_totalVat = parseFloat(
+         //    cart?.reduce((sum, item) =>
+         //       sum + (item.quantity * item.price - (item.quantity * item.price / (1 + 7.5 / 100)))
+         //       , 0).toFixed(2)
+         // );
+        
+         productTotalDiscount = parseFloat(
+            cart.reduce((sum, item) => sum + item.quantity * item.price * item?.discount/100, 0).toFixed(2)
          );
-         const product_totalVat = parseFloat((totalPrice - totalPrice / (1 + 7.5 / 100)).toFixed(2));
-         const single_product_totalDiscount = parseFloat(
-            cart.reduce((sum, item) => sum + item.quantity * item.price * 0.1, 0).toFixed(2)
+         subtotal_withVAT_withDiscount = parseFloat(
+            (subtotal_withVAT-(couponDiscount+productTotalDiscount)).toFixed(2)
          );
-         const product_totalDiscount = parseFloat((totalPrice * 0.1).toFixed(2));
 
          const deliveryCost = {
-            inside_state: 80,
-            outside_state: 200,
+            inside_state: 200,
+            outside_state: 300,
             in_store_pickup: 0,
-         }[state.deliveryMethod];
-
-         const product_sum_without_delivery_charge = parseFloat(
-            (totalPrice - single_product_totalDiscount + single_product_totalVat).toFixed(2)
+         }[state.deliveryMethod] ?? 80;
+         
+         deliveryCharge = deliveryCost;
+         console.log(deliveryCharge)
+         subtotal_withVAT_withDiscount_withDeliveryCharge = parseFloat(
+            (subtotal_withVAT_withDiscount+deliveryCharge).toFixed(2)
          );
-         const product_sum_with_delivery_charge = parseFloat(
-            (product_sum_without_delivery_charge + deliveryCost).toFixed(2)
-         );
+         
          state.calculationResult = {
-            totalPrice,
-            single_product_totalVat,
-            product_totalVat,
-            single_product_totalDiscount,
-            product_totalDiscount,
-            product_sum_without_delivery_charge,
-            product_sum_with_delivery_charge,
+            subTotalPrice,
+            totalExcludedVat,
+            totalIncludedVat,
+            subtotal_withVAT,
+            productTotalDiscount,
+            couponDiscount,
+            couponDiscount_productTotalDiscount,
+            subtotal_withVAT_withDiscount,
+            deliveryCharge,
+            subtotal_withVAT_withDiscount_withDeliveryCharge,
          };
 
       }

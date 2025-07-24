@@ -27,20 +27,22 @@ import { useRouter } from 'next/navigation';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { BillingData, billingSchema } from './_components/billingSchema';
 import { submitOrder } from '@/actions/productActions/invoiceAction';
-import { clearCart } from '@/redux/features/cart/cartSlice';
+import { clearCart, setDeliveryMethod } from '@/redux/features/cart/cartSlice';
 
 const shippingMethods = [
    {
       id: 1,
       value: 1,
-      title: "Inside Dhaka",
+      title: "Inside State",
+      name: "inside_state",
       deliveryTime: "2–5 business days",
       cost: 200,
    },
    {
       id: 2,
       value: 2,
-      title: "Outside Dhaka",
+      title: "Outside State",
+      name: "outside_state",
       deliveryTime: "8–10 business days",
       cost: 300,
    },
@@ -48,6 +50,7 @@ const shippingMethods = [
       id: 3,
       value: 3,
       title: "Store PickUp",
+      name: "in_store_pickup",
       deliveryTime: "2–5 business days",
       cost: 0,
    },
@@ -217,16 +220,16 @@ function CartCheckout() {
       currentdate.getHours().toString() +
       currentdate.getMinutes().toString() +
       currentdate.getSeconds().toString();
-   console.log(form.formState.errors);
+      console.log(form.formState.errors);
 
    const onSubmit = (data: BillingData) => {
 
       // console.log("Form Data:", data);
       const generatedInvoice = {
          invoice_number: invoiceNumber,
-         bill: calculationResult?.product_sum_without_delivery_charge ?? 0,
+         bill: calculationResult?.subtotal_withVAT_withDiscount_withDeliveryCharge ?? 0,
          due: 0,
-         payment: calculationResult?.product_sum_without_delivery_charge ?? 0,
+         payment: calculationResult?.subtotal_withVAT_withDiscount_withDeliveryCharge ?? 0,
          discount: 0,
          payment_method: data?.paymentMethod,
          delivery_method: data?.shippingMethod,
@@ -272,9 +275,9 @@ function CartCheckout() {
                   //    onClick: () => console.log("Undo"),
                   // },
                })
-             {user?.email && router.push(`/customer_dashboard/invoice/${result?.id}`)}
-             {!user?.email && router.push(`/`)}
-               
+               { user?.email && router.push(`/customer_dashboard/invoice/${result?.id}`) }
+               { !user?.email && router.push(`/`) }
+
             }
          })
 
@@ -724,7 +727,10 @@ function CartCheckout() {
                            {shippingMethods.map((item, idx) => (
                               <div
                                  key={item?.id}
-                                 onClick={() => form.setValue('shippingMethod', item?.title ?? "")}
+                                 onClick={() => {
+                                    form.setValue('shippingMethod', item?.title ?? "")
+                                    dispatch(setDeliveryMethod(item?.name))
+                                 }}
 
                                  className={`h-32 border rounded-md p-5 cursor-pointer ${selectedShipping === item?.title ? 'border-red-600' : 'border-gray-300'}`}
                               >
@@ -812,14 +818,19 @@ function CartCheckout() {
                      <div className=' flex flex-col  gap-3'>
 
 
-                        <div className='flex justify-between'><h1>SubTotal</h1><h1>{calculationResult?.totalPrice} BDT</h1></div>
-                        <hr />
-                        <div className='flex justify-between'><h1>Vat Included</h1><h1>{calculationResult?.single_product_totalVat} BDT</h1></div>
-                        <hr />
-                        <div className='flex justify-between'><h1>Discounted Amount</h1><h1>{calculationResult?.single_product_totalDiscount} BDT</h1></div>
-                        <hr />
+                        <h1 className='font-semibold text-xl'>Order Summary</h1>
 
-                        <div className='flex justify-between font-bold'><h1>Total Amount</h1><h1>{calculationResult?.product_sum_without_delivery_charge} BDT</h1></div>
+                        <div className='flex justify-between'><h1>SubTotal</h1><h1>$ {calculationResult?.subTotalPrice} </h1></div>
+                        <hr />
+                        <div className='flex justify-between'><h1>Vat Included</h1><h1>$ {calculationResult?.totalIncludedVat}</h1></div>
+                        <div className='flex justify-between'><h1>Vat Excluded</h1><h1>$ {calculationResult?.totalExcludedVat}</h1></div>
+                        <hr />
+                        <div className='flex justify-between'><h1>Discounted Amount</h1><h1>{calculationResult?.couponDiscount_productTotalDiscount}</h1></div>
+
+                        <hr />
+                        <div className='flex justify-between'><h1>Delivery Charge</h1><h1>{calculationResult?.deliveryCharge}</h1></div>
+                        <hr />
+                        <div className='flex justify-between font-bold'><h1>Total Amount</h1><h1>$ {calculationResult?.subtotal_withVAT_withDiscount_withDeliveryCharge}</h1></div>
 
                         <div className="flex items-start gap-3">
                            <FormField

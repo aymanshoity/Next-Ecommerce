@@ -17,6 +17,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@/redux/store';
 import { decrementCartItem, incrementCartItem, removeItemFromCart } from '@/redux/features/cart/cartSlice';
 import { useRouter } from 'next/navigation';
+import { Separator } from '@/components/ui/separator';
 
 function CartDrawer() {
    const [open, setOpen] = useState(false);
@@ -87,8 +88,12 @@ function CartDrawer() {
             </SheetHeader>
             <SheetFooter>
 
-               <div className='flex justify-between font-bold'><h1>Total Amount</h1><h1>$ {calculationResult?.product_sum_without_delivery_charge}</h1></div>
-            
+               <div className='flex justify-between normal'><h1>Included VAT</h1><h1>$ {calculationResult?.totalIncludedVat}</h1></div>
+               <div className='flex justify-between font-bold'><h1>Sub Amount</h1><h1>$ {calculationResult?.subTotalPrice}</h1></div>
+               <div className='flex justify-between font-semibold'><h1>Total Vat</h1><h1>$ {calculationResult?.totalExcludedVat}</h1></div>
+                        <Separator/>
+                                       <div className='flex justify-between font-bold'><h1>Total Amount</h1><h1>$ {calculationResult?.subtotal_withVAT}</h1></div>
+
                   <Button onClick={() => {
                    setOpen(false)
                    router.push(`/cart/1`)

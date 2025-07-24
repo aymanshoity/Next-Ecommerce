@@ -86,7 +86,7 @@ function CartPage() {
                   <TableFooter>
                      <TableRow>
                         <TableCell className="text-center" colSpan={3}>Total</TableCell>
-                        <TableCell className="text-center">${calculationResult?.totalPrice}</TableCell>
+                        <TableCell className="text-center">${calculationResult?.subTotalPrice}</TableCell>
                      </TableRow>
                   </TableFooter>
                </Table>
@@ -138,13 +138,14 @@ function CartPage() {
                <div className='hidden lg:flex flex-col p-5 gap-5 border  shadow-md'>
                   <h1 className='font-semibold text-xl'>Order Summary</h1>
                  
-                  <div className='flex justify-between'><h1>SubTotal</h1><h1>$ {calculationResult?.totalPrice} </h1></div>
+                  <div className='flex justify-between'><h1>SubTotal</h1><h1>$ {calculationResult?.subTotalPrice} </h1></div>
                   <hr />
-                  <div className='flex justify-between'><h1>Vat Included</h1><h1>$ {calculationResult?.single_product_totalVat}</h1></div>
+                  <div className='flex justify-between'><h1>Vat Included</h1><h1>$ {calculationResult?.totalIncludedVat}</h1></div>
+                  <div className='flex justify-between'><h1>Vat Excluded</h1><h1>$ {calculationResult?.totalExcludedVat}</h1></div>
                   <hr />
-                  <div className='flex justify-between'><h1>Discounted Amount</h1><h1>{calculationResult?.single_product_totalDiscount}</h1></div>
+                  <div className='flex justify-between'><h1>Discounted Amount</h1><h1>{calculationResult?.couponDiscount_productTotalDiscount}</h1></div>
                   <hr />
-                  <div className='flex justify-between font-bold'><h1>Total Amount</h1><h1>$ {calculationResult?.product_sum_without_delivery_charge}</h1></div>
+                  <div className='flex justify-between font-bold'><h1>Total Amount</h1><h1>$ {calculationResult?.subtotal_withVAT_withDiscount_withDeliveryCharge}</h1></div>
                   <Link href={`/cart/${1}`}>
                      <Button variant={"default"} className='w-full cursor-pointer'>Checkout</Button>
                   </Link>
@@ -152,15 +153,17 @@ function CartPage() {
                <div className='lg:hidden flex flex-col  gap-3'>
 
 
-                  <div className='flex justify-between'><h1>SubTotal</h1><h1>{calculationResult?.totalPrice} $</h1></div>
-                  <hr />
-                  <div className='flex justify-between'><h1>Vat Included</h1><h1>{calculationResult?.single_product_totalVat}</h1></div>
-                  <hr />
-                  <div className='flex justify-between'><h1>Discounted Amount</h1><h1>{calculationResult?.single_product_totalDiscount}</h1></div>
-                  <hr />
+                   <h1 className='font-semibold text-xl'>Order Summary</h1>
                  
-                  <div className='flex justify-between font-bold'><h1>Total Amount</h1><h1>$ {calculationResult?.product_sum_without_delivery_charge}</h1></div>
-                 
+                  <div className='flex justify-between'><h1>SubTotal</h1><h1>$ {calculationResult?.subTotalPrice} </h1></div>
+                  <hr />
+                  <div className='flex justify-between'><h1>Vat Included</h1><h1>$ {calculationResult?.totalIncludedVat}</h1></div>
+                  <div className='flex justify-between'><h1>Vat Excluded</h1><h1>$ {calculationResult?.totalExcludedVat}</h1></div>
+                  <hr />
+                  <div className='flex justify-between'><h1>Discounted Amount</h1><h1>{calculationResult?.couponDiscount_productTotalDiscount}</h1></div>
+                  <hr />
+                  <div className='flex justify-between font-bold'><h1>Total Amount</h1><h1>$ {calculationResult?.subtotal_withVAT_withDiscount_withDeliveryCharge}</h1></div>
+                  
                   <Button onClick={()=>router.push(`/cart/1`)} variant={"default"} className='w-full cursor-pointer'>CHECKOUT</Button>
                  
                </div>

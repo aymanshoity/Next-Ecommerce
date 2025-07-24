@@ -66,7 +66,7 @@ function RelatedProduct({ id }: ItemIdProps) {
          setRestProducts(filteredProducts);
       }
    }, [products, id])
-   console.log(restProducts)
+   // console.log(restProducts)
    return (
       <div className='w-full my-20 '>
          <h1 className="text-3xl my-5">Related Products</h1>
