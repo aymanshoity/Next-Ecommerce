@@ -30,6 +30,7 @@ type ProductProps = {
     vat?: number;
     discount?: number;
     has_variation?: boolean;
+    is_vat_included:boolean;
   }
 }
 type CartItem = {
@@ -41,6 +42,7 @@ type CartItem = {
   discount: number;
   variation: string;
   image: string;
+  is_vat_included:boolean;
 };
 function Basic({ item }: ProductProps) {
   const wishBucket = useSelector((state: RootState) => state.wishList.wishBucket);
@@ -53,6 +55,7 @@ let cartItemSend = React.useRef<CartItem>({
     variation: item?.variations[0]?.sku,
     quantity: 1,
     vat: item?.vat ?? 0,
+    is_vat_included:item?.is_vat_included,
     discount: item?.discount ?? 0,
     image: item?.images[0] ? item?.images[0]?.image : 'https://i.ibb.co/YFJ7gB5R/pexels-dhanno-25184994.jpg'
   })
@@ -64,6 +67,7 @@ let cartItemSend = React.useRef<CartItem>({
       variation: item?.variations[0]?.sku,
       quantity: 1,
       vat: item?.vat ?? 0,
+      is_vat_included:item?.is_vat_included,
       discount: item?.discount ?? 0,
       image: item?.images[0] ? item?.images[0]?.image : 'https://i.ibb.co/YFJ7gB5R/pexels-dhanno-25184994.jpg'
     }

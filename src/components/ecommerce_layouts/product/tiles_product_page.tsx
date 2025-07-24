@@ -1,9 +1,6 @@
 "use client"
 
 import RelatedProduct from "./components/relatedProducts";
-// import ProductTabs from "../../../../productTabs";
-// import ProductDetail from "./components/product-details/product_detail";
-import FloatingCart from "./components/floating_cart";
 import ProductDetail2 from "./components/product-details/product_detail2";
 import ProductTab2 from "./components/product-description/others/productTab2";
 import { useParams, usePathname } from "next/navigation";
@@ -33,7 +30,7 @@ export const TilesProductPage = () => {
          </div>
          <RelatedProduct id={Number(id)}/>
 
-         {/* <FloatingCart product={singleProduct}/> */}
+        
       </div>
    )
 };

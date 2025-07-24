@@ -45,6 +45,7 @@ type Product = {
    vat?: number;
    discount?: number;
    has_variation?: boolean;
+   is_vat_included:boolean;
 }
 
 

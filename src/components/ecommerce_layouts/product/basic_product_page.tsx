@@ -1,7 +1,6 @@
 "use client"
 
 import RelatedProduct from "./components/relatedProducts";
-import FloatingCart from "./components/floating_cart";
 import ProductDetail4 from "./components/product-details/product_detail4";
 import { useParams, usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -29,7 +28,7 @@ export const BasicProductPage = () => {
             {/* <ProductTabs /> */}
             <RelatedProduct id={Number(id)}/>
 
-            <FloatingCart product={singleProduct}/>
+          
          </div>
 
       </div>

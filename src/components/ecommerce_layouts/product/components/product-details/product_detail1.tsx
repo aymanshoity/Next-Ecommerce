@@ -15,6 +15,7 @@ type Category = {
   parent_id: number | null;
   createdAt?: string;
   updatedAt?: string;
+  is_vat_included:boolean;
 };
 
 interface ImageData {
@@ -42,7 +43,8 @@ interface ProductProps {
       discount: number;
       createdAt: string;
       updatedAt: string;
-      variations: any[]; // replace 'any' with a specific type if you know it
+      variations: any[];
+      is_vat_included:boolean;
    };
    allAttributes: any; // Replace 'any' with a more specific type if known
 }

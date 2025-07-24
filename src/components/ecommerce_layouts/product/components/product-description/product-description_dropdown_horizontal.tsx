@@ -41,6 +41,7 @@ interface ProductProps {
       createdAt: string;
       updatedAt: string;
       variations: any[]; // replace 'any' with a specific type if you know it
+      is_vat_included:boolean,
    };
 }
 type CartItem = {
@@ -52,6 +53,7 @@ type CartItem = {
    discount: number;
    variation: string;
    image: string;
+   is_vat_included:boolean,
 };
 
 function ProductDescription_DropdownHorizontal({ product }: ProductProps) {
@@ -67,6 +69,7 @@ function ProductDescription_DropdownHorizontal({ product }: ProductProps) {
             quantity: 1,
             vat: 0,
             discount: 0,
+            is_vat_included:product?.is_vat_included,
             variation:product?.variations[0]?.sku,
             image: product?.images[0] ? product?.images[0]?.image : 'https://i.ibb.co/YFJ7gB5R/pexels-dhanno-25184994.jpg'
          })
@@ -79,6 +82,7 @@ function ProductDescription_DropdownHorizontal({ product }: ProductProps) {
                quantity: 1,
                vat: 0,
                discount: 0,
+               is_vat_included:product?.is_vat_included,
                image: product?.images[0] ? product?.images[0]?.image : 'https://i.ibb.co/YFJ7gB5R/pexels-dhanno-25184994.jpg'
             }
          }, [product])
