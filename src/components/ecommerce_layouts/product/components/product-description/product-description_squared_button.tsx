@@ -13,6 +13,7 @@ import { useDispatch } from "react-redux";
 import { addToCart } from '@/redux/features/cart/cartSlice';
 import { toast } from "sonner"
 import { addToWishBucket } from '@/redux/features/wishList/wishListSlice';
+import TiptapDisplay from "@/components/ui/tiptapdisplay";
 type Category = {
    id: number;
    title: string;
@@ -90,7 +91,11 @@ function ProductDescription_SquaredButton({ product }: ProductProps) {
    return (
       <div className=''>
          <h1 className='text-4xl mb-3'>{product?.title}</h1>
-         <p className='mb-2'>{product?.description}</p>
+         {/* <p className='mb-2'>{product?.description}</p> */}
+         <TiptapDisplay 
+                content={product?.description}
+                className="text-muted-foreground"
+              />
          <Rating className='mb-1'
             style={{ maxWidth: 80 }}
             value={4}

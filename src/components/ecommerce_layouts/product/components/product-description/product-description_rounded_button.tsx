@@ -14,6 +14,7 @@ import { addToCart } from "@/redux/features/cart/cartSlice";
 import { toast } from "sonner"
 import { addToWishBucket } from "@/redux/features/wishList/wishListSlice";
 import ColoredSquaredButtonSelectAttribute from "./others/colored_squared_button_selection_attribute";
+import TiptapDisplay from "@/components/ui/tiptapdisplay";
 type Category = {
    id: number;
    title: string;
@@ -49,7 +50,8 @@ interface ProductProps {
       id: number;
       title: string;
       slug: string;
-      description: string;
+      short_description: string;
+      long_description: string;
       brand: string | null;
       brand_id: number | null;
       category: Category;
@@ -117,7 +119,13 @@ function ProductDescription_RoundedButton({
       <div className=''>
          <div className="mb-8">
             <h1 className='text-2xl mb-3'>{product?.title}</h1>
-            <p className='mb-2 text-sm'>{product?.description}</p>
+            {/* <p className='mb-2 text-sm'>{product?.description}</p> */}
+            {product?.short_description && 
+            <TiptapDisplay 
+                content={product?.short_description}
+               //  className="text-muted-foreground"
+              />
+              }
             {/* <Rating className='mb-1'
                style={{ maxWidth: 80 }}
                value={4}
