@@ -16,7 +16,7 @@ import { useQuery } from "@tanstack/react-query";
 
 export const ClassicProductPage = () => {
    const idParam = useParams()
-   const id = idParam['product-id'];
+   const id = idParam['id'];
    console.log(idParam,id)
 
      const { data: singleProduct, isLoading  } = useQuery({ 

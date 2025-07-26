@@ -48,7 +48,7 @@ const cartSlice = createSlice({
       // setup deliveryMethod
       setDeliveryMethod: (state, action: PayloadAction<DeliveryMethod>) => {
          state.deliveryMethod = action.payload;
-         console.log(state.deliveryMethod)
+         // console.log(state.deliveryMethod)
          cartSlice.caseReducers.calculation(state);
       },
       // funtion for adding items  into cart
@@ -144,7 +144,7 @@ const cartSlice = createSlice({
          }[state.deliveryMethod] ?? 80;
          
          deliveryCharge = deliveryCost;
-         console.log(deliveryCharge)
+         // console.log(deliveryCharge)
          subtotal_withVAT_withDiscount_withDeliveryCharge = parseFloat(
             (subtotal_withVAT_withDiscount+deliveryCharge).toFixed(2)
          );

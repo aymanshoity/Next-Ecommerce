@@ -9,13 +9,15 @@ import { useQuery } from "@tanstack/react-query";
 
 export const SimpleProductPage = () => {
    const idParam = useParams()
-   const id = idParam['product-id'];
+   const id = idParam['id'];
    const { data: singleProduct, isLoading  } = useQuery({ 
        queryKey: ['getSingleProduct', { id:Number(id)}], 
        queryFn: get_single_products,
       //  enabled: !isNaN(id),
    });
 
+
+  
 
    const { data: allAttributes, isLoading: isLoadingAttributes } = useQuery({
        queryKey: ['getAllAttributes'],

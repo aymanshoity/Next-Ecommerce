@@ -57,11 +57,11 @@ type GetSingleProductsProps = {
 
 export const getSingleProduct = async (props: GetSingleProductsProps): Promise<any | false> => {
   const { id } = props;
-  console.log(id)
+  console.log(id,props)
 
   try {
     const config = await getConfig();
-    const response = await Axios.get<any>(`products/${id}`, config);
+    const response = await Axios.get(process.env.NEXT_PUBLIC_BACKEND_API_URL + `products/shop/${id}`, config);
     if (response?.status === 200) {
       return response.data;
     }
