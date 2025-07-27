@@ -45,6 +45,8 @@ interface ProductProps {
       updatedAt: string;
       variations: any[];
       is_vat_included:boolean;
+      short_description:string
+      long_description:string
    };
    allAttributes: any; // Replace 'any' with a more specific type if known
 }
