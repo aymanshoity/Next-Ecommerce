@@ -23,7 +23,7 @@ function ProductCollections({ }: Props) {
    ]
 
    return (
-      <div className='container-ecommerce my-20'>
+      <div className=' my-20'>
          <h1 className=' my-5 text-2xl  text-center font-semibold'>TOP COLLECTION</h1>
          {/* <Separator className="my-4 bg-black" /> */}
          <div className='hidden lg:grid xl:grid-cols-5  lg:grid-cols-3  gap-5'>

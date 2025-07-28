@@ -24,7 +24,7 @@ export const BasicProductPage = () => {
          <ProductDetail4 product={singleProduct}/>
 
          {/* tab */}
-         <div className="w-full my-10  ">
+         <div className="w-full  ">
             {/* <ProductTabs /> */}
             <RelatedProduct id={Number(id)}/>
 

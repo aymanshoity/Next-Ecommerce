@@ -10,7 +10,7 @@ function TechImageGrid() {
 
    ]
    return (
-      <div className='container-ecommerce my-20'>
+      <div className=' my-20'>
          <div className='grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-5'>
             {
                category?.map(item => (

@@ -9,6 +9,7 @@ import { useDispatch } from 'react-redux'
 import { logout } from '@/redux/features/user/userSlice'
 import { signOutAction } from "@/features/auth/actions/actions"
 import ProtectedRoute from '@/utils/Protected_Route/ProtectedRoute'
+import Breadcrumbs from '@/components/breadcrumbs/breadcrumbs'
 
 // Type definitions for better type safety
 interface NavItem {
@@ -25,7 +26,8 @@ function CustomerDashboardLayout({ children }: CustomerDashboardLayoutProps) {
   const pathname = usePathname()
   const dispatch = useDispatch();
   const router = useRouter()
-
+  const routes=pathname.split('/')
+  console.log(routes)
   const handleSignOut = async () => {
     alert('Signing out...');
     try {
@@ -58,65 +60,75 @@ function CustomerDashboardLayout({ children }: CustomerDashboardLayoutProps) {
 
   return (
     <ProtectedRoute>
-      <div className="min-h-screen bg-stone-100">
-        <div className="flex lg:flex-row flex-col gap-5 p-8">
-          {/* Desktop Sidebar */}
-          <aside className="lg:w-64 lg:h-screen lg:sticky lg:top-8 text-black p-6 hidden lg:block bg-white rounded-lg shadow-sm">
-            {/* Logo or Title */}
-            <h1 className="xl:text-xl text-lg font-semibold mb-10 text-stone-800">My Profile</h1>
-
-            {/* Menu Items */}
-            <nav>
-              <ul className="space-y-2">
-                {navItems.map((item) => {
-                  const Icon = getIcon(item.icon);
-                  const isActive = pathname === item.path;
-
-                  return (
-                    <li key={item.path}>
-                      <Link
-                        href={item.path}
-                        className={`flex items-center gap-3 p-3 rounded-md transition-all duration-200 ${isActive
-                          ? 'bg-stone-200 font-semibold text-stone-900 shadow-sm'
-                          : 'hover:bg-stone-50 hover:text-stone-900 text-stone-700'
-                          }`}
-                      >
-                        <Icon size={20} className={isActive ? 'text-stone-900' : 'text-stone-600'} />
-                        <span className="text-sm">{item.title}</span>
-                      </Link>
-                    </li>
-                  );
-                })}
-
-                {/* Logout Button */}
-                <li className="pt-4 border-t border-stone-200 mt-6">
-                  <form action={signOutAction}>
-                    <button
-                      type="submit"
-                      className="cursor-pointer w-full flex items-center gap-3 p-3 rounded-md text-left transition-all duration-200 hover:bg-red-50 hover:text-red-700 text-stone-700"
-                    >
-                      <lucideIcons.LogOut size={20} className="text-stone-600" />
-                      <span className="text-sm">Log out</span>
-                    </button>
-                  </form>
-                </li>
-              </ul>
-            </nav>
-          </aside>
-
-          {/* Mobile Menu (you can implement DashMenu here) */}
-          <div className="lg:hidden">
-            <DashMenu navMenu={navItems} />
+      <div className="min-h-screen bg-stone-100 -mx-[5.5%] ">
+        <div className=" container-ecommerce md:pb-10 pb-5">
+          <div className="md:py-10 py-5 ">
+            <Breadcrumbs
+              routeArray={[
+                { label: 'Customer Dashboard', href: '/customer_dashboard' },
+                { label: `${routes[routes.length-1].charAt(0).toUpperCase() +routes[routes.length-1].slice(1)}`, href:`/customer_dashboard/${routes[routes.length-1]}` },
+              ]}
+            />
           </div>
+          <div className="flex lg:flex-row flex-col gap-5 ">
+            {/* Desktop Sidebar */}
+            <aside className="lg:w-64 lg:h-screen lg:sticky lg:top-8 text-black p-6 hidden lg:block bg-white rounded-lg shadow-sm">
+              {/* Logo or Title */}
+              <h1 className="xl:text-xl text-lg font-semibold mb-10 text-stone-800">My Profile</h1>
 
-          {/* Main Content */}
-          <main className="flex-1 bg-white rounded-lg shadow-sm min-h-[600px]">
-            <div className="p-6 lg:p-8">
+              {/* Menu Items */}
+              <nav>
+                <ul className="space-y-2">
+                  {navItems.map((item) => {
+                    const Icon = getIcon(item.icon);
+                    const isActive = pathname === item.path;
 
-              {children}
+                    return (
+                      <li key={item.path}>
+                        <Link
+                          href={item.path}
+                          className={`flex items-center gap-3 p-3 rounded-md transition-all duration-200 ${isActive
+                            ? 'bg-stone-200 font-semibold text-stone-900 shadow-sm'
+                            : 'hover:bg-stone-50 hover:text-stone-900 text-stone-700'
+                            }`}
+                        >
+                          <Icon size={20} className={isActive ? 'text-stone-900' : 'text-stone-600'} />
+                          <span className="text-sm">{item.title}</span>
+                        </Link>
+                      </li>
+                    );
+                  })}
 
+                  {/* Logout Button */}
+                  <li className="pt-4 border-t border-stone-200 mt-6">
+                    <form action={signOutAction}>
+                      <button
+                        type="submit"
+                        className="cursor-pointer w-full flex items-center gap-3 p-3 rounded-md text-left transition-all duration-200 hover:bg-red-50 hover:text-red-700 text-stone-700"
+                      >
+                        <lucideIcons.LogOut size={20} className="text-stone-600" />
+                        <span className="text-sm">Log out</span>
+                      </button>
+                    </form>
+                  </li>
+                </ul>
+              </nav>
+            </aside>
+
+            {/* Mobile Menu (you can implement DashMenu here) */}
+            <div className="lg:hidden">
+              <DashMenu navMenu={navItems} />
             </div>
-          </main>
+
+            {/* Main Content */}
+            <main className="flex-1 bg-white rounded-lg shadow-sm min-h-[600px]">
+              <div className="p-6 lg:p-8">
+
+                {children}
+
+              </div>
+            </main>
+          </div>
         </div>
       </div>
     </ProtectedRoute>

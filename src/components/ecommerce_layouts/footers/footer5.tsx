@@ -15,7 +15,7 @@ type FooterProps = {
 };
 const Footer5: React.FC<FooterProps> = ({footerData}) => {
   return (
-    <footer className="mt-20 pt-8 bg-[#eeeeee] ">
+    <footer className=" pt-8 bg-[#eeeeee] ">
       <FooterBanner />
       <div className="flex flex-col  items-center justify-center">
 

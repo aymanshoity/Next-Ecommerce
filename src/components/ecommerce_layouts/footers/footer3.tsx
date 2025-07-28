@@ -16,7 +16,7 @@ type FooterProps = {
 const Footer3: React.FC<FooterProps> = ({ footerData }) => {
   // console.log(footerData)
   return (
-    <footer className="mt-20 pt-8 bg-[#eeeeee]  container-ecommerce">
+    <footer className=" pt-8 bg-[#eeeeee]  container-ecommerce">
       <FooterBanner />
       <div className="px-10">
         <Subscription />

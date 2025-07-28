@@ -28,6 +28,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { BillingData, billingSchema } from './_components/billingSchema';
 import { submitOrder } from '@/actions/productActions/invoiceAction';
 import { clearCart, setDeliveryMethod } from '@/redux/features/cart/cartSlice';
+import Breadcrumbs from '@/components/breadcrumbs/breadcrumbs';
 
 const shippingMethods = [
    {
@@ -287,9 +288,14 @@ function CartCheckout() {
    };
 
    return (
-      <div className='container-ecommerce my-24'>
-         <div className='flex items-center justify-between'>
-            <h1 className='text-2xl font-semibold mb-10'>Cart Checkout</h1>
+      <div className='component-gap w-full'>
+         <div className='flex flex-row  items-start  justify-between  '>
+           <Breadcrumbs
+                          routeArray={[
+                             { label: 'Cart', href: `/cart` },
+                             { label: 'Checkout', href: `/cart/1` },
+                          ]}
+                       />
             <Link href='/shop'>
                <Button variant="outline" className='cursor-pointer'>
                   <ArrowLeft /> Continue Shopping
@@ -299,7 +305,7 @@ function CartCheckout() {
 
          <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)}>
-               <div className='flex lg:flex-row flex-col gap-5'>
+               <div className='flex lg:flex-row flex-col gap-5 component-gap '>
 
                   {/* Left Section */}
                   <div className='lg:w-[70%] h-fit p-5 flex flex-col gap-5 border rounded-md'>

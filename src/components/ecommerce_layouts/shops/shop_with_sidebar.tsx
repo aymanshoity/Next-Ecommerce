@@ -12,6 +12,7 @@ import { useQuery } from '@tanstack/react-query';
 import CustomPagination from '@/components/custom-pagination';
 import { useSearchParams } from 'next/navigation';
 import { Columns2, Columns3, Columns4 } from 'lucide-react';
+import Breadcrumbs from '@/components/breadcrumbs/breadcrumbs';
 
 
 function Shop2(category: any) {
@@ -26,55 +27,61 @@ function Shop2(category: any) {
    const raw = searchParams.get('attribute');
    let attributeArray: any[] = raw ? raw.split(',') : [];
 
-   
+
    const gridClasses: Record<number, string> = {
       2: "xl:grid-cols-2",
       3: "xl:grid-cols-3",
       4: "xl:grid-cols-4",
       6: "xl:grid-cols-6",
    };
-console.log(gridClasses[gridNum])
-    const { data: products, isLoading  } = useQuery({ 
-       queryKey: ['getAllProducts', { page: page, pageSize: pageSize, category: category, brand:brand, attributeArray:attributeArray, min:min, max:max }], 
-       queryFn: get_all_products,
-    });
-     console.log(products)
+   console.log(gridClasses[gridNum])
+   const { data: products, isLoading } = useQuery({
+      queryKey: ['getAllProducts', { page: page, pageSize: pageSize, category: category, brand: brand, attributeArray: attributeArray, min: min, max: max }],
+      queryFn: get_all_products,
+   });
+   console.log(products)
 
-    const { data: filters, isLoading: filtersIsLoading  } = useQuery({ 
-       queryKey: ['getAllFilters', {category: category, brand:brand }], 
-       queryFn: get_all_filters,
-    });
-   
+   const { data: filters, isLoading: filtersIsLoading } = useQuery({
+      queryKey: ['getAllFilters', { category: category, brand: brand }],
+      queryFn: get_all_filters,
+   });
+
    // if(isLoading || filtersIsLoading) return null;
 
    return (
       <div className='bg-white  w-full  '>
-         <div className='lg:flex flex-col items-end hidden md:flex  xl:visible gap w-full justify-end my-4'>
-            <div className=''>
+         <div className='flex flex-row items-start gap w-full justify-between '>
+            <Breadcrumbs
+               routeArray={[
+                  { label: 'Shop', href: '/shop' },
+               ]}
+            />
+            <div className=' hidden lg:flex  xl:visible'>
                {
-               [2,3,4].map((num, ind) => (
-                  <Button className='cursor-pointer ml-2' onClick={() => setGridNum(num)} variant={'secondary'} key={ind}>
-                  {num == 2 ? <Columns2 size={16} /> : null}
-                  {num == 3 ? <Columns3 size={16} /> : null}
-                  {num == 4 ? <Columns4 size={16} /> : null}
-                  </Button>
-               ))
-            }
+                  [2, 3, 4].map((num, ind) => (
+                     <Button className='cursor-pointer ml-2' onClick={() => setGridNum(num)} variant={'secondary'} key={ind}>
+                        {num == 2 ? <Columns2 size={16} /> : null}
+                        {num == 3 ? <Columns3 size={16} /> : null}
+                        {num == 4 ? <Columns4 size={16} /> : null}
+                     </Button>
+                  ))
+               }
             </div>
-          
-         
-           {!filtersIsLoading && <FilterDropdown filters={filters} showCategory={true} category={category} />}
-         </div>
-         
-         <section className='w-full flex md:flex-row flex-col mb-10  gap-10'>
-            {/* for large devices  */}
-            <div className='md:w-1/5 hidden md:flex flex-col lg:p-4 '>
-               {!filtersIsLoading && <FilterSideBar2 filters={filters} showCategory={true} category={category}/>}
-            </div>
-            {/* for small devices  */}
-            <div className=' md:hidden lg:p-4'>
+            <div className=' md:hidden  lg:p-4'>
                {!filtersIsLoading && <FilterDrawer filters={filters} showCategory={true} category={category} />}
             </div>
+         </div>
+         {/* <div className='lg:flex flex-col items-end hidden md:flex  xl:visible gap w-full justify-end my-4'>
+            {!filtersIsLoading && <FilterDropdown filters={filters} showCategory={true} category={category} />}
+         </div> */}
+
+         <section className='w-full flex md:flex-row flex-col mb-10  gap-10 component-gap'>
+            {/* for large devices  */}
+            <div className='md:w-1/5 hidden md:flex flex-col lg:p-4 '>
+               {!filtersIsLoading && <FilterSideBar2 filters={filters} showCategory={true} category={category} />}
+            </div>
+            {/* for small devices  */}
+
             <div className='md:w-5/5'>
                <div className={clsx("h-fit grid gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3",
                   `${gridClasses[gridNum]}`)}>
@@ -85,10 +92,10 @@ console.log(gridClasses[gridNum])
                      })
                   }
                </div>
-               <CustomPagination data={products} isLoading={isLoading}/>
+               <CustomPagination data={products} isLoading={isLoading} />
             </div>
          </section>
-         
+
 
       </div>
    )

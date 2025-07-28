@@ -5,7 +5,7 @@ import React from 'react'
 
 function TechServices() {
    return (
-      <div className='grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 my-20 gap-5 container-ecommerce'>
+      <div className='grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 my-20 gap-5 '>
          <div className='bg-[#eeeeee] p-5 flex gap-4 rounded-md'>
             <div className='bg-black w-12 h-12 rounded-full flex items-center justify-center '>
                <Laptop className='text-white'/>

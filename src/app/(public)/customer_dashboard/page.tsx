@@ -37,7 +37,7 @@ function CustomerDashboard() {
     return acc;
   }, {} as Record<string, React.ElementType>);
   return (
-    <div className='lg:hidden  bg-white md:p-4  '>
+    <div className='lg:hidden  bg-white md:p-4  border'>
       <div className="flex gap-5 mb-4">
         <div>
           <Avatar className="md:size-20 size-16">

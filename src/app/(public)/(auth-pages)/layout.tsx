@@ -8,7 +8,7 @@ export default async function Layout({
   return (
     <>
     {/* <Header /> */}
-    <div className="min-h-screen flex flex-col justify-center items-center">{children}</div>
+    <div className="min-h-screen flex flex-col  items-center">{children}</div>
     </>
   );
 }

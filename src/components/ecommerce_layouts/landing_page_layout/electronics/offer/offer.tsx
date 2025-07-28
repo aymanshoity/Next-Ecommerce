@@ -10,7 +10,7 @@ function TechOffer({}: Props) {
    
    ]
   return (
-     <div className='container-ecommerce w-full grid lg:grid-cols-2 grid-cols-1 lg:gap-5'>
+     <div className=' w-full grid lg:grid-cols-2 grid-cols-1 lg:gap-5'>
             {
               category?.map(item => (
                 <Image style={{width:'100%'}}

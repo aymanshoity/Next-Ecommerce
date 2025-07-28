@@ -20,7 +20,7 @@ export const TilesProductPage = () => {
     });
 
    return (
-      <div className="w-full my-20 ">
+      <div className="w-full  ">
          <ProductDetail2 product={singleProduct}/>
 
          {/* tab */}

@@ -28,7 +28,7 @@ const categories = [
 
 function TechCategory({ }: Props) {
   return (
-    <div className='container-ecommerce  '>
+    <div className='  '>
       <h1 className='my-5 text-2xl'>All Categories</h1>
       {/* <Separator className="my-4 bg-black" /> */}
 

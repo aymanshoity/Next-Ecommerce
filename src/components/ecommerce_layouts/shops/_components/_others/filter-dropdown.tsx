@@ -64,7 +64,7 @@ function FilterDropdown({filters, showCategory, category}: any) {
    }
 
    return (
-      <div className='relative w-full my-8'>
+      <div className='relative w-full component-gap lg:flex hidden justify-end'>
 
          <div onClick={() => setIsOpen(!isOpen)} className="flex justify-end cursor-pointer items-center uppercase font-semibold">
             <SlidersHorizontal  size={16} className='mr-3'/>Filter

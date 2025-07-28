@@ -133,6 +133,10 @@
   @apply w-[90%] mx-auto;
   
 }
+.component-gap{
+  @apply md:my-10 my-5;
+  
+}
 .swiper-pagination-bullet {
   @apply bg-gray-300 opacity-100;
 }

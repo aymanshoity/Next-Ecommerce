@@ -68,7 +68,7 @@ function FilterDrawer({filters, showCategory, category}: any) {
    return (
       <Drawer>
          <DrawerTrigger asChild>
-            <div className='flex justify-end'>
+            <div className=''>
                <Button className="cursor-pointer" variant={"outline"}><Filter />
                </Button>
             </div>

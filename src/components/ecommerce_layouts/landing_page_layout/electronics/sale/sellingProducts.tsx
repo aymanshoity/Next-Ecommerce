@@ -28,7 +28,7 @@ function SellingProducts({ }: Props) {
       queryFn: get_all_products,
    });
    return (
-      <div className='container-ecommerce my-10  '>
+      <div className=' my-10  '>
          <div className='lg:grid xl:grid-cols-4 lg:grid-cols-3 hidden gap-5'>
             <Image
                width={300}

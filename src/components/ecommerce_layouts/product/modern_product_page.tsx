@@ -19,7 +19,7 @@ export const ModernProductPage = () => {
     });
 
    return (
-      <div className="w-full my-20">
+      <div className="w-full ">
          <ProductDetail3 product={singleProduct}/>
 
          {/* tab */}

@@ -22,29 +22,35 @@ import { useDispatch, useSelector } from 'react-redux';
 import { decrementCartItem, incrementCartItem, removeItemFromCart } from '@/redux/features/cart/cartSlice';
 import store from '@/redux/store';
 import { useRouter } from 'next/navigation';
+import Breadcrumbs from '@/components/breadcrumbs/breadcrumbs';
 
 
 function CartPage() {
-   const router=useRouter()
+   const router = useRouter()
    const totalPrice = useRef(0)
-   const dispatch=useDispatch()
-   const cart = useSelector((state:RootState) =>state.cart.cart)
+   const dispatch = useDispatch()
+   const cart = useSelector((state: RootState) => state.cart.cart)
    console.log(cart)
-   const calculationResult = useSelector((state:RootState) =>state.cart.calculationResult);
+   const calculationResult = useSelector((state: RootState) => state.cart.calculationResult);
    const couponCode = "DISCOUNT10"
    const couponCodeInput = useRef(' ')
-  
+
    return (
 
-      <div className='container-ecommerce my-24'>
-         <div className='flex md:flex-row flex-col md:items-start  justify-between '>
-            <h1 className=' text-2xl  font-semibold mb-10'>My Shopping Cart</h1>
-            <Link className=' flex justify-end mb-5' href='/shop'>
+      <div className='w-full component-gap '>
+
+         <div className='flex flex-row  items-start   justify-between '>
+            <Breadcrumbs
+               routeArray={[
+                  { label: 'Cart', href: `/cart` },
+               ]}
+            />
+            <Link className=' flex justify-end ' href='/shop'>
                <Button variant={"outline"} className='cursor-pointer'><ArrowLeft /> Continue Shopping</Button>
             </Link>
 
          </div>
-         <div className=' flex  lg:flex-row flex-col  gap-5 items-start justify-between'>
+         <div className='component-gap border flex  lg:flex-row flex-col  gap-5 items-start justify-between'>
             {/* table */}
             <div className='lg:w-[70%]  border hidden lg:block'>
                <Table >
@@ -81,7 +87,7 @@ function CartPage() {
                            </TableCell>
                         </TableRow>
                      ))}
-                    
+
                   </TableBody>
                   <TableFooter>
                      <TableRow>
@@ -137,7 +143,7 @@ function CartPage() {
             <div className='lg:w-[30%] w-full '>
                <div className='hidden lg:flex flex-col p-5 gap-5 border  shadow-md'>
                   <h1 className='font-semibold text-xl'>Order Summary</h1>
-                 
+
                   <div className='flex justify-between'><h1>SubTotal</h1><h1>$ {calculationResult?.subTotalPrice} </h1></div>
                   <hr />
                   <div className='flex justify-between'><h1>Vat Included</h1><h1>$ {calculationResult?.totalIncludedVat}</h1></div>
@@ -153,8 +159,8 @@ function CartPage() {
                <div className='lg:hidden flex flex-col  gap-3'>
 
 
-                   <h1 className='font-semibold text-xl'>Order Summary</h1>
-                 
+                  <h1 className='font-semibold text-xl'>Order Summary</h1>
+
                   <div className='flex justify-between'><h1>SubTotal</h1><h1>$ {calculationResult?.subTotalPrice} </h1></div>
                   <hr />
                   <div className='flex justify-between'><h1>Vat Included</h1><h1>$ {calculationResult?.totalIncludedVat}</h1></div>
@@ -163,9 +169,9 @@ function CartPage() {
                   <div className='flex justify-between'><h1>Discounted Amount</h1><h1>{calculationResult?.couponDiscount_productTotalDiscount}</h1></div>
                   <hr />
                   <div className='flex justify-between font-bold'><h1>Total Amount</h1><h1>$ {calculationResult?.subtotal_withVAT_withDiscount_withDeliveryCharge}</h1></div>
-                  
-                  <Button onClick={()=>router.push(`/cart/1`)} variant={"default"} className='w-full cursor-pointer'>CHECKOUT</Button>
-                 
+
+                  <Button onClick={() => router.push(`/cart/1`)} variant={"default"} className='w-full cursor-pointer'>CHECKOUT</Button>
+
                </div>
             </div>
          </div>

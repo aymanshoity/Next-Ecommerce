@@ -441,7 +441,7 @@ function PublicLayout({ children }: { children: ReactNode }) {
                  }))}
                />
              )}
-              <div className=' min-h-screen w-full'>
+              <div className=' min-h-screen container-ecommerce'>
                 <CartSync />
                 {children}
                 <Toaster />

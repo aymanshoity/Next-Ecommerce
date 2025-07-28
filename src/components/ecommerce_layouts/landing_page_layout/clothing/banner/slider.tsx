@@ -56,8 +56,9 @@ const BannerSlider = () => {
   ];
 
   return (
-       <>
-             <Swiper
+      
+             <div className='-mx-[5.5%] '>
+              <Swiper
                spaceBetween={30}
                centeredSlides={true}
                autoplay={{
@@ -70,18 +71,18 @@ const BannerSlider = () => {
                }}
                navigation={false}
                modules={[Autoplay, Pagination]}
-               className="mySwiper"
+               className="mySwiper "
              >
        
                
                  {customImages.map((slide, index) => (
-                   <SwiperSlide key={slide.id}>
+                   <SwiperSlide className='' key={slide.id}>
                      <Image
                        src={slide.src}
                        alt={slide.alt}
                        width={1000}
                        height={500}
-                       className="w-full h-auto object-cover"
+                       className="w-full h-auto object-cover "
                      />
                    </SwiperSlide>
                  ))}
@@ -89,7 +90,8 @@ const BannerSlider = () => {
              
        
              </Swiper>
-           </>
+             </div>
+     
   );
 };
 

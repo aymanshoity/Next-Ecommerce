@@ -22,7 +22,7 @@ const TechSlider = () => {
     { id: 4, src: "/electronic_product_icons/sideBanner2.png", alt: "Desert Sunset" },
   ];
   return (
-    <div className="container-ecommerce my-10 mx-auto lg:h-[505px]  flex flex-col lg:flex-row gap-5 items-start ">
+    <div className=" my-10 mx-auto lg:h-[505px]  flex flex-col lg:flex-row gap-5 items-start ">
       <div className={`relative lg:w-[70%] w-full border rounded-md overflow-hidden `}>
         <>
           <Swiper

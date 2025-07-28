@@ -6,7 +6,7 @@ type Props = {}
 
 function Address({ }: Props) {
   return (
-    <div className='w-full my-20'>
+    <div className=' -mx-[5.5%] my-20'>
       <div className="bg-[url('https://anzaraltd.s3.amazonaws.com/ecommerce/Last-9-1-copy.jpg')] bg-cover bg-center bg-black/20 bg-blend-overlay h-[400px] w-full">
 
       </div >

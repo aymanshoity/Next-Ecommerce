@@ -47,7 +47,7 @@ function TechProducts() {
    }
    console.log(homeproducts?.data, 'homeproducts');
    return (
-      <div className='container-ecommerce my-10 '>
+      <div className=' my-10 '>
 
          <h1 className='my-5 text-2xl font-semibold'>Featured</h1>
          {/* <Separator className="my-4 bg-zinc-300" /> */}

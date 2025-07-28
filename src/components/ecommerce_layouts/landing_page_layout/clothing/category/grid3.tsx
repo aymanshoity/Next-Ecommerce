@@ -34,7 +34,7 @@ function Grid3({ }: Props) {
    ]
 
    return (
-      <div className='container-ecommerce my-20'>
+      <div className=' my-20'>
          <h1 className='my-5 text-2xl  text-center font-semibold'>TOP CATEGORIES</h1>
          {/* <Separator className="my-4 bg-black" /> */}
         

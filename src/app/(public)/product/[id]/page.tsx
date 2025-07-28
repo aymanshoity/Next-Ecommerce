@@ -4,6 +4,7 @@ import { ProductPages, ProductPagesKey } from '@/utils/components/component-list
 import userList from '../../../../../user.json'
 import { get_single_products, getSingleProduct } from '@/actions/productActions/productActions'
 import { Metadata } from 'next'
+import Breadcrumbs from '@/components/breadcrumbs/breadcrumbs'
 
 type ProductComponentProps = { id?: string }
 
@@ -46,8 +47,16 @@ async function Product({
   const ProductComponent = ProductPages[layout.product as ProductPagesKey] as React.FC<ProductComponentProps>
   
   return (
-    <div className='container-ecommerce'>
+    <div className='component-gap'>
+       <Breadcrumbs 
+          routeArray={[
+            { label: 'Product', href: `/product` },
+            { label: `${id}`, href: `/product/${id}` },
+          ]}
+        />
+      <div className='md:mt-10 mt-5'>
       <ProductComponent id={id} />
+      </div>
     </div>
   )
 }

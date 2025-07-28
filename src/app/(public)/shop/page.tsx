@@ -2,6 +2,7 @@ import { Shops, ShopPageFilters, ShopKey, ShopPageFilterKey } from '@/utils/comp
 import userList from '../../../../user.json'
 import React from 'react'
 import { Suspense } from 'react'
+import Breadcrumbs from '@/components/breadcrumbs/breadcrumbs'
 
 
 function Shop() {
@@ -12,14 +13,8 @@ function Shop() {
 
   return (
     <Suspense>
-      <div className='mt-4 container-ecommerce  '>
-        {/* <h1 className=' text-2xl  font-semibold mb-10'>Our Shop</h1> */}
-        {/* <div className=' px-8 lg:px-10 h-fit flex flex-row justify-end my-5'>
-
-          <ShopPageFilterComponent />
-
-
-        </div> */}
+      <div className='component-gap'>
+        
         <ShopComponent />
       </div>
     </Suspense>

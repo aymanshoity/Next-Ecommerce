@@ -51,16 +51,16 @@ export default function Home() {
   return (
     <>
       {/* clothing  */}
-      {/* <BannerSlider />
+      <BannerSlider />
       <ProductCollections/>
       <Grid3 />
       <NewArrivalProducts />
       <Offer />
       <Address/>
-      <ClientsDiary /> */}
+      <ClientsDiary />
       {/* electronic product */}
       {/* <Dropdown /> */}
-      <TechSlider />
+      {/* <TechSlider />
       <TechServices />
       <TechCategory />
       <TechLocation />
@@ -68,7 +68,7 @@ export default function Home() {
       <TechProducts />
       
       <TechImageGrid/>
-      <SellingProducts/> 
+      <SellingProducts/>  */}
     </>
   );
 }
