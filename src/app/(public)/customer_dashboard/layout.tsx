@@ -26,8 +26,15 @@ function CustomerDashboardLayout({ children }: CustomerDashboardLayoutProps) {
   const pathname = usePathname()
   const dispatch = useDispatch();
   const router = useRouter()
-  const routes=pathname.split('/')
+  const routes = pathname.split('/')
   console.log(routes)
+  const lastRoute = routes[routes.length - 1];
+
+  const formatted = lastRoute
+    .split('_')                             // Split at underscores
+    .map(word => word.charAt(0).toUpperCase() + word.slice(1)) // Capitalize each word
+    .join(' ');                             // Join with space
+
   const handleSignOut = async () => {
     alert('Signing out...');
     try {
@@ -58,6 +65,7 @@ function CustomerDashboardLayout({ children }: CustomerDashboardLayoutProps) {
     return lucideIcons.Circle as React.ElementType;
   };
 
+
   return (
     <ProtectedRoute>
       <div className="min-h-screen bg-stone-100 -mx-[5.5%] ">
@@ -65,12 +73,12 @@ function CustomerDashboardLayout({ children }: CustomerDashboardLayoutProps) {
           <div className="md:py-10 py-5 ">
             <Breadcrumbs
               routeArray={[
-                { label: 'Customer Dashboard', href: '/customer_dashboard' },
-                { label: `${routes[routes.length-1].charAt(0).toUpperCase() +routes[routes.length-1].slice(1)}`, href:`/customer_dashboard/${routes[routes.length-1]}` },
+                { label: formatted, href: pathname },
+                // { label: `${routes[routes.length-1].charAt(0).toUpperCase() +routes[routes.length-1].slice(1)}`, href:`/customer_dashboard/${routes[routes.length-1]}` },
               ]}
             />
           </div>
-          <div className="flex lg:flex-row flex-col gap-5 ">
+          <div className="flex lg:flex-row  lg:gap-5 ">
             {/* Desktop Sidebar */}
             <aside className="lg:w-64 lg:h-screen lg:sticky lg:top-8 text-black p-6 hidden lg:block bg-white rounded-lg shadow-sm">
               {/* Logo or Title */}
@@ -116,9 +124,7 @@ function CustomerDashboardLayout({ children }: CustomerDashboardLayoutProps) {
             </aside>
 
             {/* Mobile Menu (you can implement DashMenu here) */}
-            <div className="lg:hidden">
-              <DashMenu navMenu={navItems} />
-            </div>
+          
 
             {/* Main Content */}
             <main className="flex-1 bg-white rounded-lg shadow-sm min-h-[600px]">

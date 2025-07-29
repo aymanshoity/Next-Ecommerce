@@ -6,7 +6,7 @@ import { title } from 'process'
 import React from 'react'
 import DashMenu from './_components/DashMenu'
 import * as lucideIcons from 'lucide-react';
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { logout } from '@/redux/features/user/userSlice'
 import { signOutAction } from "@/features/auth/actions/actions"
 import { Button } from '@/components/ui/button'
@@ -15,6 +15,7 @@ function CustomerDashboard() {
   const pathname = usePathname()
   const dispatch = useDispatch();
   const router = useRouter()
+  const user=useSelector((state:any)=>state.user.userInfo)
   const handleSignOut = () => {
     dispatch(logout());
   };
@@ -37,7 +38,7 @@ function CustomerDashboard() {
     return acc;
   }, {} as Record<string, React.ElementType>);
   return (
-    <div className='lg:hidden  bg-white md:p-4  border'>
+    <div className='lg:hidden  bg-white md:p-4  '>
       <div className="flex gap-5 mb-4">
         <div>
           <Avatar className="md:size-20 size-16">
@@ -46,9 +47,9 @@ function CustomerDashboard() {
           </Avatar>
         </div>
         <div>
-          <h1 className='md:text-3xl text-lg font-semibold mb-2'>Username</h1>
+          <h1 className='md:text-3xl text-lg font-semibold mb-2'>{user?.name ? user?.name: 'Shoity'}</h1>
           <Separator />
-          <p className='md:text-sm text-[10px] text-gray-500 mt-2'>aymanshoity@gmail.com</p>
+          <p className='md:text-sm text-[10px] text-gray-500 mt-2'>{user?.email}</p>
         </div>
       </div>
       <div className=' rounded-md w-full grid md:grid-cols-3 grid-cols-2 gap-5   mt-10'>
