@@ -18,7 +18,7 @@ function AdditionalInfo() {
    return (
       <Sheet>
          <SheetTrigger asChild>
-            <p className='cursor-pointer px-3 py-1 bg-[#eeeeee] w-fit rounded-full shadow-sm'>Additional information</p>
+            <p className='cursor-pointer'>Additional information</p>
          </SheetTrigger>
          <SheetContent>
             <SheetHeader>

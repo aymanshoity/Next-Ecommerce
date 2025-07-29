@@ -7,6 +7,8 @@ import { ProductImageSlider3 } from "../image/image-slider3";
 import ProductDescription_RoundedButton from "../product-description/product-description_rounded_button";
 import ClassicProductImageSlider from "../image/image-slider-classic";
 import { useState } from "react";
+import ProductTabs from "../product-description/others/productTabs";
+import ProductTab2 from "../product-description/others/productTab2";
 type Category = {
   id: number;
   title: string;
@@ -55,7 +57,8 @@ function ProductDetail1({ product, allAttributes }: ProductProps) {
    const [selectedAttributes, setSelectedAttributes] = useState({});
    const [selectedVariation, setSelectedVariation] = useState(null);
    return (
-      <div className=" grid lg:grid-cols-2 grid-cols-1 gap-10 w-full">
+      <div className=" w-full">
+      <div className="grid lg:grid-cols-2 grid-cols-1 gap-10 w-full">
          {/* <ProductImageSlider3 /> */}
          <div className="space-y-4">
             <ClassicProductImageSlider 
@@ -71,6 +74,10 @@ function ProductDetail1({ product, allAttributes }: ProductProps) {
          setSelectedVariation={setSelectedVariation} 
          selectedAttributes={selectedAttributes} 
          setSelectedAttributes={setSelectedAttributes} />
+        
+      </div>
+       <ProductTab2/>
+       <ProductTabs/>
       </div>
    )
 }

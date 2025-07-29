@@ -2,6 +2,7 @@ import { useState } from "react";
 
 const ProductTabs = () => {
   const [activeTab, setActiveTab] = useState<keyof typeof tabContent>("tab1");
+  const [isTransitioning, setIsTransitioning] = useState(false);
 
   const tabContent = {
     tab1: "Hypertext Markup Language (HTML) is the standard markup language for documents designed to be displayed in a web browser. It defines the content and structure of web content.",
@@ -9,28 +10,115 @@ const ProductTabs = () => {
     tab3: "HTML can embed programs written in a scripting language such as JavaScript, which affects the behavior and content of web pages."
   };
 
+  const handleTabChange = (newTab: keyof typeof tabContent) => {
+    if (newTab === activeTab) return;
+    
+    setIsTransitioning(true);
+    
+    setTimeout(() => {
+      setActiveTab(newTab);
+      setIsTransitioning(false);
+    }, 150);
+  };
+
+  const getTabLabel = (tab: string) => {
+    switch (tab) {
+      case "tab1": return "Description";
+      case "tab2": return "Additional Information";
+      case "tab3": return "Reviews";
+      default: return tab;
+    }
+  };
+
   return (
-    <div className="flex md:flex-row flex-col w-full mx-auto overflow-hidden my-20">
-      {/* Tabs Sidebar */}
-      <div className="w-1/4 text-xl flex flex-col md:border-r border-gray-300">
-        {Object.keys(tabContent).map((tab) => (
-          <button
-            key={tab}
-            className={`p-3 text-left transition-all duration-300 ${
-              activeTab === tab ? "font-bold text-black border-l-4 border-black pl-2" : "text-gray-500 hover:text-red-600"
-            }`}
-            onClick={() => setActiveTab(tab as keyof typeof tabContent)}
-          >
-            {tab === "tab1" ? "Description" : tab === "tab2" ? "Additional Information" : "Reviews"}
-          </button>
-        ))}
-      </div>
-      
-      {/* Tabs Content */}
-      <div className="w-3/4 p-4 transition-opacity duration-300">
-        <div key={activeTab} className="opacity-100">
-          {tabContent[activeTab]}
+    <div className="w-full mx-auto my-20">
+      {/* Desktop: Side-by-side layout */}
+      <div className="hidden md:flex flex-row w-full overflow-hidden">
+        {/* Tabs Sidebar */}
+        <div className="w-1/4 text-xl flex flex-col border-r border-gray-300 relative">
+          {Object.keys(tabContent).map((tab, index) => (
+            <button
+              key={tab}
+              className={`p-3 text-left transition-all duration-500 ease-out relative overflow-hidden ${
+                activeTab === tab 
+                  ? "font-semibold text-black pl-6 transform scale-105" 
+                  : "text-gray-500 hover:text-red-600 hover:pl-4 hover:transform hover:scale-102"
+              }`}
+              onClick={() => handleTabChange(tab as keyof typeof tabContent)}
+            >
+              {/* Active tab left indicator */}
+              <div 
+                className={`absolute left-0 top-1/2 w-1 bg-black transition-all duration-500 ease-out transform -translate-y-1/2 ${
+                  activeTab === tab ? "h-full opacity-100" : "h-0 opacity-0"
+                }`}
+              />
+              
+              {/* Hover left indicator */}
+              <div 
+                className={`absolute left-0 top-1/2 w-0.5 bg-red-600 transition-all duration-300 ease-out transform -translate-y-1/2 ${
+                  activeTab !== tab ? "hover:h-3/4 hover:opacity-70" : ""
+                } ${activeTab === tab ? "h-0 opacity-0" : "h-0 opacity-0"}`}
+              />
+              
+              <span className="relative z-10 transition-all duration-300 ease-out">
+                {getTabLabel(tab)}
+              </span>
+            </button>
+          ))}
         </div>
+               
+        {/* Tabs Content */}
+        <div className="w-3/4 p-6 relative">
+          <div 
+            className={`transition-all duration-300 ease-in-out transform ${
+              isTransitioning 
+                ? "opacity-0 translate-y-2" 
+                : "opacity-100 translate-y-0"
+            }`}
+          >
+            <p className="text-gray-700 leading-relaxed">
+              {tabContent[activeTab]}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile: Simple accordion layout */}
+      <div className="md:hidden space-y-4">
+        {Object.keys(tabContent).map((tab, index) => (
+          <div key={tab}>
+            <button
+              className={`w-full text-left transition-all duration-300 ease-in-out ${
+                activeTab === tab 
+                  ? "font-semibold text-black" 
+                  : "text-gray-700"
+              }`}
+              onClick={() => handleTabChange(tab as keyof typeof tabContent)}
+            >
+              {getTabLabel(tab)}
+            </button>
+            
+            <div 
+              className={`overflow-hidden transition-all duration-500 ease-in-out ${
+                activeTab === tab 
+                  ? "max-h-96 opacity-100 mt-2" 
+                  : "max-h-0 opacity-0"
+              }`}
+            >
+              <div 
+                className={`pl-4 transition-all duration-300 ease-in-out transform ${
+                  isTransitioning && activeTab === tab
+                    ? "opacity-0 translate-y-2" 
+                    : "opacity-100 translate-y-0"
+                }`}
+              >
+                <p className="text-gray-700 text-sm leading-relaxed">
+                  {tabContent[tab as keyof typeof tabContent]}
+                </p>
+              </div>
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   );

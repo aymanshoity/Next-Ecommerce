@@ -45,7 +45,7 @@ async function Product({
   const email = 'john.doe@gmail.com'
   const layout = userList[email]
   const ProductComponent = ProductPages[layout.product as ProductPagesKey] as React.FC<ProductComponentProps>
-  
+ 
   return (
     <div className='component-gap'>
        <Breadcrumbs 

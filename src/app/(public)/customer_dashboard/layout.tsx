@@ -28,13 +28,19 @@ function CustomerDashboardLayout({ children }: CustomerDashboardLayoutProps) {
   const router = useRouter()
   const routes = pathname.split('/')
   console.log(routes)
-  const lastRoute = routes[routes.length - 1];
+  const routeArray = routes
+  .filter(route => route !== '') // remove empty segments
+  .map((route, index) => {
+    const label = route
+      .split('_')
+      .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(' ');
 
-  const formatted = lastRoute
-    .split('_')                             // Split at underscores
-    .map(word => word.charAt(0).toUpperCase() + word.slice(1)) // Capitalize each word
-    .join(' ');                             // Join with space
+    // Build href incrementally (e.g., /customer_dashboard, /customer_dashboard/order_history)
+    const href = '/' + routes.slice(1, index + 2).join('/');
 
+    return { label, href };
+  });
   const handleSignOut = async () => {
     alert('Signing out...');
     try {
@@ -71,12 +77,7 @@ function CustomerDashboardLayout({ children }: CustomerDashboardLayoutProps) {
       <div className="min-h-screen bg-stone-100 -mx-[5.5%] ">
         <div className=" container-ecommerce md:pb-10 pb-5">
           <div className="md:py-10 py-5 ">
-            <Breadcrumbs
-              routeArray={[
-                { label: formatted, href: pathname },
-                // { label: `${routes[routes.length-1].charAt(0).toUpperCase() +routes[routes.length-1].slice(1)}`, href:`/customer_dashboard/${routes[routes.length-1]}` },
-              ]}
-            />
+            <Breadcrumbs routeArray={routeArray} />
           </div>
           <div className="flex lg:flex-row  lg:gap-5 ">
             {/* Desktop Sidebar */}

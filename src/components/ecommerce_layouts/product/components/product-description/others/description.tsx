@@ -18,7 +18,7 @@ function Description() {
    return (
       <Sheet>
          <SheetTrigger asChild>
-            <p className='cursor-pointer px-3 py-1 bg-[#eeeeee] w-fit rounded-full shadow-sm'>Description</p>
+            <p className='cursor-pointer '>Description</p>
          </SheetTrigger>
          <SheetContent>
             <SheetHeader>
