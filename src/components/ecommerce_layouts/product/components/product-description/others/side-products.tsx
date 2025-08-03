@@ -33,7 +33,7 @@ function SideProducts({id}:ItemIdProps) {
    return (
       <div className='flex flex-col items-start justify-start w-full px-5'>
          <p className='mb-5'>Best Selling </p>
-         {restProducts.slice(0,5).map((item, index) => (
+         {restProducts?.map((item, index) => (
             <div key={index} className='w-full mb-5'>
                
                <div className='flex flex-row items-center justify-start gap-5'>

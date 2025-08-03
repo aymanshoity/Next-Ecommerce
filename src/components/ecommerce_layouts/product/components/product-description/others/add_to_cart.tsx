@@ -48,7 +48,7 @@ function AddToCart({
 
 
    return (
-      <div className='flex md:flex-row flex-col  w-full gap-5 mb-8 '>
+      <div className='flex md:flex-row flex-col  w-full gap-5 '>
          <div className='flex md:w-fit w-full justify-between items-center gap-5 border p-2'>
             <Button variant="ghost" onClick={() => {
                if (count === 1) return setCount(1)

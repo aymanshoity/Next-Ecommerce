@@ -148,7 +148,8 @@ export default function ColoredSquaredButtonSelectAttribute({
   const productAttributes = getProductAttributeVariations();
   
   return (
-    <div className="space-y-6">
+    <div className="w-full">
+      <p className='mb-5  text-3xl'>{selectedVariation != null ? selectedVariation.selling_price : product?.selling_price} BDT</p>
       {Object.values(productAttributes).map((attribute) => (
         <div key={attribute.id} className="space-y-4">
           <div className="flex gap-2 mt-4 mb-4">

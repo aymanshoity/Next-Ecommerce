@@ -1,36 +1,37 @@
 "use client"
 
 import RelatedProduct from "./components/relatedProducts";
-import ProductDetail2 from "./components/product-details/product_detail2";
-import ProductTab2 from "./components/product-description/others/productTab2";
+import ProductDetail3 from "./components/product-details/product_detail3";
 import { useParams, usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { get_single_products, getSingleProduct } from "@/actions/productActions/productActions";
+import { get_all_attributes, get_single_products, getSingleProduct } from "@/actions/productActions/productActions";
 import { useQuery } from "@tanstack/react-query";
+import ProductDetail2 from "./components/product-details/product_detail2";
 
 export const TilesProductPage = () => {
- const idParam = useParams()
+   const idParam = useParams()
    const id = idParam['id'];
-   console.log(idParam,id)
-
-     const { data: singleProduct, isLoading  } = useQuery({ 
-       queryKey: ['getSingleProduct', { id:Number(id)}], 
-       queryFn: get_single_products,
+   const { data: singleProduct, isLoading } = useQuery({
+      queryKey: ['getSingleProduct', { id: Number(id) }],
+      queryFn: get_single_products,
       //  enabled: !isNaN(id),
-    });
+   });
+   const { data: allAttributes, isLoading: isLoadingAttributes } = useQuery({
+      queryKey: ['getAllAttributes'],
+      queryFn: get_all_attributes,
+   });
+
+   // console.log(allAttributes)
+   if (isLoadingAttributes || isLoading) return null
+
 
    return (
       <div className="w-full  ">
-         <ProductDetail2 product={singleProduct}/>
+         <ProductDetail2 product={singleProduct} allAttributes={allAttributes.data} />
 
-         {/* tab */}
-         <div className="w-full my-10">
-            <ProductTab2 />
+         <RelatedProduct id={Number(id)} />
 
-         </div>
-         <RelatedProduct id={Number(id)}/>
 
-        
       </div>
    )
 };

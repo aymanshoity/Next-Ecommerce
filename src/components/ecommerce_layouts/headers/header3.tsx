@@ -40,7 +40,7 @@ export default function Header3({ navMenu, sidebarMenu }: HeaderProps) {
           </div>
 
           {/* Logo */}
-          <Link className="lg:text-2xl border md:text-xl font-semibold" href="/">
+          <Link className="lg:text-2xl md:text-xl font-semibold" href="/">
             LOGO
           </Link>
         </div>

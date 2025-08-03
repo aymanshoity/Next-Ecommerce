@@ -1,11 +1,11 @@
 {
   "john.doe@gmail.com": {
-    "header": "header9",
-    "footer": "footer5",
-    "shop": "shop1",
+    "header": "header1",
+    "footer": "footer7",
+    "shop": "shop2",
     "filter": "filter_drawer",
-    "product": "product4",
-    "cart": "cart_page"
+    "product": "product5",
+    "cart": "cart_drawer"
   },
   "jane.smith@yahoo.com": {
     "header": "header1",

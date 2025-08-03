@@ -18,7 +18,6 @@ const Footer5: React.FC<FooterProps> = ({footerData}) => {
     <footer className=" pt-8 bg-[#eeeeee] ">
       <FooterBanner />
       <div className="flex flex-col  items-center justify-center">
-
         <Subscription />
       </div>
       <NavItems footerData={footerData}/>

@@ -76,8 +76,8 @@ function ProductDetail1({ product, allAttributes }: ProductProps) {
          setSelectedAttributes={setSelectedAttributes} />
         
       </div>
-       <ProductTab2/>
-       <ProductTabs/>
+       <ProductTab2 product={product} allAttributes={allAttributes.data}/>
+       <ProductTabs product={product} allAttributes={allAttributes.data}/>
       </div>
    )
 }

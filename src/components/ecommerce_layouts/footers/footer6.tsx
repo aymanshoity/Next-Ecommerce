@@ -2,12 +2,11 @@ import { Facebook } from 'lucide-react';
 import { Linkedin } from 'lucide-react';
 import { Youtube } from 'lucide-react';
 import React from "react";
-import Footer1 from './footer1';
-// import Footer4 from './footer4';
 import Subscription from './_components/subscription';
 import FooterBanner from './_components/footer_banner';
-import NavItems from './_components/nav_items';
-import Footer3 from './footer3';
+import NavItemFlat from './_components/nav_item_flat';
+import CopyRight from './_components/copyright';
+import Socials from './_components/socials';
 type FooterProps = {
   footerData: {
     type: string;
@@ -16,15 +15,15 @@ type FooterProps = {
 };
 const Footer6: React.FC<FooterProps> = ({footerData}) => {
   return (
-    <footer className=" pt-8 bg-[#eeeeee] ">
-      <FooterBanner />
-      <div className="flex flex-col  items-center justify-center">
-        <Subscription />
-      </div>
-      <NavItems footerData={footerData}/>
-      <hr />
+    <footer className=" border  bg-[#eeeeee] ">
+     
       {/* Copyright */}
-      <Footer1 footerData={footerData}/>
+      <div className="container-ecommerce py-8 flex lg:flex-row flex-col-reverse items-center justify-center lg:justify-between text-sm  border-gray-700 gap-5 ">
+        <CopyRight footerData={footerData} />
+        <NavItemFlat footerData={footerData} />
+        <Socials footerData={footerData}/>
+
+      </div>
     </footer>
   );
 };

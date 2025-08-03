@@ -1,22 +1,30 @@
 "use client"
 
 import * as React from "react"
-// import { ProductImageSlider3 } from "../image/image-slider3";
-// import ProductDescription2 from "../product-description/product-description2";
-// import ProductDescription1 from "../product-description/product-description1";
 import ImageTiles from "../image/image-tiles";
-// import ProductDescription3 from "../product-description/product-description3";
 import ProductDescription_SquaredButton from "../product-description/product-description_squared_button";
+import ProductDescription_RoundedButton from "../product-description/product-description_rounded_button";
+import ProductTab2 from "../product-description/others/productTab2";
+import ProductTabs from "../product-description/others/productTabs";
 type Category = {
-  id: number;
-  title: string;
-  slug: string;
-  description: string;
-  parent_id: number | null;
-  createdAt?: string;
-  updatedAt?: string;
-  is_vat_included:boolean;
+   id: number;
+   title: string;
+   slug: string;
+   description: string;
+   parent_id: number | null;
+   createdAt?: string;
+   updatedAt?: string;
+   is_vat_included: boolean;
 };
+
+interface ImageData {
+   id: number;
+   product_id: number;
+   attribute_variation_id: number;
+   image: string;
+   key: string;
+   is_cover: boolean;
+}
 
 interface ProductProps {
    product: {
@@ -28,32 +36,44 @@ interface ProductProps {
       brand_id: number | null;
       category: Category;
       category_id: number;
-      images: string[]; // or a more specific type if images are objects
+      images: ImageData[]; // or a more specific type if images are objects
       purchase_price: number;
       selling_price: number;
       discount: number;
       createdAt: string;
       updatedAt: string;
-      variations: any[]; // replace 'any' with a specific type if you know it
-      is_vat_included:boolean;
-      short_description:string
-      long_description:string
+      variations: any[];
+      is_vat_included: boolean;
+      short_description: string
+      long_description: string
    };
+   allAttributes: any; // Replace 'any' with a more specific type if known
 }
 
-function ProductDetail2({ product }: ProductProps) {
-
+function ProductDetail2({ product, allAttributes }: ProductProps) {
+   const [selectedAttributes, setSelectedAttributes] = React.useState({});
+   const [selectedVariation, setSelectedVariation] = React.useState(null);
    return (
-      <div className=" flex xl:flex-row flex-col gap-10 justify-between w-full">
-        
-        
-         <div className="xl:w-[70%]  flex-1">
-         <ImageTiles/>
+      <div className="w-full">
+         <div className=" flex xl:flex-row flex-col gap-10 justify-between w-full">
+
+            <div className="xl:w-[70%]  flex-1">
+               <ImageTiles />
+            </div>
+            <div className="xl:w-[30%] ">
+               {/* Description */}
+               <ProductDescription_RoundedButton
+                  product={product}
+                  allAttributes={allAttributes}
+                  selectedVariation={selectedVariation}
+                  setSelectedVariation={setSelectedVariation}
+                  selectedAttributes={selectedAttributes}
+                  setSelectedAttributes={setSelectedAttributes} />
+            </div>
+
          </div>
-         <div className="xl:w-[30%] ">
-         <ProductDescription_SquaredButton product={product}/>
-         </div>
-      
+         <ProductTab2 product={product} allAttributes={allAttributes.data} />
+         <ProductTabs product={product} allAttributes={allAttributes.data} />
       </div>
    )
 }

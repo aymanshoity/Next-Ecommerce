@@ -6,7 +6,6 @@ import Footer3 from "@/components/ecommerce_layouts/footers/footer3";
 import Footer4 from "@/components/ecommerce_layouts/footers/footer4";
 import Footer5 from "@/components/ecommerce_layouts/footers/footer5";
 import Footer6 from "@/components/ecommerce_layouts/footers/footer6";
-import Footer7 from "@/components/ecommerce_layouts/footers/footer7";
 import Header1 from "@/components/ecommerce_layouts/headers/header";
 import Header2 from "@/components/ecommerce_layouts/headers/header2";
 import Header3 from "@/components/ecommerce_layouts/headers/header3";
@@ -60,8 +59,7 @@ export const Footers={
    footer3: Footer3,
    footer4: Footer4,
    footer5: Footer5,
-   footer6: Footer6,
-   footer7: Footer7,
+   footer6:Footer6,
 }
 
 export const Shops={

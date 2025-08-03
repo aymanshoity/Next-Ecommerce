@@ -1,11 +1,59 @@
+import TiptapDisplay from "@/components/ui/tiptapdisplay";
 import { useState } from "react";
+type Category = {
+  id: number;
+  title: string;
+  slug: string;
+  description: string;
+  parent_id: number | null;
+  createdAt?: string;
+  updatedAt?: string;
+  is_vat_included:boolean;
+};
 
-const ProductTabs = () => {
+interface ImageData {
+  id: number;
+  product_id: number;
+  attribute_variation_id: number;
+  image: string;
+  key: string;
+  is_cover: boolean;
+}
+
+interface ProductProps {
+   product: {
+      id: number;
+      title: string;
+      slug: string;
+      description: string;
+      brand: string | null;
+      brand_id: number | null;
+      category: Category;
+      category_id: number;
+      images: ImageData[]; // or a more specific type if images are objects
+      purchase_price: number;
+      selling_price: number;
+      discount: number;
+      createdAt: string;
+      updatedAt: string;
+      variations: any[];
+      is_vat_included:boolean;
+      short_description:string
+      long_description:string
+   };
+   allAttributes: any; // Replace 'any' with a more specific type if known
+}
+const ProductTabs = ({ product, allAttributes }: ProductProps) => {
   const [activeTab, setActiveTab] = useState<keyof typeof tabContent>("tab1");
   const [isTransitioning, setIsTransitioning] = useState(false);
 
   const tabContent = {
-    tab1: "Hypertext Markup Language (HTML) is the standard markup language for documents designed to be displayed in a web browser. It defines the content and structure of web content.",
+    tab1: product?.long_description
+      ? <TiptapDisplay
+          content={product.long_description}
+        //  className="text-muted-foreground"
+        />
+      : "No description available.",
     tab2: "HTML elements are the building blocks of HTML pages. With HTML constructs, images and other objects such as interactive forms may be embedded into the rendered page.",
     tab3: "HTML can embed programs written in a scripting language such as JavaScript, which affects the behavior and content of web pages."
   };

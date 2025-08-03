@@ -16,14 +16,14 @@ type FooterProps = {
 const Footer3: React.FC<FooterProps> = ({ footerData }) => {
   // console.log(footerData)
   return (
-    <footer className=" pt-8 bg-[#eeeeee]  container-ecommerce">
+    <footer className=" pt-8 bg-[#eeeeee]  ">
       <FooterBanner />
       <div className="px-10">
         <Subscription />
       </div>
       <hr />
       {/* Copyright */}
-      <div className="w-full text-gray-400 px-10 mt-8 flex xl:flex-row flex-col-reverse items-center justify-center lg:justify-between text-sm   gap-5 ">
+      <div className=" text-gray-600 container-ecommerce  flex xl:flex-row flex-col-reverse items-center justify-center lg:justify-between text-sm py-8  gap-5 ">
         <CopyRight footerData={footerData} />
         <NavItemFlat footerData={footerData} />
         <Socials footerData={footerData} />

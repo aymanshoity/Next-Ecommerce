@@ -15,6 +15,7 @@ import { toast } from "sonner"
 import { addToWishBucket } from "@/redux/features/wishList/wishListSlice";
 import ColoredSquaredButtonSelectAttribute from "./others/colored_squared_button_selection_attribute";
 import TiptapDisplay from "@/components/ui/tiptapdisplay";
+import ProductInfo from "./others/ProductInfo/product_info";
 type Category = {
    id: number;
    title: string;
@@ -114,26 +115,10 @@ function ProductDescription_RoundedButton({
    }, [product])
    return (
       <div className=''>
-         <div className="mb-8">
-            <h1 className='text-2xl mb-3'>{product?.title}</h1>
-            {/* <p className='mb-2 text-sm'>{product?.description}</p> */}
-            {product?.short_description &&
-               <TiptapDisplay
-                  content={product?.short_description}
-               //  className="text-muted-foreground"
-               />
-            }
-            {/* <Rating className='mb-1'
-               style={{ maxWidth: 80 }}
-               value={4}
-               readOnly
-            /> */}
-            {/* <p className='mb-5 text-xs text-gray-400'>4 Reviews</p> */}
-
-         </div>
-         <p className='mt-5 mb-8 text-3xl'>{selectedVariation != null ? selectedVariation.selling_price : product?.selling_price} BDT</p>
+         <ProductInfo product={product} allAttributes={allAttributes.data}/>
+         
          {/* selection  */}
-         <div className="mb-8">
+         <div className="">
             <ColoredSquaredButtonSelectAttribute
                product={product}
                allAttributes={allAttributes}

@@ -2,7 +2,7 @@
 import React from 'react'
 import { SidebarProvider, } from "@/components/ui/sidebar"
 import userList from '../../../user.json'
-import { Headers, Footers, HeaderKey, FooterKey } from '@/utils/components/component-list'
+import { Headers,  HeaderKey, FooterKey, Footers } from '@/utils/components/component-list'
 import { Provider } from 'react-redux';
 import { ReactNode } from 'react';
 import BottomBar from '@/components/ecommerce_layouts/bottom_bar/bottom_bar';
@@ -412,7 +412,7 @@ function PublicLayout({ children }: { children: ReactNode }) {
   const email = 'john.doe@gmail.com'
   const layout = userList[email]
   const location = usePathname()
-   const noNavbar = location.includes('invoice') 
+  const noNavbar = location.includes('invoice') 
   const HeaderComponent = Headers[layout.header as HeaderKey];
   const FooterComponent = Footers[layout.footer as FooterKey];
   return (
@@ -446,7 +446,7 @@ function PublicLayout({ children }: { children: ReactNode }) {
                 {children}
                 <Toaster />
               </div>
-              {!noNavbar && <FooterComponent footerData={footerData} />}
+              {/* {!noNavbar && <FooterComponent footerData={footerData} />} */}
               <BottomBar navMenu={bottomNavMenu} />
             </div>
           </PersistGate>
