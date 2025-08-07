@@ -7,8 +7,8 @@ import { ProductImageSlider3 } from "../image/image-slider3";
 import ProductDescription_RoundedButton from "../product-description/product-description_rounded_button";
 import ClassicProductImageSlider from "../image/image-slider-classic";
 import { useState } from "react";
-import ProductTabs from "../product-description/others/productTabs";
-import ProductTab2 from "../product-description/others/productTab2";
+import userList from '../../../../../../user.json'
+import { ProductTabs, ProductTabsKey } from '@/utils/components/component-list'
 type Category = {
   id: number;
   title: string;
@@ -54,6 +54,9 @@ interface ProductProps {
 }
 
 function ProductDetail6({ product, allAttributes }: ProductProps) {
+   const email = 'john.doe@gmail.com'
+  const layout = userList[email]
+  const ProductTabComponent = ProductTabs[layout.product_tab as ProductTabsKey]
    const [selectedAttributes, setSelectedAttributes] = useState({});
    const [selectedVariation, setSelectedVariation] = useState(null);
    return (
@@ -76,8 +79,7 @@ function ProductDetail6({ product, allAttributes }: ProductProps) {
          setSelectedAttributes={setSelectedAttributes} />
         
       </div>
-       <ProductTab2 product={product} allAttributes={allAttributes.data}/>
-       <ProductTabs product={product} allAttributes={allAttributes.data}/>
+       <ProductTabComponent product={product} allAttributes={allAttributes.data}/>
       </div>
    )
 }

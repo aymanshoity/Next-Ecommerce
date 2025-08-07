@@ -2,7 +2,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import React, { useEffect, useState, } from 'react'
-import { get_all_products } from '@/actions/productActions/productActions';
+import { get_all_products } from '@/actions/productActions';
 import { useQuery } from '@tanstack/react-query';
 import { Button } from '@/components/ui/button';
 import BasicCard from '@/components/ecommerce_layouts/shops/_components/basic-card';

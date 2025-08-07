@@ -4,12 +4,14 @@ import SimpleDropdown from "./simple_dropdown";
 import MegaMenu from "./mega_menu";
 
 type MenuProps ={
-  navMenu: {
+ navMenu: {
     title: string;
+    value: string;
     path: string;
     menuType:string;
     children: {
       title: string;
+      value: string;
       path: string;
       children: any[]; // or same structure recursively if you want to be strict
     }[];

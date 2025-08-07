@@ -8,6 +8,7 @@ import Breadcrumbs from '@/components/breadcrumbs/breadcrumbs'
 function Shop() {
   const email = 'john.doe@gmail.com'
   const layout = userList[email]
+  console.log('Layout:', layout)
   const ShopComponent = Shops[layout.shop as ShopKey];
   const ShopPageFilterComponent = ShopPageFilters[layout.filter as ShopPageFilterKey];
 

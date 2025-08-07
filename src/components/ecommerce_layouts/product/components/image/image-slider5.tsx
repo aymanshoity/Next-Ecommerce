@@ -87,36 +87,37 @@ export const ProductImageSlider5 = () => {
    ];
    
    return (
-      <div className="w-fit h-fit  overflow-hidden flex  md:flex-row lg:flex-col-reverse xl:flex-row  flex-col-reverse items-start lg:justify-start justify-center gap-5 ">
-         <div className=" h-fit scroll-effect hide-scrollbar flex  md:flex-col lg:flex-row xl:flex-col items-center mx-auto justify-center gap-3 sm:p-1">
-            {sliders.map((slide, index) => {
-               const { img, title } = slide;
-               return (
-                  <p 
-                  onClick={() => setCurrentSlider(index)}
-                  className={` ${currentSlider === index ? 'font-bold text-red-600' : ''} cursor-pointer `}
-                    key={index}>{index+1}</p>
-             
-               );
-            })}
-         </div>
+      <div className="w-fit h-fit  overflow-hidden flex   flex-col items-start lg:justify-start justify-center gap-5 ">
+        
          {/* Carousel container */}
-         <div className="relative aspect-3/4 overflow-hidden">
+         <div className="relative  overflow-hidden">
          <div
                className="flex transition-transform duration-600 ease-linear"
                style={{ transform: `translateX(-${currentSlider * 100}%)` }}
             >
                {sliders.map((slide, idx) => (
-                 <div key={idx} className="relative w-full flex-shrink-0 aspect-3/4">
-                   <Image 
+                 <div key={idx} className="relative w-full flex-shrink-0 aspect-4/5">
+                   <Image style={{width:'100%'}}
                      width={600}
                      height={600}
                      src={slide.img}
-                     className="  aspect-3/4 object-cover bg-black/20"
+                     className="  aspect-4/5 object-cover bg-black/20"
                      alt={`Slider - ${idx + 1}`} />
                  </div>
                ))}
             </div>
+         </div>
+          <div className=" h-fit scroll-effect hide-scrollbar flex flex-row  items-center mx-auto justify-center gap-3 sm:p-1">
+            {sliders.map((slide, index) => {
+               const { img, title } = slide;
+               return (
+                  <p 
+                  onClick={() => setCurrentSlider(index)}
+                  className={` ${currentSlider === index ? 'text-xl font-bold text-red-600' : 'text-lg'} cursor-pointer `}
+                    key={index}>{index+1}</p>
+             
+               );
+            })}
          </div>
       </div>
    )

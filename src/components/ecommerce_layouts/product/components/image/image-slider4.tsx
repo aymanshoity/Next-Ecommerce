@@ -1,7 +1,16 @@
 'use client'
 import Image from "next/image";
 import { useState } from "react";
+import { Swiper, SwiperSlide } from 'swiper/react';
 
+// Import Swiper styles
+import 'swiper/css';
+import 'swiper/css/pagination';
+import 'swiper/css/navigation';
+// import './styles.css';
+
+// import required modules
+import { Autoplay, Pagination, Navigation } from 'swiper/modules';
 const products = [
    {
       id: 1,
@@ -87,35 +96,39 @@ export const ProductImageSlider4 = () => {
    ];
 
    return (
-      <div className=" w-fit h-fit  overflow-hidden flex  md:flex-row lg:flex-col-reverse  flex-col-reverse items-start lg:justify-start justify-center gap-5 ">
-         <div className="lg:h-full md:h-[600px]   scroll-effect-grid hide-scrollbar flex  md:flex-col lg:flex-row  items-start  justify-start gap-3 sm:p-1">
+      <div className=" w-fit h-fit flex  md:flex-row lg:flex-col-reverse  flex-col-reverse items-start lg:justify-start justify-center gap-5 ">
+         <div className="flex lg:flex-row flex-row md:flex-col items-start gap-3 overflow-hidden ">
             {sliders.map((slide, index) => {
                const { img, title } = slide;
                return (
+
                   <Image
                      key={index}
                      src={img}
                      width={80}
-                     height={80}
-                     className={` border bg-black/20  ${currentSlider === index ? 'opacity-100 ring ring-black' : 'opacity-60'} box-content cursor-pointer `}
+                     height={100} // 4:5 aspect ratio for clothing
+                     className={`object-cover bg-black/20 ${currentSlider === index ? 'opacity-100 ring ring-black' : 'opacity-60'
+                        } box-content cursor-pointer`}
                      alt={title}
                      onClick={() => setCurrentSlider(index)}
                   />
                );
             })}
          </div>
+
          {/* Carousel container */}
-         <div className="relative w-full  overflow-hidden">
+         <div className="relative w-full   overflow-hidden">
             <div
-               className="flex w-full carousal-response  transition-transform duration-600 ease-linear"
+               className="flex w-full transition-transform duration-600 ease-linear"
                style={{ transform: `translateX(-${currentSlider * 100}%)` }}
             >
                {sliders.map((slide, idx) => (
-                  <div key={idx} className="relative carousal-response ">
-                     <Image
-                        fill
+                  <div key={idx} className=" relative w-full flex-shrink-0 aspect-4/5">
+                     <Image style={{ width: '100%' }}
+                        width={600}
+                        height={600}
                         src={slide.img}
-                        className="carousal-response  border  object-cover bg-black/20"
+                        className="aspect-4/5 object-cover bg-black/20"
                         alt={`Slider - ${idx + 1}`} />
                   </div>
                ))}

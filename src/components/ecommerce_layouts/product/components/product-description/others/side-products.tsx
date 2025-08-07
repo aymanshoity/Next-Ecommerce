@@ -1,7 +1,7 @@
 "use client"
 import React, { useEffect, useState } from 'react'
 import Image from 'next/image';
-import { getAllProducts } from '@/actions/productActions/productActions';
+import { getAllProducts } from '@/actions/productActions';
 import Link from 'next/link';
 type ItemIdProps = {
   id: number;

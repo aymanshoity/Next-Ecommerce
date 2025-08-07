@@ -1,5 +1,5 @@
 "use client"
-import { get_all_products } from '@/actions/productActions/productActions';
+import { get_all_products } from '@/actions/productActions';
 import { useQuery } from '@tanstack/react-query';
 import Image from 'next/image'
 import React, { useState } from 'react'

@@ -7,10 +7,12 @@ import AuthBar from "./_components/auth_bar";
 type HeaderProps = {
   navMenu: {
     title: string;
+    value: string;
     path: string;
-    menuType: string;
+    menuType:string;
     children: {
       title: string;
+      value: string;
       path: string;
       children: any[]; // or same structure recursively if you want to be strict
     }[];

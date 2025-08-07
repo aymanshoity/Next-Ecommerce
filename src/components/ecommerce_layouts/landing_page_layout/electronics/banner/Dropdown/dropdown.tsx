@@ -119,7 +119,7 @@ function Dropdown({ }: Props) {
    const [openMobileSubmenu, setOpenMobileSubmenu] = useState<string | null>(null);
    return (
       <section className=' h-fit relative'>
-         <div className="cursor-pointer top-0 left-0  z-50">
+         <div className="cursor-pointer top-0 left-0  z-40">
             <button
                onClick={() => setIsOpen(!isOpen)}
                className=" flex h-full md:w-[220px] w-full items-center gap-5 font-medium outline-none  py-2 rounded"
@@ -131,7 +131,7 @@ function Dropdown({ }: Props) {
             </button>
             {/* dekstop */}
             <div
-               className={`hidden absolute lg:grid  bg-white z-50   text-zinc-400 transition-all duration-300 ease-in-out ${isOpen ? 'grid-rows-[1fr]  mt-3 opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
+               className={`hidden absolute lg:grid  bg-white z-40   text-zinc-400 transition-all duration-300 ease-in-out ${isOpen ? 'grid-rows-[1fr]  mt-3 opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
             >
                <div className=" overflow-visible text-sm rounded-md">
                   <ul className='w-[220px] border relative overflow-visible'>

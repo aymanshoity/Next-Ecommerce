@@ -11,7 +11,7 @@ import 'swiper/css/pagination';
 
 // import required modules
 import { FreeMode, Pagination, Navigation } from 'swiper/modules';
-import { get_all_products, getAllProducts } from '@/actions/productActions/productActions';
+import { get_all_products, getAllProducts } from '@/actions/productActions';
 import { useQuery } from '@tanstack/react-query';
 import Basic from '../../shops/_components/_card_description/basic';
 type ItemIdProps = {

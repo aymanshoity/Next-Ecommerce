@@ -3,7 +3,8 @@ import ProductInfo from '../product-description/others/ProductInfo/product_info'
 import ProductImageSlider2 from '../image/image-slider2';
 import CartAction_DropdownVertical from '../product-description/cart-action_dropdown_vertical';
 import ColoredSquaredButtonSelectAttribute from '../product-description/others/colored_squared_button_selection_attribute';
-
+import userList from '../../../../../../user.json'
+import { ProductTabs, ProductTabsKey } from '@/utils/components/component-list'
 type Category = {
   id: number;
   title: string;
@@ -49,6 +50,9 @@ interface ProductProps {
 }
 
 function ProductDetails5({ product, allAttributes }: ProductProps) {
+  const email = 'john.doe@gmail.com'
+  const layout = userList[email]
+  const ProductTabComponent = ProductTabs[layout.product_tab as ProductTabsKey]
   const [selectedAttributes, setSelectedAttributes] = useState({});
   const [selectedVariation, setSelectedVariation] = useState(null);
   return (

@@ -4,7 +4,7 @@ import RelatedProduct from "./components/relatedProducts";
 import ProductDetail3 from "./components/product-details/product_detail3";
 import { useParams, usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { get_all_attributes, get_single_products, getSingleProduct } from "@/actions/productActions/productActions";
+import { get_all_attributes, get_single_products, getSingleProduct } from "@/actions/productActions";
 import { useQuery } from "@tanstack/react-query";
 
 export const ModernProductPage = () => {

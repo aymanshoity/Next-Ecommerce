@@ -4,11 +4,13 @@ import { ChevronRight } from "lucide-react";
 
 
 type DropdownProps = {
-  components: {
+ components: {
     title: string;
+    value: string;
     path: string;
     children: {
       title: string;
+      value: string;
       path: string;
       children: any[]; // or same structure recursively if you want to be strict
     }[];

@@ -4,8 +4,9 @@ import * as React from "react"
 import ImageTiles from "../image/image-tiles";
 import ProductDescription_SquaredButton from "../product-description/product-description_squared_button";
 import ProductDescription_RoundedButton from "../product-description/product-description_rounded_button";
-import ProductTab2 from "../product-description/others/productTab2";
-import ProductTabs from "../product-description/others/productTabs";
+
+import userList from '../../../../../../user.json'
+import { ProductTabs, ProductTabsKey } from '@/utils/components/component-list'
 type Category = {
    id: number;
    title: string;
@@ -51,6 +52,9 @@ interface ProductProps {
 }
 
 function ProductDetail2({ product, allAttributes }: ProductProps) {
+   const email = 'john.doe@gmail.com'
+  const layout = userList[email]
+  const ProductTabComponent = ProductTabs[layout.product_tab as ProductTabsKey]
    const [selectedAttributes, setSelectedAttributes] = React.useState({});
    const [selectedVariation, setSelectedVariation] = React.useState(null);
    return (
@@ -72,8 +76,8 @@ function ProductDetail2({ product, allAttributes }: ProductProps) {
             </div>
 
          </div>
-         <ProductTab2 product={product} allAttributes={allAttributes.data} />
-         <ProductTabs product={product} allAttributes={allAttributes.data} />
+         <ProductTabComponent product={product} allAttributes={allAttributes.data}/>
+       
       </div>
    )
 }

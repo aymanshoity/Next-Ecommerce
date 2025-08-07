@@ -1,3 +1,4 @@
+"use client"
 import { useState } from "react";
 import TiptapDisplay from "@/components/ui/tiptapdisplay";
 type Category = {

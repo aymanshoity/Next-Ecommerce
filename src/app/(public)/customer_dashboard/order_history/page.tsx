@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/table"
 import { useQuery } from '@tanstack/react-query';
 import { useSelector } from 'react-redux';
-import { get_user_invoices } from '@/actions/productActions/invoiceAction';
+import { get_user_invoices } from '@/actions/invoiceAction';
 import dayjs from 'dayjs'
 import Link from 'next/link';
 import { NotebookPen } from 'lucide-react';

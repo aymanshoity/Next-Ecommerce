@@ -36,6 +36,8 @@ import BasicCard from "@/components/ecommerce_layouts/shops/_components/basic-ca
 import SliderCard from "@/components/ecommerce_layouts/shops/_components/slider-card";
 import Shop2 from "@/components/ecommerce_layouts/shops/shop_with_sidebar";
 import Shop1 from "@/components/ecommerce_layouts/shops/shop_without_sidebar";
+import ProductTab1 from "@/components/ecommerce_layouts/product/components/product-description/others/productTab2";
+import ProductTab2 from "@/components/ecommerce_layouts/product/components/product-description/others/productTabs";
 import type { FC } from "react"
 export const Headers={
    header1: Header1,
@@ -65,6 +67,11 @@ export const Footers={
 export const Shops={
    shop1: Shop1,
    shop2: Shop2,
+  
+}
+export const ProductTabs={
+   singleProductTab1: ProductTab1,
+   singleProductTab2: ProductTab2,
   
 }
 export const ShopPageFilters={
@@ -111,6 +118,7 @@ export const CardDescription={
 export type HeaderKey = keyof typeof Headers; 
 export type FooterKey = keyof typeof Footers; 
 export type ShopKey = keyof typeof Shops; 
+export type ProductTabsKey = keyof typeof ProductTabs; 
 export type ProductPagesKey = keyof typeof ProductPages; 
 export type CartKey = keyof typeof Cart; 
 export type CardsKey = keyof typeof Cards; 

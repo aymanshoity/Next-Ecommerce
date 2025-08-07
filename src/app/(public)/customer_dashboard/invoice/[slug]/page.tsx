@@ -16,7 +16,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { usePathname } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
-import { get_single_invoice } from "@/actions/productActions/invoiceAction";
+import { get_single_invoice } from "@/actions/invoiceAction";
 // type FixedUseReactToPrintOptions = {
 //   contentRef: HTMLDivElement | null;
 //   documentTitle?: string;

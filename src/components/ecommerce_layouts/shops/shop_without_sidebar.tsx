@@ -1,7 +1,7 @@
 "use client"
 import React, { useEffect, useRef, useState } from 'react'
 import SliderCard from './_components/slider-card';
-import { get_all_filters, get_all_products, getAllProducts } from '@/actions/productActions/productActions';
+import { get_all_filters, get_all_products, getAllProducts } from '@/actions/productActions';
 import { useQuery } from '@tanstack/react-query';
 import CustomPagination from '@/components/custom-pagination';
 import { useSearchParams } from 'next/navigation';

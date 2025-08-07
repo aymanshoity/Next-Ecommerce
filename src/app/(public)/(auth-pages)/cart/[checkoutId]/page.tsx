@@ -19,14 +19,14 @@ import {
    SelectValue,
 } from "@/components/ui/select";
 import { Form, FormField, FormItem, FormLabel, FormControl, FormDescription, FormMessage, } from "@/components/ui/form";
-import { getAllCountries, getSpecificCountryStates, getSpecificStateCities, } from '@/actions/productActions/locationAction';
+import { getAllCountries, getSpecificCountryStates, getSpecificStateCities, } from '@/actions/locationAction';
 import { useQuery } from '@tanstack/react-query';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@/redux/store';
 import { useRouter } from 'next/navigation';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { BillingData, billingSchema } from './_components/billingSchema';
-import { submitOrder } from '@/actions/productActions/invoiceAction';
+import { submitOrder } from '@/actions/invoiceAction';
 import { clearCart, setDeliveryMethod } from '@/redux/features/cart/cartSlice';
 import Breadcrumbs from '@/components/breadcrumbs/breadcrumbs';
 

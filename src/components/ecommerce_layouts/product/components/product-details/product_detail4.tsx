@@ -7,8 +7,8 @@ import * as React from "react"
 import { ProductImageSlider5 } from "../image/image-slider5";
 import ProductDescription_SquaredButton from "../product-description/product-description_squared_button";
 import ProductDescription_RoundedButton from "../product-description/product-description_rounded_button";
-import ProductTab2 from "../product-description/others/productTab2";
-import ProductTabs from "../product-description/others/productTabs";
+import userList from '../../../../../../user.json'
+import { ProductTabs, ProductTabsKey } from '@/utils/components/component-list'
 type Category = {
    id: number;
    title: string;
@@ -54,11 +54,14 @@ interface ProductProps {
 }
 
 function ProductDetail4({ product, allAttributes }: ProductProps) {
+   const email = 'john.doe@gmail.com'
+  const layout = userList[email]
+  const ProductTabComponent = ProductTabs[layout.product_tab as ProductTabsKey]
    const [selectedAttributes, setSelectedAttributes] = React.useState({});
    const [selectedVariation, setSelectedVariation] = React.useState(null);
    return (
       <div className=" w-full   ">
-         <div className=" grid lg:grid-cols-2 grid-cols-1 gap-5 w-full   ">
+         <div className=" grid lg:grid-cols-2 grid-cols-1 lg:gap-10 gap-5 w-full   ">
             <ProductImageSlider5 />
             {/* Description */}
             <ProductDescription_RoundedButton
@@ -70,8 +73,7 @@ function ProductDetail4({ product, allAttributes }: ProductProps) {
                setSelectedAttributes={setSelectedAttributes} />
 
          </div>
-         <ProductTab2 product={product} allAttributes={allAttributes.data} />
-         <ProductTabs product={product} allAttributes={allAttributes.data} />
+         <ProductTabComponent product={product} allAttributes={allAttributes.data}/>
       </div>
    )
 }

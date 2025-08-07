@@ -7,7 +7,7 @@ import CartAction_DropdownVertical from "./components/product-description/cart-a
 import Description from "./components/product-description/description";
 import ProductDescription_ButtonSelect from "./components/product-description/product-description_button_select";
 import { useEffect, useState } from "react";
-import { get_all_attributes, get_single_products, getSingleProduct } from "@/actions/productActions/productActions";
+import { get_all_attributes, get_single_products, getSingleProduct } from "@/actions/productActions";
 import { useQuery } from "@tanstack/react-query";
 import ProductInfo from "./components/product-description/others/ProductInfo/product_info";
 import ProductDetails5 from "./components/product-details/product_details5";

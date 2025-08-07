@@ -10,10 +10,12 @@ import Dropdown from "../../landing_page_layout/electronics/banner/Dropdown/drop
 type MenuProps = {
   navMenu: {
     title: string;
+    value: string;
     path: string;
     menuType: string;
     children: {
       title: string;
+      value: string;
       path: string;
       children: any[]; // or same structure recursively if you want to be strict
     }[];

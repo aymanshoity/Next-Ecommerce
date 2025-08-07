@@ -14,6 +14,7 @@ import { PersistGate } from "redux-persist/integration/react";
 const navMenu = [
   {
     title: "Home",
+    value: "Home",
     path: "/",
     icon: 'House',
     menuType: "none",
@@ -21,71 +22,114 @@ const navMenu = [
   },
   {
     title: "Shop",
+    value: "Shop",
     path: "/shop",
     icon: 'Store',
     menuType: "none",
     children: [],
-    // menuType: "megaMenu",
-    // children: [
-    //   {
-    //     title: "Men",
-    //     path: "/shop/men",
-    //     children: [
-    //       {
-    //         title: "T-Shirts",
-    //         path: "/shop/men/t-shirts",
-    //         children: [],
-    //       },
-    //       {
-    //         title: "Jeans",
-    //         path: "/shop/men/jeans",
-    //         children: [],
-    //       },
-    //     ],
-    //   },
-    //   {
-    //     title: "Women",
-    //     path: "/shop/women",
-    //     children: [
-    //       {
-    //         title: "Dresses",
-    //         path: "/shop/women/dresses",
-    //         children: [],
-    //       },
-    //       {
-    //         title: "Shoes",
-    //         path: "/shop/women/shoes",
-    //         children: [],
-    //       },
-    //     ],
-    //   },
-    // ],
+  },
+  {
+    title: "Components",
+    value: "Components",
+    path: "/",
+    icon: 'Store',
+    menuType: "megaMenu",
+    children: [
+      {
+        title: "Header",
+        value: "Header",
+        path: "/",
+        children: [
+          { title: "Header 1", value: "header1", path: "/", children: [] },
+          { title: "Header 2", value: "header2", path: "/", children: [] },
+          { title: "Header 3", value: "header3", path: "/", children: [] },
+          { title: "Header 4", value: "header4", path: "/", children: [] },
+          { title: "Header 5", value: "header5", path: "/", children: [] },
+          { title: "Header 6", value: "header6", path: "/", children: [] },
+          { title: "Header 7", value: "header7", path: "/", children: [] },
+          { title: "Header 8", value: "header8", path: "/", children: [] },
+          { title: "Header 9", value: "header9", path: "/", children: [] },
+        ],
+      },
+      {
+        title: "Footer",
+        value: "Footer",
+        path: "/",
+        children: [
+          { title: "Footer 1", value: "footer1", path: "/", children: [] },
+          { title: "Footer 2", value: "footer2", path: "/", children: [] },
+          { title: "Footer 3", value: "footer3", path: "/", children: [] },
+          { title: "Footer 4", value: "footer4", path: "/", children: [] },
+          { title: "Footer 5", value: "footer5", path: "/", children: [] },
+          { title: "Footer 6", value: "footer6", path: "/", children: [] },
+        ],
+      },
+      {
+        title: "Shop",
+        value: "Shop",
+        path: "/shop",
+        children: [
+          { title: "Shop 1", value: "shop1", path: "/shop", children: [] },
+          { title: "Shop 2", value: "shop2", path: "/shop", children: [] },
+        ],
+      },
+      {
+        title: "Product Pages",
+        value: "Product Pages",
+        path: "/",
+        children: [
+          { title: "Product Page 1", value: "product1", path: "/product/19", children: [] },
+          { title: "Product Page 2", value: "product2", path: "/product/19", children: [] },
+          { title: "Product Page 3", value: "product3", path: "/product/19", children: [] },
+          { title: "Product Page 4", value: "product4", path: "/product/19", children: [] },
+          { title: "Product Page 5", value: "product5", path: "/product/19", children: [] },
+        ],
+      },
+      {
+        title: "Product Tabs",
+        value: "Product Tabs",
+        path: "/shop",
+        children: [
+          { title: "Product Tab 1", value: "singleProductTab1", path: "/product/19", children: [] },
+          { title: "Product Tab 2", value: "singleProductTab2", path: "/product/19", children: [] },
+        ],
+      },
+      {
+        title: "Cart",
+        value: "Cart",
+        path: "/shop",
+        children: [
+          { title: "Cart  Drawer", value: "cart_drawer", path: "/", children: [] },
+          { title: "Cart  Page", value: "cart_page", path: "/cart", children: [] },
+        ],
+      },
+      // {
+      //   title: "Shop Filter",
+      //   value: "Shop Filter",
+      //   path: "/shop",
+      //   children: [
+      //     { title: "Product Tab 1", value: "product_tab_horizontal", path: "/shop", children: [] },
+      //     { title: "Product Tab 2", value: "product_tab_vertical", path: "/shop", children: [] },
+      //     { title: "Product Tab 2", value: "product_tab_vertical", path: "/shop", children: [] },
+      //   ],
+      // },
+    ],
   },
   {
     title: "Categories",
+    value: "Categories",
     path: "/categories",
     icon: 'List',
     menuType: "simpleDropdown",
     children: [
-      {
-        title: "Electronics",
-        path: "/categories/electronics",
-        children: [],
-      },
-      {
-        title: "Books",
-        path: "/categories/books",
-        children: [],
-      },
-      {
-        title: "Toys",
-        path: "/categories/toys",
-        children: [],
-      },
+      { title: "Electronics", value: "Electronics", path: "/categories/electronics", children: [] },
+      { title: "Books", value: "Books", path: "/categories/books", children: [] },
+      { title: "Toys", value: "Toys", path: "/categories/toys", children: [] },
     ],
   },
   {
     title: "Blog",
+    value: "Blog",
     path: "/blog",
     icon: 'FileText',
     menuType: "none",
@@ -93,12 +137,14 @@ const navMenu = [
   },
   {
     title: "Contact",
+    value: "Contact",
     path: "/contact",
     icon: 'Phone',
     menuType: "none",
     children: [],
   },
 ];
+
 const bottomNavMenu = [
   {
     title: "Home",
@@ -446,7 +492,7 @@ function PublicLayout({ children }: { children: ReactNode }) {
                 {children}
                 <Toaster />
               </div>
-              {/* {!noNavbar && <FooterComponent footerData={footerData} />} */}
+              {!noNavbar && <FooterComponent footerData={footerData} />}
               <BottomBar navMenu={bottomNavMenu} />
             </div>
           </PersistGate>

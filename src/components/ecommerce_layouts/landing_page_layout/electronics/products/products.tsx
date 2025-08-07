@@ -2,7 +2,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import React, { useState, useRef } from 'react'
-import { get_all_products, getAllProducts } from '@/actions/productActions/productActions';
+import { get_all_products, getAllProducts } from '@/actions/productActions';
 import { useQuery } from '@tanstack/react-query';
 import { Skeleton } from "@/components/ui/skeleton"
 

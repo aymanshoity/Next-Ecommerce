@@ -1,18 +1,11 @@
 {
   "john.doe@gmail.com": {
-    "header": "header1",
-    "footer": "footer7",
-    "shop": "shop2",
+    "header": "header8",
+    "footer": "footer3",
+    "shop": "shop1",
     "filter": "filter_drawer",
-    "product": "product5",
+    "product": "product2",
+    "product_tab": "singleProductTab1",
     "cart": "cart_drawer"
-  },
-  "jane.smith@yahoo.com": {
-    "header": "header1",
-    "footer": "footer_dropdown",
-    "shop": "shop2",
-    "filter": "filter2",
-    "product": "product1",
-    "cart": "cart_page"
   }
 }

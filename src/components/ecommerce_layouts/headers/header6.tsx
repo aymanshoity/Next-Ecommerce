@@ -10,11 +10,13 @@ import { Button } from "@/components/ui/button";
 
 type HeaderProps ={
   navMenu: {
-    title: string;
+   title: string;
+    value: string;
     path: string;
     menuType:string;
     children: {
       title: string;
+      value: string;
       path: string;
       children: any[]; // or same structure recursively if you want to be strict
     }[];

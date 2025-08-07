@@ -4,12 +4,14 @@ import SimpleDropdown from "./simple_dropdown";
 import MegaMenu from "./mega_menu";
 
 type MenuProps ={
-  navMenu: {
+ navMenu: {
     title: string;
+    value: string;
     path: string;
     menuType:string;
     children: {
       title: string;
+      value: string;
       path: string;
       children: any[]; // or same structure recursively if you want to be strict
     }[];
@@ -22,13 +24,14 @@ function MenuSection4({ navMenu }: MenuProps) {
   const half = Math.ceil(navMenu.length / 2);
 const firstHalf = navMenu.slice(0, half);
 const secondHalf = navMenu.slice(half);
+console.log(navMenu)
   return (
 
     <ul className="flex gap-5 text-sm font-medium   ">
        
       {firstHalf.map((menu, idx) => (
         <li key={idx} className=" group flex flex-col items-center justify-center ">
-          {menu?.menuType == 'none' && <Link href='#' className="hover:underline">
+          {menu?.menuType == 'none' && <Link href={menu.path} className="hover:underline">
             <p className="hover:underline">
               {menu.title}</p>
           </Link>}

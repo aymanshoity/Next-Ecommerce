@@ -71,7 +71,7 @@ function FilterDropdown({filters, showCategory, category}: any) {
          </div>
          <div
             id="dropdown-container" style={{boxShadow:`0 4px 2px -2px rgba(0, 0, 0, 0.1)`}}
-            className={`border absolute left-0 top-full w-full bg-white  mt-2 p-8 z-30 transition-all duration-300 ${isOpen ? "opacity-100  scale-100" : "opacity-0 max-h-0 scale-95"
+            className={`border absolute left-0 top-full w-full bg-white  mt-2 p-8  transition-all duration-300 ${isOpen ? "opacity-100 z-30 scale-100" : "opacity-0 max-h-0 scale-95"
                } overflow-hidden`}
          >
             {/* <h1 className='font-bold text-xl'>Filter By</h1> */}

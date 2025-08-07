@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import SliderCard from './_components/slider-card';
 import BasicCard from './_components/basic-card';
 import FilterDropdown from './_components/_others/filter-dropdown';
-import { get_all_products, get_all_filters, get_all_categories } from '@/actions/productActions/productActions';
+import { get_all_products, get_all_filters, get_all_categories } from '@/actions/productActions';
 import { useQuery } from '@tanstack/react-query';
 import CustomPagination from '@/components/custom-pagination';
 import { useSearchParams } from 'next/navigation';

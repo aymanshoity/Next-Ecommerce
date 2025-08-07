@@ -2,7 +2,7 @@ import React from 'react'
 
 import { ProductPages, ProductPagesKey } from '@/utils/components/component-list'
 import userList from '../../../../../user.json'
-import { get_single_products, getSingleProduct } from '@/actions/productActions/productActions'
+import { get_single_products, getSingleProduct } from '@/actions/productActions'
 import { Metadata } from 'next'
 import Breadcrumbs from '@/components/breadcrumbs/breadcrumbs'
 

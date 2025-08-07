@@ -7,10 +7,12 @@ import SimpleDropdown from "./simple_dropdown";
 type MenuProps = {
   navMenu: {
     title: string;
+    value: string;
     path: string;
     menuType:string;
     children: {
       title: string;
+      value: string;
       path: string;
       children: any[]; // or same structure recursively if you want to be strict
     }[];
@@ -33,7 +35,7 @@ function MenuSection({ navMenu }: MenuProps) {
           </>}
           {menu?.menuType == 'simpleDropdown' && <>
             <button className="hover:underline  h-full">{menu.title}</button>
-            <SimpleDropdown components={menu.children} />
+            <SimpleDropdown components={menu?.children} />
           </>}
         </li>
 
