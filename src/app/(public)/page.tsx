@@ -1,4 +1,3 @@
-
 //  import Header from "@/components/ecommerce_layouts/headers/header";
 
 import Address from "@/components/ecommerce_layouts/landing_page_layout/clothing/address/address";
@@ -32,31 +31,31 @@ export const metadata = {
     "Electronics Shop Online",
     "Home Decor Website",
   ],
-   openGraph:{
+  openGraph: {
     title: "Amart Cart-HomePage",
-   description: "We provide SAAS E-commerce for different industries",
-   images:['https://i.ibb.co/sd992LZc/amarcartlogo.png'],
-   url:"https://next-ecommerce-five-wheat.vercel.app/"
+    description: "We provide SAAS E-commerce for different industries",
+    images: ["https://i.ibb.co/sd992LZc/amarcartlogo.png"],
+    url: "https://next-ecommerce-five-wheat.vercel.app/",
   },
-  twitter:{
+  twitter: {
     title: "Amart Cart-HomePage",
-   description: "We provide SAAS E-commerce for different industries",
-   images:['https://i.ibb.co/sd992LZc/amarcartlogo.png'],
-   card:'summary_large_image',
-   creator:'The ICT Hub'
+    description: "We provide SAAS E-commerce for different industries",
+    images: ["https://i.ibb.co/sd992LZc/amarcartlogo.png"],
+    card: "summary_large_image",
+    creator: "The ICT Hub",
   },
   metadataBase: new URL("https://yourdomain.com"),
-}
+};
 export default function Home() {
   return (
     <>
       {/* clothing  */}
       <BannerSlider />
-      <ProductCollections/>
+      <ProductCollections />
       <Grid3 />
       <NewArrivalProducts />
       <Offer />
-      <Address/>
+      <Address />
       <ClientsDiary />
       {/* electronic product */}
       {/* <Dropdown /> */}
