@@ -85,8 +85,8 @@ let cartItemSend = React.useRef<CartItem>({
      
 <div className='p-2 details bg-white'>
       <span className='my-2'>
-        <Link href={`/product/${item.id}`}><p className='font-regular'>{item?.title}</p></Link>
-        <Link href={`/product/${item.id}`}> <p className='text-sm font-semibold mt-1'>{item?.selling_price} BDT</p></Link>
+        <Link href={`/product/${item.id}`} className='font-regular'>{item?.title}</Link>
+        <Link href={`/product/${item.id}`} className='text-sm font-semibold mt-1'>{item?.selling_price} BDT</Link>
       </span>
       
       <span className='flex items-center justify-between mt-2 cart '>

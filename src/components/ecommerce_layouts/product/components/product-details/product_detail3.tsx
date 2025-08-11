@@ -61,7 +61,7 @@ function ProductDetail3({ product, allAttributes }: ProductProps) {
    return (
       <div className="  w-full">
          <div className=" flex gap-5  w-full">
-            <div className="xl:w-[70%] w-full grid lg:grid-cols-2 grid-cols-1 gap-10">
+            <div className="xl:w-[75%] w-full grid lg:grid-cols-2 grid-cols-1 gap-10">
                <ProductImageSlider4 />
                {/* Description */}
                {/* Description */}
@@ -73,8 +73,8 @@ function ProductDetail3({ product, allAttributes }: ProductProps) {
                   selectedAttributes={selectedAttributes}
                   setSelectedAttributes={setSelectedAttributes} />
             </div>
-            <div className="xl:w-[30%] w-full hidden xl:flex flex-col gap-5">
-               <SideProducts id={product?.id} />
+            <div className="xl:w-[25%] w-full hidden xl:flex flex-col gap-5">
+               <SideProducts product={product}  id={product?.id} />
             </div>
          </div>
          <ProductTabComponent product={product} allAttributes={allAttributes.data}/>

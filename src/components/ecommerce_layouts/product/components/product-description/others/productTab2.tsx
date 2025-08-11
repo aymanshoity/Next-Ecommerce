@@ -47,7 +47,7 @@ interface ProductProps {
 const ProductTab2 = ({ product, allAttributes }: ProductProps) => {
   const [activeTab, setActiveTab] = useState<keyof typeof tabContent>("tab1");
   const [isTransitioning, setIsTransitioning] = useState(false);
-  console.log(product)
+  // console.log(product)
   const tabContent = {
     tab1: product?.long_description
       ? <TiptapDisplay

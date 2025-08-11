@@ -1,10 +1,10 @@
 {
   "john.doe@gmail.com": {
-    "header": "header8",
+    "header": "header3",
     "footer": "footer3",
     "shop": "shop1",
     "filter": "filter_drawer",
-    "product": "product2",
+    "product": "product3",
     "product_tab": "singleProductTab1",
     "cart": "cart_drawer"
   }

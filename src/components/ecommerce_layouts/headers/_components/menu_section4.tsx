@@ -24,7 +24,7 @@ function MenuSection4({ navMenu }: MenuProps) {
   const half = Math.ceil(navMenu.length / 2);
 const firstHalf = navMenu.slice(0, half);
 const secondHalf = navMenu.slice(half);
-console.log(navMenu)
+// console.log(navMenu)
   return (
 
     <ul className="flex gap-5 text-sm font-medium   ">

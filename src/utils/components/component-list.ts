@@ -39,6 +39,7 @@ import Shop1 from "@/components/ecommerce_layouts/shops/shop_without_sidebar";
 import ProductTab1 from "@/components/ecommerce_layouts/product/components/product-description/others/productTab2";
 import ProductTab2 from "@/components/ecommerce_layouts/product/components/product-description/others/productTabs";
 import type { FC } from "react"
+
 export const Headers={
    header1: Header1,
    header2: Header2,

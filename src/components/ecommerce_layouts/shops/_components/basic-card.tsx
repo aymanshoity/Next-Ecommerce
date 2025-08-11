@@ -42,23 +42,21 @@ type ProductProps = {
     vat?: number;
     discount?: number;
     has_variation?: boolean;
-    is_vat_included:boolean;
+    is_vat_included: boolean;
   }
 }
 
 function BasicCard({ item }: ProductProps): JSX.Element {
-   const [hover, setHover] = useState<number | null>(null)
-   return (
-      <Link 
-      href={`/product/${item.id}`}
-      // key={item.id}
-      className='relative product_card hover:shadow-2xl'
-      >
-         <CardImage5 item={{ ...item, id: item.id }}/>
-         {/* <Magnify item={item} /> */}
-         <Basic item={{ ...item, id: item.id }} />
+  const [hover, setHover] = useState<number | null>(null)
+  return (
+    <div key={item.id} className='relative product_card hover:shadow-2xl'
+    >
+      <Link href={`/product/${item.id}`}><CardImage5 item={{ ...item, id: item.id }} /></Link>
+      <Link href={`/product/${item.id}`}>
+        <Basic item={{ ...item, id: item.id }} />
       </Link>
-   )
+    </div>
+  )
 }
 
 export default BasicCard

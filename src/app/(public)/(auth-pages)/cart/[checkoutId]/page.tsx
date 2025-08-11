@@ -266,7 +266,7 @@ function CartCheckout() {
       }
       submitOrder(generatedInvoice)
          .then(result => {
-            console.log(result)
+            // console.log(result)
             if (result !== undefined) {
                dispatch(clearCart())
                toast("Purchase Successful!!!", {
@@ -424,7 +424,7 @@ function CartCheckout() {
                                        onValueChange={(value) => {
                                           const selected = countryList.find(c => c.name === value);
                                           if (selected) {
-                                             console.log('Selected Country:', selected);
+                                             // console.log('Selected Country:', selected);
                                              setSelectedCountryId(selected.id);
                                              field.onChange(selected.name);
                                           }
@@ -464,7 +464,7 @@ function CartCheckout() {
                                        onValueChange={(value) => {
                                           const selected = selectedCountryObj?.states?.find(s => s.name === value);
                                           if (selected) {
-                                             console.log("Selected State", selected);
+                                             // console.log("Selected State", selected);
                                              setSelectedState(selected);
                                              field.onChange(selected.name);
                                           }
