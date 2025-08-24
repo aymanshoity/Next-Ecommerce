@@ -1,4 +1,5 @@
 
+import { updateFooter, updateHeader } from '@/actions/websiteActions/landingpageActions';
 import Link from 'next/link';
 import React from 'react'
 type MegaMenuProps = {
@@ -34,6 +35,17 @@ function MegaMenu({ components }: MegaMenuProps) {
     console.error('Failed to update JSON:', err);
   }
 };
+  
+const updateComponent=(values:any)=>{
+ console.log(values)
+ if(values.title.includes('header')){
+  return updateHeader({header_layout_id: Number(values?.value)})
+ }
+ if(values.title.includes('footer')){
+  return updateFooter({footer_layout_id: Number(values?.value)})
+ }
+
+}
 
   return (
     <div className="z-[100] text-black absolute -left-[5.5%] -right-[5.5%] top-full before:opacity-0 after:opacity-100 transition-opacity  duration-2500 ease-linear hidden  border bg-white p-5 shadow-md group-hover:block">
@@ -46,11 +58,11 @@ function MegaMenu({ components }: MegaMenuProps) {
               <ul> {
                 component.children.map((child, index) => (
 
-                  <li onClick={()=>handleSubmitJsonData(child.value)} className='mb-2' key={index}>
+                  <li onClick={()=>updateComponent(child)} className='mb-2' key={index}>
                     <Link
                       href={child.path}
                       className="text-sm text-gray-600 hover:text-gray-800">
-                      {child.title}
+                      {child?.title[0].toUpperCase()+child.title.slice(1)}
                     </Link>
                   </li>
 
