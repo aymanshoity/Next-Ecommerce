@@ -1,8 +1,8 @@
 {
   "john.doe@gmail.com": {
-    "header": "header1",
-    "footer": "footer3",
-    "shop": "shop1",
+    "header": "header2",
+    "footer": "footer6",
+    "shop": "shop2",
     "filter": "filter_drawer",
     "product": "product3",
     "product_tab": "singleProductTab1",

@@ -1,7 +1,7 @@
-
-
 ## Getting Started
+
 ### This is next.js project
+
 First, run the development server:
 
 ```bash
@@ -35,3 +35,15 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 @tailwindcss/oxide-linux-x64-gnu
+
+<!-- {
+"john.doe@gmail.com": {
+"header": "header1",
+"footer": "footer1",
+"shop": "shop2",
+"filter": "filter_drawer",
+"product": "product3",
+"product_tab": "singleProductTab1",
+"cart": "cart_page"
+}
+} -->
