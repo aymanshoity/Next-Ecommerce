@@ -8,14 +8,18 @@ import MenuSection3 from './_components/menu_section3';
 import AuthBar from './_components/auth_bar';
 type HeaderProps = {
   navMenu: {
-   title: string;
+    title: string;
     value: string;
     path: string;
-    menuType:string;
+    menuType: string;
+    icon: string,
+    is_active: boolean,
     children: {
       title: string;
       value: string;
       path: string;
+      icon: string,
+      is_active: boolean,
       children: any[]; // or same structure recursively if you want to be strict
     }[];
   }[],

@@ -26,7 +26,7 @@ function MenuSection3({ navMenu }: MenuProps) {
     <ul className="container-ecommerce relative text-white lg:flex flex-row justify-start gap-5 h-10  z-100    text-sm font-medium ">
         {navMenu.map((menu, idx) => (
         <li key={idx} className=" group flex flex-col items-center justify-center ">
-          {menu?.menuType == 'none' && <Link href='#' className="hover:underline">
+          {menu?.menuType == 'link' && <Link href='#' className="hover:underline">
             <p className="hover:underline">
               {menu.title}</p>
           </Link>}

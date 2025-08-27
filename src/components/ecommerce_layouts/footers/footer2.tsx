@@ -3,12 +3,7 @@ import React from "react";
 import FooterBanner from "./_components/footer_banner";
 import Footer1 from "./footer1";
 import Subscription from "./_components/subscription";
-type FooterProps = {
-  footerData: {
-    type: string;
-    [key: string]: any;
-  }[];
-};
+import { FooterProps } from "./_components/types";
 const Footer2: React.FC<FooterProps> = ({footerData}) => {
   return (
     <footer className="pt-8  bg-[#eeeeee] ">

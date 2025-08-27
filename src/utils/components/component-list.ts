@@ -82,11 +82,11 @@ export const ShopPageFilters={
 } 
 
 export const ProductPages={
-   product1: BasicProductPage,
-   product2: ClassicProductPage,
-   product3: ModernProductPage,
-   product4: SimpleProductPage,
-   product5: TilesProductPage,
+   productpage1: BasicProductPage,
+   productpage2: ClassicProductPage,
+   productpage3: ModernProductPage,
+   productpage4: SimpleProductPage,
+   productpage5: TilesProductPage,
    
 }
 

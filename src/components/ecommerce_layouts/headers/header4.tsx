@@ -12,11 +12,15 @@ type HeaderProps ={
     title: string;
     value: string;
     path: string;
-    menuType:string;
+    menuType: string;
+    icon: string,
+    is_active: boolean,
     children: {
       title: string;
       value: string;
       path: string;
+      icon: string,
+      is_active: boolean,
       children: any[]; // or same structure recursively if you want to be strict
     }[];
   }[],
@@ -32,7 +36,7 @@ type HeaderProps ={
   }[];
 };
 export default function Header4({navMenu,sidebarMenu}: HeaderProps) {
-
+  // console.log(navMenu)
   return (
     <nav className=" bg-white   shadow-md">
     <div className=" container-ecommerce relative flex flex-row  items-center justify-between  h-20 ">

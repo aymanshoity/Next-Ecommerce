@@ -11,7 +11,7 @@ import CartSync from './_components/cart_sync'
 import { Toaster } from "@/components/ui/sonner"
 import { usePathname } from 'next/navigation'
 import { PersistGate } from "redux-persist/integration/react";
-import { fetchFooters, fetchHeaders, getFooterData, getHeaderData } from '@/actions/websiteActions/landingpageActions'
+import { fetchAllProductPages, fetchAllShops, fetchFooterMenusItems, fetchFooters, fetchHeaderMenusItems, fetchHeaders, getFooterData, getHeaderData } from '@/actions/websiteActions/landingpageActions'
 import { useQuery } from '@tanstack/react-query'
 
 
@@ -20,13 +20,13 @@ const bottomNavMenu = [
     title: "Home",
     path: "/",
     icon: 'House',
-    menuType: "none",
+    menuType: "link",
   },
   {
     title: "Shop",
     path: "/shop",
     icon: 'Store',
-    menuType: "none",
+    menuType: "link",
   },
 
 
@@ -34,13 +34,13 @@ const bottomNavMenu = [
     title: "Cart",
     path: "/cart",
     icon: 'ShoppingCart',
-    menuType: "none",
+    menuType: "link",
   },
   {
     title: "My Account",
     path: "/customer_dashboard",
     icon: 'User',
-    menuType: "none",
+    menuType: "link",
   },
 ];
 const navSideBarElectronicsMenu = [
@@ -331,23 +331,50 @@ function PublicLayout({ children }: { children: ReactNode }) {
   const noNavbar = location.includes('invoice')
   const page = 1
   const pageSize = 10
+  // header
   const { data: all_headers, isLoading } = useQuery({
     queryKey: ['all_headers', { page: Number(page), pageSize: Number(pageSize) }],
     queryFn: fetchHeaders
   });
+  const { data: header_info, } = useQuery({
+    queryKey: ['header_info'],
+    queryFn: getHeaderData
+  });
+  // console.log(header_info)
+  // footer
   const { data: all_footers,  } = useQuery({
     queryKey: ['all_footers', { page: Number(page), pageSize: Number(pageSize) }],
     queryFn: fetchFooters
   });
-  const { data: header_info, } = useQuery({
-    queryKey: ['header_ifo'],
-    queryFn: getHeaderData
-  });
+  
   const { data: footer_info, } = useQuery({
     queryKey: ['all_footers'],
     queryFn: getFooterData
   });
 
+
+  // Shop
+  const { data: all_shops,  } = useQuery({
+    queryKey: ['all_shops', { page: Number(page), pageSize: Number(pageSize) }],
+    queryFn: fetchAllShops
+  });
+
+  // Product
+  const { data: all_products,  } = useQuery({
+    queryKey: ['all_products', { page: Number(page), pageSize: Number(pageSize) }],
+    queryFn: fetchAllProductPages
+  });
+  const { data: all_header_menus,  } = useQuery({
+    queryKey: ['all_header_menus', { id: 2}],
+    queryFn: fetchHeaderMenusItems
+  });
+  const { data: all_footer_menus,  } = useQuery({
+    queryKey: ['all_footer_menus', { id: 5}],
+    queryFn: fetchFooterMenusItems
+  });
+
+  // console.log(all_header_menus)
+// menu_items
 
   //  }
   const navMenu = [
@@ -356,7 +383,7 @@ function PublicLayout({ children }: { children: ReactNode }) {
       value: "Home",
       path: "/",
       icon: 'House',
-      menuType: "none",
+      menuType: "link",
       children: [],
     },
     {
@@ -364,7 +391,7 @@ function PublicLayout({ children }: { children: ReactNode }) {
       value: "Shop",
       path: "/shop",
       icon: 'Store',
-      menuType: "none",
+      menuType: "link",
       children: [],
     },
     {
@@ -401,22 +428,23 @@ function PublicLayout({ children }: { children: ReactNode }) {
           title: "Shop",
           value: "Shop",
           path: "/shop",
-          children: [
-            { title: "Shop 1", value: "shop1", path: "/shop", children: [] },
-            { title: "Shop 2", value: "shop2", path: "/shop", children: [] },
-          ],
+          children: all_shops?.map((shop: any) => ({
+            title: shop?.name, // or shop?.title depending on your schema
+            value: `${shop?.id}`,
+            path: `/shop`,
+            children: []
+          })) ?? []
         },
         {
           title: "Product Pages",
           value: "Product Pages",
           path: "/",
-          children: [
-            { title: "Product Page 1", value: "product1", path: "/product/19", children: [] },
-            { title: "Product Page 2", value: "product2", path: "/product/19", children: [] },
-            { title: "Product Page 3", value: "product3", path: "/product/19", children: [] },
-            { title: "Product Page 4", value: "product4", path: "/product/19", children: [] },
-            { title: "Product Page 5", value: "product5", path: "/product/19", children: [] },
-          ],
+          children: all_products?.map((product: any) => ({
+            title: product?.name, // or product?.title depending on your schema
+            value: `${product?.id}`,
+            path: `/product/19`, 
+            children: []
+          })) ?? []
         },
         {
           title: "Product Tabs",
@@ -465,7 +493,7 @@ function PublicLayout({ children }: { children: ReactNode }) {
       value: "Blog",
       path: "/blog",
       icon: 'FileText',
-      menuType: "none",
+      menuType: "link",
       children: [],
     },
     {
@@ -473,7 +501,7 @@ function PublicLayout({ children }: { children: ReactNode }) {
       value: "Contact",
       path: "/contact",
       icon: 'Phone',
-      menuType: "none",
+      menuType: "link",
       children: [],
     },
   ];
@@ -494,7 +522,7 @@ function PublicLayout({ children }: { children: ReactNode }) {
             <div className='w-full'>
               {!noNavbar && (
                 <HeaderComponent
-                  navMenu={navMenu}
+                  navMenu={all_header_menus?.menu_items}
                   sidebarMenu={navSideBarElectronicsMenu.map((item: any) => ({
                     title: item.title,
                     path: `/categories/${item.slug}`,
@@ -516,7 +544,7 @@ function PublicLayout({ children }: { children: ReactNode }) {
                 {children}
                 <Toaster />
               </div>
-              {!noNavbar && <FooterComponent footerData={footerData} />}
+              {!noNavbar && <FooterComponent footerData={all_footer_menus?.menu_items} />}
               <BottomBar navMenu={bottomNavMenu} />
             </div>
           </PersistGate>

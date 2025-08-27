@@ -1,5 +1,5 @@
 
-import { updateFooter, updateHeader } from '@/actions/websiteActions/landingpageActions';
+import { updateFooter, updateHeader, updateProductPageLayout, updateShopPageLayout } from '@/actions/websiteActions/landingpageActions';
 import Link from 'next/link';
 import React from 'react'
 type MegaMenuProps = {
@@ -43,6 +43,12 @@ const updateComponent=(values:any)=>{
  }
  if(values.title.includes('footer')){
   return updateFooter({footer_layout_id: Number(values?.value)})
+ }
+ if(values.title.includes('product')){
+  return updateProductPageLayout( Number(values?.value))
+ }
+ if(values.title.includes('shop')){
+  return updateShopPageLayout( Number(values?.value))
  }
 
 }

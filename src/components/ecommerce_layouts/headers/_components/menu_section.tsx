@@ -9,10 +9,14 @@ type MenuProps = {
     title: string;
     value: string;
     path: string;
+    icon: string;
+    is_active: boolean;
     menuType:string;
     children: {
       title: string;
       value: string;
+      icon: string;
+      is_active: boolean
       path: string;
       children: any[]; // or same structure recursively if you want to be strict
     }[];
@@ -23,9 +27,9 @@ function MenuSection({ navMenu }: MenuProps) {
 
     <ul className="hidden  lg:flex flex-row justify-center gap-5  z-50   h-full  text-sm font-medium ">
 
-      {navMenu.map((menu, idx) => (
+      {navMenu?.map((menu, idx) => (
         <li key={idx} className=" group flex flex-col items-center justify-center ">
-          {menu?.menuType == 'none' && <Link href={menu.path} className="hover:underline">
+          {menu?.menuType == 'link' && <Link href={menu.path} className="hover:underline">
             <p className="hover:underline">
               {menu.title}</p>
           </Link>}

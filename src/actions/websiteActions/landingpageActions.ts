@@ -45,6 +45,24 @@ export const getHeaderData = async () => {
     }
 };
 
+
+export const fetchHeaderMenusItems = async ({ queryKey }: { queryKey: [string, {id:number}] }) => {
+   const [, { id }] = queryKey;
+    // console.log(id)
+   const config = await getConfig();
+    const response = await Axios.get(process.env.NEXT_PUBLIC_BACKEND_API_URL+`ecommerce/menus/${id}`, config);
+    // console.log(response.data)
+    return response.data;
+};
+// footer
+export const fetchFooterMenusItems = async ({ queryKey }: { queryKey: [string, {id:number}] }) => {
+   const [, { id }] = queryKey;
+    // console.log(id)
+   const config = await getConfig();
+    const response = await Axios.get(process.env.NEXT_PUBLIC_BACKEND_API_URL+`ecommerce/menus/${id}`, config);
+    // console.log(response.data)
+    return response.data;
+};
 // footer
 export const fetchFooters = async ({ queryKey }: { queryKey: [string, {page:number, pageSize:number}] }) => {
    const [, { page,pageSize }] = queryKey;
@@ -76,3 +94,82 @@ export const getFooterData = async () => {
         toast.error(e?.response?.data?.message)
     }
 };
+
+// shop
+export const fetchAllShops = async ({ queryKey }: { queryKey: [string, {page:number, pageSize:number}] }) => {
+   const [, { page,pageSize }] = queryKey;
+   // console.log(page,pageSize)
+   const config = await getConfig();
+    const response = await Axios.get(process.env.NEXT_PUBLIC_BACKEND_API_URL+`ecommerce/shoplayouts/all?page=${page}&pageSize=${pageSize}`, config);
+   //  console.log(response)
+    return response.data?.data;
+};
+
+
+export const fetchSingleShop = async ({ queryKey }: { queryKey: [string, {id:number,}] }) => {
+   const [, { id }] = queryKey;
+//    console.log(id )
+   const config = await getConfig();
+    const response = await Axios.get(process.env.NEXT_PUBLIC_BACKEND_API_URL+`ecommerce/shoplayouts/${id}`, config);
+   //  console.log(response)
+    return response.data?.data;
+};
+export const updateShopPageLayout = async (id: number,) => {
+    const config = await getConfig();
+    const values={shop_layout_id:id}
+    try{
+        const response = await Axios.patch(process.env.NEXT_PUBLIC_BACKEND_API_URL+`ecommerce/shops/1`, values, config);
+        toast.success("Successfully Updated")
+        return response.data;
+    }catch(e: any){
+        toast.error(e?.response?.data?.message)
+    }
+};
+export const fetchShopPageLayout = async () => {
+   
+   const config = await getConfig();
+    const response = await Axios.get(process.env.NEXT_PUBLIC_BACKEND_API_URL+`ecommerce/shops/1`, config);
+    console.log(response)
+    return response.data;
+};
+
+
+
+// product
+export const fetchAllProductPages = async ({ queryKey }: { queryKey: [string, {page:number, pageSize:number}] }) => {
+   const [, { page,pageSize }] = queryKey;
+   // console.log(page,pageSize)
+   const config = await getConfig();
+    const response = await Axios.get(process.env.NEXT_PUBLIC_BACKEND_API_URL+`ecommerce/productpagelayouts/all?page=${page}&pageSize=${pageSize}`, config);
+   //  console.log(response)
+    return response.data?.data;
+};
+export const fetchSingleProductPage = async ({ queryKey }: { queryKey: [string, {id:number,}] }) => {
+   const [, { id }] = queryKey;
+//    console.log(id )
+   const config = await getConfig();
+    const response = await Axios.get(process.env.NEXT_PUBLIC_BACKEND_API_URL+`ecommerce/productpagelayouts/${id}`, config);
+   //  console.log(response)
+    return response.data?.data;
+};
+
+export const updateProductPageLayout = async (id: number,) => {
+    const config = await getConfig();
+    const values={product_page_layout_id:id}
+    try{
+        const response = await Axios.patch(process.env.NEXT_PUBLIC_BACKEND_API_URL+`ecommerce/product-pages/1`, values, config);
+        toast.success("Successfully Updated")
+        return response.data;
+    }catch(e: any){
+        toast.error(e?.response?.data?.message)
+    }
+};
+export const fetchProductPageLayout = async () => {
+   
+   const config = await getConfig();
+    const response = await Axios.get(process.env.NEXT_PUBLIC_BACKEND_API_URL+`ecommerce/product-pages/1`, config);
+    console.log(response)
+    return response.data;
+};
+
+// 

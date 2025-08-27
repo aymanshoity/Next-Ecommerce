@@ -9,14 +9,18 @@ import MenuSection6 from './_components/menu_section6';
 import MenuSection from './_components/menu_section';
 type HeaderProps = {
   navMenu: {
-   title: string;
+    title: string;
     value: string;
     path: string;
-    menuType:string;
+    menuType: string;
+    icon: string,
+    is_active: boolean,
     children: {
       title: string;
       value: string;
       path: string;
+      icon: string,
+      is_active: boolean,
       children: any[]; // or same structure recursively if you want to be strict
     }[];
   }[],

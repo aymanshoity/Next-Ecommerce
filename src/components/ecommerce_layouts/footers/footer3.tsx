@@ -7,12 +7,7 @@ import FooterBanner from './_components/footer_banner';
 import Socials from './_components/socials';
 import NavItemFlat from './_components/nav_item_flat';
 import CopyRight from './_components/copyright';
-type FooterProps = {
-  footerData: {
-    type: string;
-    [key: string]: any;
-  }[];
-};
+import { FooterProps } from './_components/types';
 const Footer3: React.FC<FooterProps> = ({ footerData }) => {
   // console.log(footerData)
   return (
