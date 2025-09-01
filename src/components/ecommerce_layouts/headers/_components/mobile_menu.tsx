@@ -20,21 +20,9 @@ import {
 } from "@/components/ui/collapsible"
 import CategoryTree from "../../shops/_components/_others/tree-select-category"
 import SideBarCategoryTree from "./category_menu"
+import { MenuProps } from "./types";
 
-type MobileMenuProps = {
-  navMenu: {
-    title: string
-    path: string,
-    quantity: number
-    children: {
-      title: string
-      path: string
-      children: any[]
-    }[]
-  }[]
-}
-
-export default function MobileMenu({ navMenu }: MobileMenuProps) {
+export default function MobileMenu({navMenu, sidebarMenu }: MenuProps) {
   const path = usePathname()
   const [active, setActive] = React.useState('')
   const [activeIndex, setActiveIndex] = React.useState<number | null>(null)
@@ -62,7 +50,7 @@ export default function MobileMenu({ navMenu }: MobileMenuProps) {
           </div>
         </SheetHeader>
         <SheetDescription className="px-5">
-         <CategoryTree data={navMenu}/>
+         <CategoryTree data={sidebarMenu}/>
       </SheetDescription>
 
       </SheetContent>

@@ -26,6 +26,7 @@ export const fetchHeaders = async ({ queryKey }: { queryKey: [string, {page:numb
 
 export const updateHeader = async (values:any) => {
     const config = await getConfig();
+    console.log(values)
     try {
         const response = await Axios.patch(process.env.NEXT_PUBLIC_BACKEND_API_URL + `ecommerce/headers/1`, values, config);
         toast.success("Successfully Header Updated")
@@ -172,4 +173,13 @@ export const fetchProductPageLayout = async () => {
     return response.data;
 };
 
-// 
+// sidebar 
+// footer
+export const fetchSidebarMenusItems = async ({ queryKey }: { queryKey: [string, {id:number}] }) => {
+   const [, { id }] = queryKey;
+    // console.log(id)
+   const config = await getConfig();
+    const response = await Axios.get(process.env.NEXT_PUBLIC_BACKEND_API_URL+`ecommerce/menus/${id}`, config);
+    // console.log(response.data)
+    return response.data;
+};

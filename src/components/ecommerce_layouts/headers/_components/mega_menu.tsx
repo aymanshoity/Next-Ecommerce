@@ -4,14 +4,18 @@ import Link from 'next/link';
 import React from 'react'
 type MegaMenuProps = {
   components: {
-    title: string;
-    value: string;
-    path: string;
-    children: {
-      title: string;
-      value: string;
-      path: string;
-      children: any[]; // or same structure recursively if you want to be strict
+    id: number;
+    name: string;
+    url: string;
+    type: string;
+    is_mega_menu: boolean;
+    children?: {
+      id: number;
+      name: string;
+      url: string;
+      type: string;
+      is_mega_menu: boolean;
+      children?: any[]
     }[];
   }[];
 };
@@ -38,17 +42,23 @@ function MegaMenu({ components }: MegaMenuProps) {
   
 const updateComponent=(values:any)=>{
  console.log(values)
- if(values.title.includes('header')){
-  return updateHeader({header_layout_id: Number(values?.value)})
+ if(values.name.includes('Header')){
+  const headerId=values.name.split(' ')[1]
+  console.log(headerId)
+  return updateHeader({header_layout_id: Number(headerId)})
  }
- if(values.title.includes('footer')){
-  return updateFooter({footer_layout_id: Number(values?.value)})
+ if(values.name.includes('Footer')){
+  const footerId=values.name.split(' ')[1]
+  console.log(footerId)
+  return updateFooter({footer_layout_id: Number(footerId)})
  }
- if(values.title.includes('product')){
-  return updateProductPageLayout( Number(values?.value))
+ if(values.name.includes('Product')){
+  const productId=values.name.split(' ')[2]
+  return updateProductPageLayout( Number(productId))
  }
- if(values.title.includes('shop')){
-  return updateShopPageLayout( Number(values?.value))
+ if(values.name.includes('Shop')){
+  const shopId=values.name.split(' ')[1]
+  return updateShopPageLayout( Number(shopId))
  }
 
 }
@@ -56,19 +66,19 @@ const updateComponent=(values:any)=>{
   return (
     <div className="z-[100] text-black absolute -left-[5.5%] -right-[5.5%] top-full before:opacity-0 after:opacity-100 transition-opacity  duration-2500 ease-linear hidden  border bg-white p-5 shadow-md group-hover:block">
       <div className='w-full grid grid-cols-4 gap-10'>
-        {components.map((component) => (
-          <div key={component.title} className="flex flex-row gap-5 items-start justify-center">
+        {components?.map((component) => (
+          <div key={component?.name} className="flex flex-row gap-5 items-start justify-center">
             <div className="size-5 bg-red-500"></div>
             <div className="">
-              <p className='text-lg underline'>{component.title}</p>
+              <p className='text-lg underline'>{component?.name}</p>
               <ul> {
-                component.children.map((child, index) => (
+                component?.children?.map((child, index) => (
 
                   <li onClick={()=>updateComponent(child)} className='mb-2' key={index}>
                     <Link
-                      href={child.path}
+                      href={child?.url}
                       className="text-sm text-gray-600 hover:text-gray-800">
-                      {child?.title[0].toUpperCase()+child.title.slice(1)}
+                      {child?.name[0].toUpperCase()+child?.name.slice(1)}
                     </Link>
                   </li>
 

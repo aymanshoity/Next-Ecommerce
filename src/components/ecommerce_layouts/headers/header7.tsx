@@ -6,35 +6,9 @@ import { Button } from "@/components/ui/button";
 import MobileMenu from './_components/mobile_menu';
 import MenuSection3 from './_components/menu_section3';
 import AuthBar from './_components/auth_bar';
-type HeaderProps = {
-  navMenu: {
-    title: string;
-    value: string;
-    path: string;
-    menuType: string;
-    icon: string,
-    is_active: boolean,
-    children: {
-      title: string;
-      value: string;
-      path: string;
-      icon: string,
-      is_active: boolean,
-      children: any[]; // or same structure recursively if you want to be strict
-    }[];
-  }[],
-  sidebarMenu: {
-    title: string
-    path: string,
-    quantity: number
-    children: {
-      title: string
-      path: string
-      children: any[]
-    }[]
-  }[];
-};
-export default function Header7({ navMenu, sidebarMenu }: HeaderProps) {
+import { MenuProps } from "./_components/types";
+
+export default function Header7({ navMenu ,sidebarMenu}: MenuProps) {
 
   return (
     <nav className='bg-white  shadow-md'>
@@ -44,7 +18,7 @@ export default function Header7({ navMenu, sidebarMenu }: HeaderProps) {
         <div className="flex  items-center gap-4 ">
           {/* Mobile Dropdown Menu */}
           <div className="lg:hidden  h-auto min-h-[40px] flex items-center">
-            <MobileMenu navMenu={sidebarMenu} />
+            <MobileMenu navMenu={navMenu} sidebarMenu={sidebarMenu}/>
           </div>
 
           {/* Logo */}
@@ -65,7 +39,7 @@ export default function Header7({ navMenu, sidebarMenu }: HeaderProps) {
         <AuthBar />
       </div>
       {/* <SubHeader2 /> */}
-      <MenuSection3 navMenu={navMenu} />
+      <MenuSection3 navMenu={navMenu} sidebarMenu={sidebarMenu} />
     </nav>
   );
 }

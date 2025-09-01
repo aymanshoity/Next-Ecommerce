@@ -3,37 +3,9 @@ import Link from "next/link";
 import MenuSection from "./_components/menu_section";
 import MobileMenu from "./_components/mobile_menu";
 import AuthBar from "./_components/auth_bar";
+import { MenuProps } from "./_components/types";
 
-
-type HeaderProps = {
-  navMenu: {
-    title: string;
-    value: string;
-    path: string;
-    menuType: string;
-    icon: string,
-    is_active: boolean,
-    children: {
-      title: string;
-      value: string;
-      path: string;
-      icon: string,
-      is_active: boolean,
-      children: any[]; // or same structure recursively if you want to be strict
-    }[];
-  }[],
-  sidebarMenu: {
-    title: string
-    path: string,
-    quantity: number
-    children: {
-      title: string
-      path: string
-      children: any[]
-    }[]
-  }[];
-};
-export default function Header1({ navMenu, sidebarMenu }: HeaderProps) {
+export default function Header1({ navMenu ,sidebarMenu}: MenuProps) {
 
   return (
     <nav className="bg-white w-full ">
@@ -44,7 +16,7 @@ export default function Header1({ navMenu, sidebarMenu }: HeaderProps) {
           {/* Mobile Dropdown Menu */}
           <div className="lg:hidden  h-auto min-h-[40px] flex items-center">
 
-            <MobileMenu navMenu={sidebarMenu} />
+            <MobileMenu navMenu={navMenu} sidebarMenu={sidebarMenu} />
           </div>
 
           {/* Logo */}

@@ -7,36 +7,9 @@ import MenuSection from "./_components/menu_section";
 import AuthBar from "./_components/auth_bar";
 import { Button } from "@/components/ui/button";
 import { Search } from "lucide-react";
+import { MenuProps } from "./_components/types";
 
-type HeaderProps ={
-  navMenu: {
-    title: string;
-    value: string;
-    path: string;
-    menuType: string;
-    icon: string,
-    is_active: boolean,
-    children: {
-      title: string;
-      value: string;
-      path: string;
-      icon: string,
-      is_active: boolean,
-      children: any[]; // or same structure recursively if you want to be strict
-    }[];
-  }[],
-  sidebarMenu: {
-    title: string
-    path: string,
-    quantity: number
-    children: {
-      title: string
-      path: string
-      children: any[]
-    }[]
-  }[];
-};
-export default function Header8({navMenu,sidebarMenu}: HeaderProps) {
+export default function Header8({ navMenu,sidebarMenu }: MenuProps) {
 
   return (
     <nav className="bg-white   shadow-md ">
@@ -52,7 +25,7 @@ export default function Header8({navMenu,sidebarMenu}: HeaderProps) {
         <div className="flex flex-1 items-center gap-4 ">
           {/* Mobile Dropdown Menu */}
           <div className="lg:hidden flex items-start gap-4">
-            <MobileMenu navMenu={sidebarMenu}/>
+            <MobileMenu navMenu={navMenu} sidebarMenu={sidebarMenu}/>
           </div>
           <Link href="/" className="lg:hidden lg:text-2xl md:text-xl font-semibold">
             LOGO

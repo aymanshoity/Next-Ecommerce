@@ -7,42 +7,16 @@ import Link from "next/link";
 import MobileMenu from "./_components/mobile_menu";
 import MenuSection2 from "./_components/menu_section2";
 import AuthBar from "./_components/auth_bar";
-type HeaderProps ={
-  navMenu: {
-    title: string;
-    value: string;
-    path: string;
-    menuType: string;
-    icon: string,
-    is_active: boolean,
-    children: {
-      title: string;
-      value: string;
-      path: string;
-      icon: string,
-      is_active: boolean,
-      children: any[]; // or same structure recursively if you want to be strict
-    }[];
-  }[],
-  sidebarMenu: {
-    title: string
-    path: string,
-    quantity: number
-    children: {
-      title: string
-      path: string
-      children: any[]
-    }[]
-  }[];
-};
-export default function Header4({navMenu,sidebarMenu}: HeaderProps) {
+import { MenuProps } from "./_components/types";
+
+export default function Header4({ navMenu ,sidebarMenu}: MenuProps) {
   // console.log(navMenu)
   return (
     <nav className=" bg-white   shadow-md">
     <div className=" container-ecommerce relative flex flex-row  items-center justify-between  h-20 ">
       {/* Left Side - Mobile Menu & Logo */}
       <div className="hidden  lg:flex  z-10  h-full ">
-        <MenuSection2 navMenu={navMenu}/>
+        <MenuSection2 navMenu={navMenu} sidebarMenu={sidebarMenu}/>
       </div>
 
       {/* Center - Desktop Menu */}
@@ -50,7 +24,7 @@ export default function Header4({navMenu,sidebarMenu}: HeaderProps) {
       <div className="flex    items-center lg:justify-center justify-start  gap-4  ">
         {/* Mobile Dropdown Menu */}
         <div className="lg:hidden">
-          <MobileMenu navMenu={sidebarMenu}/>
+          {/* <MobileMenu navMenu={sidebarMenu}/> */}
         </div>
 
         {/* Logo */}

@@ -5,14 +5,18 @@ import { ChevronRight } from "lucide-react";
 
 type DropdownProps = {
  components: {
-    title: string;
-    value: string;
-    path: string;
-    children: {
-      title: string;
-      value: string;
-      path: string;
-      children: any[]; // or same structure recursively if you want to be strict
+    id: number;
+    name: string;
+    url: string;
+    type: string;
+    is_mega_menu?: boolean;
+    children?: {
+      id: number;
+      name: string;
+      url: string;
+      type: string;
+      is_mega_menu?: boolean;
+      children?: any[]
     }[];
   }[];
 };
@@ -22,9 +26,9 @@ function SimpleDropdown({components}: DropdownProps) {
     <div className="text-black absolute w-fit top-full before:opacity-0 after:opacity-100 transition-opacity  duration-2500 ease-linear hidden  border rounded-md bg-white p-5 shadow-md group-hover:block">
       <div className=' overflow-y-hidden '>
         {components.map((component) => (
-          <div key={component.title} className="">
+          <div key={component?.id} className="">
 
-            <Link href='#'><p className="hover:underline cursor-pointer">{component.title}</p></Link>
+            <Link href='#'><p className="hover:underline cursor-pointer">{component?.name}</p></Link>
             {/* <ChevronRight className="text-stone-400 text-xs cursor-pointer"/> */}
 
           </div>

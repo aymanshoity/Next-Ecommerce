@@ -1,17 +1,16 @@
 export type FooterProps = {
-  footerData:  {
-   name: string;
-    value: string;
-    path: string;
-    icon: string;
-    is_active: boolean;
-    menuType:string;
+  footerData: {
+    id: number;
+    name: string;
+    url: string;
+    type: string;
+    is_mega_menu?: boolean;
     children: {
-      title: string;
-      value: string;
-      icon: string;
-      is_active: boolean
-      path: string;
+      id: number;
+      name: string;
+      url: string;
+      type: string;
+      is_mega_menu?: boolean;
       children: any[]; // or same structure recursively if you want to be strict
     }[];
   }[],

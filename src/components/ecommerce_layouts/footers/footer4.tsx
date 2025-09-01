@@ -8,7 +8,7 @@ import { FooterProps } from './_components/types';
 const Footer4: React.FC<FooterProps> = ({footerData}) => {
   return (
     <footer className=" pt-8 bg-[#eeeeee] ">
-      <hr />
+   
       <NavItemsSubscription footerData={footerData}/>
       <hr />
       {/* Copyright */}

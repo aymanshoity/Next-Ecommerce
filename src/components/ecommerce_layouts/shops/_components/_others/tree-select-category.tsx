@@ -127,7 +127,7 @@ const CategoryTree = ({data, searchedCategory}: any) => {
           <Link className="flex items-center gap-2 flex-1" href={`/category/${node.slug}`} passHref>
             <div className="flex items-center gap-2 flex-1">
               <span className={`text-sm ${level === 0 ? 'text-gray-900 font-medium' : 'text-gray-700'}`}>
-                {node.title}
+                {node?.name}
               </span>
             </div>
           </Link>

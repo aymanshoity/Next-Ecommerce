@@ -6,23 +6,9 @@ import AuthBar from "./auth_bar";
 import { Button } from "@/components/ui/button";
 import { Search } from "lucide-react";
 import Dropdown from "../../landing_page_layout/electronics/banner/Dropdown/dropdown";
+import { MenuProps } from "./types";
 
-type MenuProps = {
-  navMenu: {
-    title: string;
-    value: string;
-    path: string;
-    menuType: string;
-    children: {
-      title: string;
-      value: string;
-      path: string;
-      children: any[]; // or same structure recursively if you want to be strict
-    }[];
-  }[];
-};
-
-function MenuSection6({ navMenu }: MenuProps) {
+function MenuSection6({ navMenu,sidebarMenu }: MenuProps) {
   console.log
   return (
 
