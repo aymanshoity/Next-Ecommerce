@@ -58,9 +58,11 @@ const updateComponent=(values:any)=>{
   const productId=values.name.split(' ')[2]
   return updateProductPageLayout( Number(productId))
  }
- if(values.name.includes('Shop')){
-  const shopId=values.name.split(' ')[1]
-  return updateShopPageLayout( Number(shopId))
+ if(values?.name?.includes('Shop')){
+ 
+  const shopId=Number(values.name.split(' ')[1])
+  console.log(shopId)
+  return updateShopPageLayout( Number(shopId)+1)
  }
 
 }
