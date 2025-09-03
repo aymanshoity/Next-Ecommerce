@@ -2,46 +2,7 @@
 "use client"
 import Image from 'next/image'
 import React, { useState } from 'react'
-
-
-interface ImageData {
-  id: number;
-  product_id: number;
-  attribute_variation_id: number;
-  image: string;
-  key: string;
-  is_cover: boolean;
-}
-
-type ProductImage = {
-  id: number;
-  product_id: number;
-  attribute_variation_id: number;
-  image: string;
-  key: string;
-  is_cover: boolean;
-};
-
-type Variation = {
-  id: number;
-  title: string;
-  price: number;
-  sku: string;
-};
-
-type ProductProps = {
-  item: {
-    id: number;
-    title: string;
-    selling_price: number;
-    images: ProductImage[];
-    variations: Variation[];
-    vat?: number;
-    discount?: number;
-    has_variation?: boolean;
-  }
-}
-
+import { ProductProps, Variation, ProductImage,ImageData } from "../type";
 function CardImage4({ item }: ProductProps) {
    const [hover, setHover] = useState<number | null>(null)
    console.log(item?.images[0]?.image)

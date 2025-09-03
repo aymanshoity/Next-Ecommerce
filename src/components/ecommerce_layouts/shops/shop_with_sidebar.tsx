@@ -4,8 +4,6 @@ import FilterDrawer from './_components/_others/filter-drawer';
 import FilterSideBar2 from './_components/_others/filter-sidebar2';
 import clsx from "clsx";
 import { Button } from '@/components/ui/button';
-import SliderCard from './_components/slider-card';
-import BasicCard from './_components/basic-card';
 import FilterDropdown from './_components/_others/filter-dropdown';
 import { get_all_products, get_all_filters, get_all_categories } from '@/actions/productActions';
 import { useQuery } from '@tanstack/react-query';
@@ -13,6 +11,7 @@ import CustomPagination from '@/components/custom-pagination';
 import { useSearchParams } from 'next/navigation';
 import { Columns2, Columns3, Columns4 } from 'lucide-react';
 import Breadcrumbs from '@/components/breadcrumbs/breadcrumbs';
+import CardComponent from './_components/CardComponent';
 
 
 function Shop2(category: any) {
@@ -88,7 +87,7 @@ function Shop2(category: any) {
                   {
                      !isLoading && products?.data?.map((item: any) => {
                         // return <BasicCard key={item.id} item={item} />
-                        return <SliderCard key={item?.id} item={item} />
+                        return <CardComponent key={item?.id} item={item} />
                      })
                   }
                </div>

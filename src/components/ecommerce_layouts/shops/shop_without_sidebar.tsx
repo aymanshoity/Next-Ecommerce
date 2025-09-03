@@ -1,6 +1,5 @@
 "use client"
 import React, { useEffect, useRef, useState } from 'react'
-import SliderCard from './_components/slider-card';
 import { get_all_filters, get_all_products, getAllProducts } from '@/actions/productActions';
 import { useQuery } from '@tanstack/react-query';
 import CustomPagination from '@/components/custom-pagination';
@@ -12,6 +11,7 @@ import FilterDrawer from './_components/_others/filter-drawer';
 import FilterDropdown from './_components/_others/filter-dropdown';
 import BasicCard from './_components/basic-card';
 import Breadcrumbs from '@/components/breadcrumbs/breadcrumbs';
+import CardComponent from './_components/CardComponent';
 function Shop1(category: any) {
    category = category.category
    const [gridNum, setGridNum] = useState(4)
@@ -77,8 +77,7 @@ function Shop1(category: any) {
                `${gridClasses[gridNum]}`)}>
                {
                   !isLoading && products?.data?.map((item: any) => {
-                     // return <BasicCard key={item.id} item={item} />
-                     return <BasicCard key={item?.id} item={item} />
+                     return <CardComponent key={item?.id} item={item} />
                   })
                }
             </div>

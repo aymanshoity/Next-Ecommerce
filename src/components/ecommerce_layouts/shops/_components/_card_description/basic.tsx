@@ -8,31 +8,7 @@ import Link from 'next/link'
 import React from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { toast } from "sonner"
-type ProductImage = {
-  id: number;
-  image: string;
-};
-
-type Variation = {
-  id: number;
-  title: string;
-  price: number;
-  sku: string;
-};
-
-type ProductProps = {
-  item: {
-    id: number;
-    title: string;
-    selling_price: number;
-    images: ProductImage[];
-    variations: Variation[];
-    vat?: number;
-    discount?: number;
-    has_variation?: boolean;
-    is_vat_included:boolean;
-  }
-}
+import { ProductProps, Variation, ProductImage,ImageData } from "../type";
 type CartItem = {
   id: number;
   name: string;

@@ -9,7 +9,7 @@ function MenuSection2({ navMenu }: MenuProps) {
   // console.log(navMenu)
   return (
 
-    <ul className="hidden lg:flex flex-row justify-start gap-5 border z-10 w-full  h-full  text-sm font-medium ">
+    <ul className="hidden lg:flex flex-row justify-start gap-5  z-10 w-full  h-full  text-sm font-medium ">
      {navMenu?.map((menu, idx) => (
         <li key={idx} className=" group flex flex-col items-center justify-center ">
          {menu.type === "link" && (

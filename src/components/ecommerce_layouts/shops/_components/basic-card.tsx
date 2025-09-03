@@ -51,7 +51,8 @@ function BasicCard({ item }: ProductProps): JSX.Element {
   return (
     <div key={item.id} className='relative product_card hover:shadow-2xl'
     >
-      <Link href={`/product/${item.id}`}><CardImage5 item={{ ...item, id: item.id }} /></Link>
+      <Link href={`/product/${item.id}`}>
+        <CardImage4 item={{ ...item, id: item.id }} /></Link>
       <Link href={`/product/${item.id}`}>
         <Basic item={{ ...item, id: item.id }} />
       </Link>

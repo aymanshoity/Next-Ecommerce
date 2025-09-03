@@ -29,15 +29,21 @@ import CardImage2 from "@/components/ecommerce_layouts/shops/_components/_card_i
 import CardImage3 from "@/components/ecommerce_layouts/shops/_components/_card_images/card_image3_zoom";
 import CardImage4 from "@/components/ecommerce_layouts/shops/_components/_card_images/card_image4_hover_flip";
 import CardImage5 from "@/components/ecommerce_layouts/shops/_components/_card_images/card_image5_hover_scale";
+import CardBodyAnimatedSlider  from "@/components/ecommerce_layouts/shops/_components/_card_description/animated(slider)"
+import CardBodyAnimated  from "@/components/ecommerce_layouts/shops/_components/_card_description/animated"
+import CardBodyBasic  from "@/components/ecommerce_layouts/shops/_components/_card_description/basic"
 import FilterDropdown from "@/components/ecommerce_layouts/shops/_components/_others/filter-dropdown";
 import FilterRightDrawer from "@/components/ecommerce_layouts/shops/_components/_others/filter-right-drawer";
 import FilterSideBar2 from "@/components/ecommerce_layouts/shops/_components/_others/filter-sidebar2";
 import BasicCard from "@/components/ecommerce_layouts/shops/_components/basic-card";
-import SliderCard from "@/components/ecommerce_layouts/shops/_components/slider-card";
+// import SliderCard from "@/components/ecommerce_layouts/shops/_components/slider-card";
 import Shop2 from "@/components/ecommerce_layouts/shops/shop_with_sidebar";
 import Shop1 from "@/components/ecommerce_layouts/shops/shop_without_sidebar";
 import ProductTab1 from "@/components/ecommerce_layouts/product/components/product-description/others/productTab2";
 import ProductTab2 from "@/components/ecommerce_layouts/product/components/product-description/others/productTabs";
+import ClothingLayout from "@/components/ecommerce_layouts/landing_page_layout/clothing/clothing_layout/ClothingLayout";
+import ElectronicsLayout from "@/components/ecommerce_layouts/landing_page_layout/electronics/electronics_layout/ElectronicsLayout";
+
 import type { FC } from "react"
 
 export const Headers={
@@ -54,6 +60,10 @@ export const Headers={
 export const SubHeaders={
     subheader1:SubHeader1,
     subheader2:SubHeader2
+}
+export const Layouts={
+    clothing_layout:ClothingLayout,
+    electronic_layout:ElectronicsLayout,
 }
 
 export const Footers={
@@ -95,9 +105,17 @@ export const Cart={
    cart_page:CartPage,
 }
 
-export const Cards={
-   slider_card: SliderCard,
-   basic_card: BasicCard,
+export const CardImageType={
+   card_slider:CardImage1,
+   card_basic:CardImage2,
+   card_zoom:CardImage3,
+   card_flip:CardImage4,
+   card_scale:CardImage5,
+}
+export const CardBodyType={
+   animated_slider:CardBodyAnimatedSlider,
+   animated:CardBodyAnimatedSlider,
+   basic:CardBodyAnimatedSlider,
    
 }
 export const CardType={
@@ -108,21 +126,17 @@ export const CardType={
    hoverScaleCard:CardImage5,
    
 }
-export const CardDescription={
-   animated:Animated,
-   basic:Basic
-   
-}
+
 
 
 
 export type HeaderKey = keyof typeof Headers; 
 export type FooterKey = keyof typeof Footers; 
+export type LayoutKey = keyof typeof Layouts; 
 export type ShopKey = keyof typeof Shops; 
 export type ProductTabsKey = keyof typeof ProductTabs; 
 export type ProductPagesKey = keyof typeof ProductPages; 
 export type CartKey = keyof typeof Cart; 
-export type CardsKey = keyof typeof Cards; 
+export type CardsImageTypeKey = keyof typeof CardImageType; 
+export type CardsBodyTypeKey = keyof typeof CardBodyType; 
 export type ShopPageFilterKey = keyof typeof ShopPageFilters; 
-export type CardDescriptionKey = keyof typeof CardDescription; 
-export type CardTypeKey = keyof typeof CardType; 

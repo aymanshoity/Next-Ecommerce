@@ -43,8 +43,10 @@ function MegaMenu({ components }: MegaMenuProps) {
 const updateComponent=(values:any)=>{
  console.log(values)
  if(values.name.includes('Header')){
-  const headerId=values.name.split(' ')[1]
+  let headerId=values.name.split(' ')[1]
   console.log(headerId)
+  if (headerId == "1") headerId = "11"; ;
+ console.log(headerId)
   return updateHeader({header_layout_id: Number(headerId)})
  }
  if(values.name.includes('Footer')){

@@ -8,31 +8,7 @@ import React from 'react'
 import { useDispatch, useSelector } from 'react-redux';
 import { addToWishBucket } from '@/redux/features/wishList/wishListSlice';
 import { RootState } from '@/redux/store';
-type ProductImage = {
-  id: number;
-  image: string;
-};
-
-type Variation = {
-  id: number;
-  title: string;
-  price: number;
-  sku: string;
-};
-
-type ProductProps = {
-  item: {
-    id: number;
-    title: string;
-    selling_price: number;
-    images: ProductImage[];
-    variations: Variation[];
-    vat?: number;
-    discount?: number;
-    has_variation?: boolean;
-    is_vat_included:boolean,
-  }
-}
+import { ProductProps, Variation, ProductImage,ImageData } from "../type";
 type CartItem = {
   id: number;
   name: string;
@@ -75,7 +51,7 @@ function Animated({ item }: ProductProps) {
   const wishListItemSend = {
     id: item?.id,
     name: item?.title,
-    price: item?.selling_price,
+    price: item?.selling_price, 
     quantity: 1,
     vat: item?.vat ?? 0,
     discount: item?.discount ?? 0,
