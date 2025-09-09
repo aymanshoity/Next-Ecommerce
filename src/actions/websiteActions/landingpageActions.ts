@@ -28,7 +28,7 @@ export const updateHeader = async (values:any) => {
     const config = await getConfig();
     console.log(values)
     try {
-        const response = await Axios.patch(process.env.NEXT_PUBLIC_BACKEND_API_URL + `ecommerce/headers/1`, values, config);
+        const response = await Axios.patch(process.env.NEXT_PUBLIC_BACKEND_API_URL + `ecommerce/headers/4`, values, config);
         toast.success("Successfully Header Updated")
         return response.data;
     } catch (e: any) {
@@ -38,14 +38,13 @@ export const updateHeader = async (values:any) => {
 export const getHeaderData = async () => {
     const config = await getConfig();
     try {
-        const response = await Axios.get(process.env.NEXT_PUBLIC_BACKEND_API_URL + `ecommerce/headers/1`,  config);
-      //   console.log
-        return response.data;
+        const response = await Axios.get(process.env.NEXT_PUBLIC_BACKEND_API_URL + `ecommerce/headers/all?page=1&pageSize=3`,  config);
+        console.log(response)
+        return response?.data?.data[0];
     } catch (e: any) {
         toast.error(e?.response?.data?.message)
     }
 };
-
 
 export const fetchHeaderMenusItems = async ({ queryKey }: { queryKey: [string, {id:number}] }) => {
    const [, { id }] = queryKey;

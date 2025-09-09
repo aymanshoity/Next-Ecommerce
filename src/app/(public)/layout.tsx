@@ -13,6 +13,7 @@ import { usePathname } from 'next/navigation'
 import { PersistGate } from "redux-persist/integration/react";
 import { fetchAllProductPages, fetchAllShops, fetchFooterMenusItems, fetchFooters, fetchHeaderMenusItems, fetchHeaders, fetchSidebarMenusItems, getFooterData, getHeaderData } from '@/actions/websiteActions/landingpageActions'
 import { useQuery } from '@tanstack/react-query'
+import Header1 from '@/components/ecommerce_layouts/headers/header'
 
 
 const bottomNavMenu = [
@@ -141,8 +142,8 @@ function PublicLayout({ children }: { children: ReactNode }) {
     queryFn: fetchSidebarMenusItems
   });
 
-  console.log(footer_info)
-  console.log(all_sidebar_menus)
+  console.log(header_info)
+  // console.log(all_sidebar_menus)
 // menu_items
 
   //  }
@@ -274,7 +275,8 @@ function PublicLayout({ children }: { children: ReactNode }) {
       children: [],
     },
   ];
-  const header_layout=String(header_info?.layout?.name).replace(" ","")
+  const header_layout=String(header_info?.layout?.name).toLocaleLowerCase().replace(" ","")
+  console.log(header_info?.layout?.name)
   const footer_layout=String(footer_info?.layout?.name)
   const HeaderComponent =  header_layout && Headers[header_layout as HeaderKey]
     ? Headers[header_layout as HeaderKey]
@@ -291,10 +293,11 @@ function PublicLayout({ children }: { children: ReactNode }) {
             <div className='w-full'>
               {!noNavbar && (
                 <HeaderComponent
-                  navMenu={all_header_menus?.menu_items}
+                  navMenu={header_info?.primary_menu?.menu_items}
                   sidebarMenu={all_sidebar_menus?.menu_items}
                 />
               )}
+              
               <div className=' min-h-screen container-ecommerce'>
                 <CartSync />
                 {children}

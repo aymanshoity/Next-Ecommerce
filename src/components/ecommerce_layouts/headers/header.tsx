@@ -6,7 +6,7 @@ import AuthBar from "./_components/auth_bar";
 import { MenuProps } from "./_components/types";
 
 export default function Header1({ navMenu ,sidebarMenu}: MenuProps) {
-
+console.log(navMenu)
   return (
     <nav className="bg-white w-full border">
       <div className=" container-ecommerce  relative flex flex-row  items-center justify-between  h-20  " aria-label="Global">
