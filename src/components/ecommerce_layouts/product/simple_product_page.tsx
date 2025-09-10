@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { get_single_products, get_all_attributes } from "@/actions/productActions";
 import { useQuery } from "@tanstack/react-query";
 
-export const SimpleProductPage = () => {
+export const SimpleProductPage = ({productLayout}) => {
    const idParam = useParams()
    const id = idParam['id'];
    const { data: singleProduct, isLoading  } = useQuery({ 
@@ -16,7 +16,7 @@ export const SimpleProductPage = () => {
       //  enabled: !isNaN(id),
    });
 
-
+console.log(productLayout)
   
 
    const { data: allAttributes, isLoading: isLoadingAttributes } = useQuery({

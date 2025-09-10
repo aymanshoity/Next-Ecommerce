@@ -4,7 +4,6 @@ import MenuSection from "./_components/menu_section";
 import MobileMenu from "./_components/mobile_menu";
 import AuthBar from "./_components/auth_bar";
 import { MenuProps } from "./_components/types";
-
 export default function Header1({ navMenu ,sidebarMenu}: MenuProps) {
 console.log(navMenu)
   return (

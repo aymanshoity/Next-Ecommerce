@@ -7,8 +7,12 @@ import FooterBanner from './_components/footer_banner';
 import Socials from './_components/socials';
 import NavItemFlat from './_components/nav_item_flat';
 import CopyRight from './_components/copyright';
-import { FooterProps } from './_components/types';
-const Footer3: React.FC<FooterProps> = ({ footerData }) => {
+import { FooterProps } from "./_components/types";
+
+interface FooterDataProps {
+  footerData: FooterProps; // single footer item
+}
+const Footer3: React.FC<FooterDataProps> = ({ footerData }) => {
   // console.log(footerData)
   return (
     <footer className=" pt-8 bg-[#eeeeee]  ">
@@ -21,7 +25,7 @@ const Footer3: React.FC<FooterProps> = ({ footerData }) => {
       <div className=" text-gray-600 container-ecommerce  flex xl:flex-row flex-col-reverse items-center justify-center lg:justify-between text-sm py-8  gap-5 ">
         <CopyRight footerData={footerData} />
         <NavItemFlat footerData={footerData} />
-        <Socials footerData={footerData} />
+         <Socials footerData={footerData} />
 
       </div>
     </footer>

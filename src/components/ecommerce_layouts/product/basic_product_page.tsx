@@ -3,11 +3,10 @@
 import RelatedProduct from "./components/relatedProducts";
 import ProductDetail4 from "./components/product-details/product_detail4";
 import { useParams, usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
 import { get_all_attributes, get_single_products, getSingleProduct } from "@/actions/productActions";
 import { useQuery } from "@tanstack/react-query";
 
-export const BasicProductPage = () => {
+export const BasicProductPage = ({productLayout}) => {
     const idParam = useParams()
          const id = idParam['id'];
          const { data: singleProduct, isLoading  } = useQuery({ 
@@ -16,7 +15,7 @@ export const BasicProductPage = () => {
             //  enabled: !isNaN(id),
          });
       
-      
+      console.log(productLayout)
         
       
          const { data: allAttributes, isLoading: isLoadingAttributes } = useQuery({

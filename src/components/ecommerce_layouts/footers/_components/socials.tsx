@@ -7,7 +7,10 @@ const iconMap: Record<string, React.ReactNode> = {
   Youtube: <Youtube />,
   Instagram: <Instagram />,
 };
-const Socials: React.FC<FooterProps> = ({ footerData }) => {
+interface FooterDataProps {
+  footerData: FooterProps; // single footer item
+}
+const Socials: React.FC<FooterDataProps> = ({ footerData }) => {
   
   // console.log(footerData)
   return (
@@ -17,10 +20,10 @@ const Socials: React.FC<FooterProps> = ({ footerData }) => {
         
             <span className="flex flex-row lg:gap-4 md:gap-5  items-center gap-5">
             
-                <a key={1} href=""><Facebook /></a>
-                <a key={2} href=""><Linkedin /></a>
-                <a key={3} href=""><Youtube /></a>
-                <a key={4} href=""><Instagram /></a>
+                <a key={1} href={footerData?.facebook}><Facebook /></a>
+                <a key={2} href={footerData?.linkedin}><Linkedin /></a>
+                <a key={3} href={footerData?.twitter}><Youtube /></a>
+                <a key={4} href={footerData?.instagram}><Instagram /></a>
             
             </span>
 

@@ -8,7 +8,7 @@ import { get_all_attributes, get_single_products, getSingleProduct } from "@/act
 import { useQuery } from "@tanstack/react-query";
 import ProductDetail2 from "./components/product-details/product_detail2";
 
-export const TilesProductPage = () => {
+export const TilesProductPage = ({productLayout}) => {
    const idParam = useParams()
    const id = idParam['id'];
    const { data: singleProduct, isLoading } = useQuery({
@@ -21,7 +21,7 @@ export const TilesProductPage = () => {
       queryFn: get_all_attributes,
    });
 
-   // console.log(allAttributes)
+   console.log(productLayout)
    if (isLoadingAttributes || isLoading) return null
 
 

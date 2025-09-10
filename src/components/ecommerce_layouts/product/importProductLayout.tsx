@@ -15,7 +15,7 @@ function ImportProductLayout({ id }: ProductComponentProps) {
 
   if (isLoading) return <p>Loading product...</p>;
   if (error) return <p>Error loading product</p>;
-const productLayout=String(product_layout?.layout?.name).replaceAll(" ","")
+const productLayout=String(product_layout?.layout?.name).toLocaleLowerCase().replaceAll(" ","")
 
   const ProductComponent =  productLayout && ProductPages[productLayout as ProductPagesKey]
     ? ProductPages[productLayout as ProductPagesKey]
@@ -23,7 +23,7 @@ const productLayout=String(product_layout?.layout?.name).replaceAll(" ","")
   console.log("Fetched layout:", productLayout);
 
   return <div>
-      <ProductComponent  />
+      <ProductComponent  productLayout={product_layout}/>
     </div>;
 }
 

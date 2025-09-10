@@ -4,7 +4,11 @@ import FooterBanner from "./_components/footer_banner";
 import Footer1 from "./footer1";
 import Subscription from "./_components/subscription";
 import { FooterProps } from "./_components/types";
-const Footer2: React.FC<FooterProps> = ({footerData}) => {
+
+interface FooterDataProps {
+  footerData: FooterProps; // single footer item
+}
+const Footer2: React.FC<FooterDataProps> = ({footerData}) => {
   return (
     <footer className="pt-8  bg-[#eeeeee] ">
        <FooterBanner/>

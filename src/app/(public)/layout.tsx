@@ -142,7 +142,7 @@ function PublicLayout({ children }: { children: ReactNode }) {
     queryFn: fetchSidebarMenusItems
   });
 
-  console.log(header_info)
+  console.log(footer_info)
   // console.log(all_sidebar_menus)
 // menu_items
 
@@ -276,8 +276,8 @@ function PublicLayout({ children }: { children: ReactNode }) {
     },
   ];
   const header_layout=String(header_info?.layout?.name).toLocaleLowerCase().replace(" ","")
-  console.log(header_info?.layout?.name)
-  const footer_layout=String(footer_info?.layout?.name)
+  const footer_layout=String(footer_info?.layout?.name).toLocaleLowerCase().replace(" ","")
+  console.log(footer_info?.layout?.name)
   const HeaderComponent =  header_layout && Headers[header_layout as HeaderKey]
     ? Headers[header_layout as HeaderKey]
     : () => <div>⚠ Missing Header ({header_layout})</div>;
@@ -303,7 +303,7 @@ function PublicLayout({ children }: { children: ReactNode }) {
                 {children}
                 <Toaster />
               </div>
-              {!noNavbar && <FooterComponent footerData={all_footer_menus?.menu_items} />}
+              {!noNavbar && <FooterComponent footerData={footer_info} />}
               <BottomBar navMenu={bottomNavMenu} />
             </div>
           </PersistGate>

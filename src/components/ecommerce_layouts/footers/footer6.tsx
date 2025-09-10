@@ -7,8 +7,12 @@ import FooterBanner from './_components/footer_banner';
 import NavItemFlat from './_components/nav_item_flat';
 import CopyRight from './_components/copyright';
 import Socials from './_components/socials';
-import { FooterProps } from './_components/types';
-const Footer6: React.FC<FooterProps> = ({footerData}) => {
+import { FooterProps } from "./_components/types";
+
+interface FooterDataProps {
+  footerData: FooterProps; // single footer item
+}
+const Footer6: React.FC<FooterDataProps> = ({footerData}) => {
   return (
     <footer className=" border  bg-[#eeeeee] ">
      

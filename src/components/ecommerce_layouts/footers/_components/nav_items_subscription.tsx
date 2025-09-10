@@ -3,8 +3,10 @@ import Subscription2 from './subscription2';
 import Socials from './socials';
 import { FooterProps } from './types';
 
-
-function NavItemsSubscription({ footerData }: FooterProps) {
+interface FooterDataProps {
+  footerData: FooterProps; // single footer item
+}
+const NavItemsSubscription:React.FC<FooterDataProps> = ({ footerData }) =>{
   return (
     <div className='container-ecommerce grid grid-cols-1  gap-8 lg:grid-cols-2 xl:grid-cols-3 px-10 items-start my-14'>
       <Subscription2/>
@@ -12,7 +14,7 @@ function NavItemsSubscription({ footerData }: FooterProps) {
       <div className="w-full lg:text-md text-sm mx-auto ">
         
               <ul className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-3  mx-auto">
-                {footerData?.map((route: any, idx: number) => (
+                {footerData?.footer_menu?.menu_items?.map((route: any, idx: number) => (
                   <li className='flex flex-col   items-center justify-center md:items-start mb-2' key={idx}>
                     <a className='md:text-left text-center' href={route?.path}>{route?.title}</a>
                   </li>

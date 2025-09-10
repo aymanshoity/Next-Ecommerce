@@ -3,13 +3,16 @@ import { FooterProps } from './types'
 import Link from 'next/link'
 
 
-function NavItemFlat({ footerData }: FooterProps) {
+interface FooterDataProps {
+  footerData: FooterProps; // single footer item
+}
+const NavItemFlat:React.FC<FooterDataProps> = ({ footerData }) =>{
   return (
    <div className="h-full ">
   
      <div >
        <ul className="flex md:flex-row flex-wrap lg:gap-4 md:gap-5 justify-center items-center gap-5">
-           {footerData?.map((route, index) => ( 
+           {footerData?.footer_menu?.menu_items?.map((route:any, index:number) => ( 
              <li key={index}>
                <Link href={route?.url}>{route?.name}</Link>
              </li>
@@ -24,4 +27,4 @@ function NavItemFlat({ footerData }: FooterProps) {
   )
 }
 
-export default NavItemFlat
+export default NavItemFlat 

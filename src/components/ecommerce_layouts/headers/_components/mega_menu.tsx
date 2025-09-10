@@ -51,7 +51,7 @@ const updateComponent=(values:any)=>{
   console.log(footerId)
   return updateFooter({footer_layout_id: Number(footerId)})
  }
- if(values.name.includes('Product')){
+ if(values.name.includes('Product Page')){
   const productId=values.name.split(' ')[2]
   return updateProductPageLayout( Number(productId))
  }

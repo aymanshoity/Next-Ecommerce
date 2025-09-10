@@ -17,7 +17,7 @@ import ProductDetail1 from "./components/product-details/product_detail1";
 
 
 
-export const ClassicProductPage = () => {
+export const ClassicProductPage = ({productLayout}) => {
    const idParam = useParams()
       const id = idParam['id'];
       const { data: singleProduct, isLoading  } = useQuery({ 
@@ -27,7 +27,7 @@ export const ClassicProductPage = () => {
       });
    
    
-     
+     console.log(productLayout)
    
       const { data: allAttributes, isLoading: isLoadingAttributes } = useQuery({
           queryKey: ['getAllAttributes'],

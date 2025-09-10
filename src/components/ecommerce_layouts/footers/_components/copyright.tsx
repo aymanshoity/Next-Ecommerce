@@ -1,15 +1,17 @@
-import React from 'react'
-import { FooterProps } from './types'
-function CopyRight({ footerData }: FooterProps) {
-   return (
-      <div className='lg:mb-0 h-full mb-[64px]'>
-         
-            <div>
-              <p className='lg:text-left text-center'>All Rights Reserved@2025</p>
-            </div>
+// CopyRight.tsx
+import React from 'react';
+import { FooterProps } from './types';
 
-      </div>
-   )
+interface CopyRightProps {
+  footerData: FooterProps; // single footer item
 }
 
-export default CopyRight
+const CopyRight: React.FC<CopyRightProps> = ({ footerData }) => {
+  return (
+    <div className='lg:mb-0 h-full mb-[64px]'>
+      <p className='lg:text-left text-center'>{footerData.copyright}</p>
+    </div>
+  );
+};
+
+export default CopyRight;

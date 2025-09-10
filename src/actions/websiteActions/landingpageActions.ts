@@ -39,7 +39,7 @@ export const getHeaderData = async () => {
     const config = await getConfig();
     try {
         const response = await Axios.get(process.env.NEXT_PUBLIC_BACKEND_API_URL + `ecommerce/headers/all?page=1&pageSize=3`,  config);
-        console.log(response)
+        // console.log(response)
         return response?.data?.data[0];
     } catch (e: any) {
         toast.error(e?.response?.data?.message)
@@ -69,14 +69,14 @@ export const fetchFooters = async ({ queryKey }: { queryKey: [string, {page:numb
    // console.log(page,pageSize)
    const config = await getConfig();
     const response = await Axios.get(process.env.NEXT_PUBLIC_BACKEND_API_URL+`ecommerce/footerlayouts/all?page=${page}&pageSize=${pageSize}`, config);
-   //  console.log(response)
+    console.log(response.data)
     return response.data?.data;
 };
 
 export const updateFooter = async (values:any) => {
     const config = await getConfig();
     try {
-        const response = await Axios.patch(process.env.NEXT_PUBLIC_BACKEND_API_URL + `ecommerce/footers/1`, values, config);
+        const response = await Axios.patch(process.env.NEXT_PUBLIC_BACKEND_API_URL + `ecommerce/footers/3`, values, config);
         toast.success("Successfully Footer Updated")
         return response.data;
     } catch (e: any) {
@@ -87,7 +87,7 @@ export const updateFooter = async (values:any) => {
 export const getFooterData = async () => {
     const config = await getConfig();
     try {
-        const response = await Axios.get(process.env.NEXT_PUBLIC_BACKEND_API_URL + `ecommerce/footers/1`,  config);
+        const response = await Axios.get(process.env.NEXT_PUBLIC_BACKEND_API_URL + `ecommerce/footers/3`,  config);
       //   console.log
         return response.data;
     } catch (e: any) {
