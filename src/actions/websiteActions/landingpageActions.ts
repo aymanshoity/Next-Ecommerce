@@ -114,9 +114,9 @@ export const fetchSingleShop = async ({ queryKey }: { queryKey: [string, {id:num
    //  console.log(response)
     return response.data?.data;
 };
-export const updateShopPageLayout = async (id: number,) => {
+export const updateShopPageLayout = async (values: any) => {
     const config = await getConfig();
-    const values={shop_layout_id:id}
+    // const values={shop_layout_id:id}
     try{
         const response = await Axios.patch(process.env.NEXT_PUBLIC_BACKEND_API_URL+`ecommerce/shops/1`, values, config);
         toast.success("Successfully Updated")

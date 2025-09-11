@@ -58,6 +58,7 @@ function ProductDetails5({ product, allAttributes ,productLayout}: ProductProps)
   const [selectedAttributes, setSelectedAttributes] = useState({});
   const [selectedVariation, setSelectedVariation] = useState(null);
   return (
+    <div className=' w-full'>
     <div className='xl:grid  hidden xl:grid-cols-3  gap-10 w-full'>
       <ProductInfo
         product={product}
@@ -74,6 +75,11 @@ function ProductDetails5({ product, allAttributes ,productLayout}: ProductProps)
         setSelectedAttributes={setSelectedAttributes}
 
       />
+      
+    </div>
+    <div className='w-full '>
+        <ProductTabComponent product={product} allAttributes={allAttributes.data}/>
+      </div>
     </div>
   )
 }

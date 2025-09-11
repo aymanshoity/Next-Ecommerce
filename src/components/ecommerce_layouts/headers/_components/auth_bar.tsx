@@ -14,11 +14,10 @@ import { RootState } from "@/redux/store";
 import { login, logout } from "@/redux/features/user/userSlice";
 import { set } from "react-hook-form";
 import { useParams } from "next/navigation";
+import { useQuery } from "@tanstack/react-query";
+import { fetchShopPageLayout } from "@/actions/websiteActions/landingpageActions";
 
 function AuthBar() {
-   const email = 'john.doe@gmail.com'
-   const layout = userList[email]
-   const CartComponent = Cart[layout.cart as CartKey];
    const supabase = createClient();
    const dispatch = useDispatch()
    const [user, setUser] = useState<User | null>(null)
@@ -26,15 +25,7 @@ function AuthBar() {
    const wishBucket = useSelector((state: RootState) => state.wishList.wishBucket)
    const [mounted, setMounted] = useState(false)
    const path = useParams()
-
-   const lookUser = async () => {
-      // const { data: { user }, } = await supabase.auth.getUser();
-      // setUser(user)
-      // dispatch(login(user?.email))
-      // setMounted(!mounted)
-
-   }
-   useEffect(() => {
+    useEffect(() => {
       const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
          // console.log("Event:", _event); // 'SIGNED_OUT'
          // console.log("Session:", session);
@@ -51,8 +42,7 @@ function AuthBar() {
       });
       return () => listener.subscription.unsubscribe();
    }, [path]);
-
-   useEffect(() => {
+    useEffect(() => {
       // This gives you all cookies as a single string
       const rawCookie = document.cookie;
       //  console.log('All cookies:', rawCookie); // e.g. "sb-access-token=abc123; theme=dark"
@@ -66,6 +56,30 @@ function AuthBar() {
       const token = getCookie('sb-bujmlhvufkcsrmxhdhed-auth-token'); // or whatever your cookie is
       //  console.log('Token:', token);
    }, [user]);
+   // fetch cart layouy 
+   const { data: shop_layout,isLoading ,error } = useQuery({
+      queryKey: ['shop_layout',],
+      queryFn: fetchShopPageLayout,
+    });
+console.log(shop_layout)
+  if (isLoading) return <p>Loading product...</p>;
+  if (error) return <p>Error loading product</p>;
+   const cart_layout=String(shop_layout?.cart_layout).toLocaleLowerCase().replace(" ","_")
+     const CartComponent =  cart_layout && Cart[cart_layout as CartKey]
+       ? Cart[cart_layout as CartKey]
+       : () => <div>⚠ Missing Header ({cart_layout})</div>;
+   
+
+   const lookUser = async () => {
+      // const { data: { user }, } = await supabase.auth.getUser();
+      // setUser(user)
+      // dispatch(login(user?.email))
+      // setMounted(!mounted)
+
+   }
+  
+
+  
    // lookUser()
    const handleLogout = () => {
       dispatch(logout())
