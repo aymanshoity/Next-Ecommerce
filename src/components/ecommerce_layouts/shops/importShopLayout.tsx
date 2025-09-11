@@ -12,10 +12,10 @@ function ImportShopLayout() {
       queryKey: ['shop_layout',],
       queryFn: fetchShopPageLayout,
     });
-
+console.log(shop_layout)
   if (isLoading) return <p>Loading product...</p>;
   if (error) return <p>Error loading product</p>;
-const shopLayout=String(shop_layout?.layout?.name).replaceAll(" ","")
+const shopLayout=String(shop_layout?.layout?.name).toLocaleLowerCase().replaceAll(" ","")
 
   const ShopComponent =  shopLayout && Shops[shopLayout as ShopKey]
     ? Shops[shopLayout as ShopKey]

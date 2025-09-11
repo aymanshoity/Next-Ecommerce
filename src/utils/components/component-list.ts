@@ -106,14 +106,14 @@ export const Cart={
 }
 
 export const CardImageType={
-   card_slider:CardImage1,
-   card_basic:CardImage2,
-   card_zoom:CardImage3,
-   card_flip:CardImage4,
-   card_scale:CardImage5,
+   slider:CardImage1,
+   basic:CardImage2,
+   zoom:CardImage3,
+   onhoverflip:CardImage4,
+   onhoverscale:CardImage5,
 }
 export const CardBodyType={
-   animated_slider:CardBodyAnimatedSlider,
+   animatedforslider:CardBodyAnimatedSlider,
    animated:CardBodyAnimatedSlider,
    basic:CardBodyAnimatedSlider,
    

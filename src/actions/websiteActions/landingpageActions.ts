@@ -133,6 +133,24 @@ export const fetchShopPageLayout = async () => {
     return response.data;
 };
 
+// shop page card
+export const updateShopPageCardLayout = async (values:any) => {
+    const config = await getConfig();
+    try{
+        const response = await Axios.patch(process.env.NEXT_PUBLIC_BACKEND_API_URL+`ecommerce/product-pages/1`, values, config);
+        toast.success("Successfully Updated")
+        return response.data;
+    }catch(e: any){
+        toast.error(e?.response?.data?.message)
+    }
+};
+export const fetchShopPageCardLayout = async () => {
+   
+   const config = await getConfig();
+    const response = await Axios.get(process.env.NEXT_PUBLIC_BACKEND_API_URL+`ecommerce/product-cards/1`, config);
+    console.log(response)
+    return response.data;
+};
 
 
 // product

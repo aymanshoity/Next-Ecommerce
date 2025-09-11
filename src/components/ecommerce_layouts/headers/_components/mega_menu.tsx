@@ -1,5 +1,5 @@
 
-import { updateFooter, updateHeader, updateProductPageLayout, updateShopPageLayout } from '@/actions/websiteActions/landingpageActions';
+import { updateFooter, updateHeader, updateProductPageLayout, updateShopPageCardLayout, updateShopPageLayout } from '@/actions/websiteActions/landingpageActions';
 import Link from 'next/link';
 import React from 'react'
 type MegaMenuProps = {
@@ -40,29 +40,36 @@ function MegaMenu({ components }: MegaMenuProps) {
   }
 };
   
-const updateComponent=(values:any)=>{
- console.log(values)
- if(values.name.includes('Header')){
-  let headerId=values.name.split(' ')[1]
-  return updateHeader({header_layout_id: Number(headerId)})
- }
- if(values.name.includes('Footer')){
-  const footerId=values.name.split(' ')[1]
-  console.log(footerId)
-  return updateFooter({footer_layout_id: Number(footerId)})
- }
- if(values.name.includes('Product Page')){
-  const productId=values.name.split(' ')[2]
-  return updateProductPageLayout( Number(productId))
- }
- if(values?.name?.includes('Shop')){
- 
-  const shopId=Number(values.name.split(' ')[1])
-  console.log(shopId)
-  return updateShopPageLayout( Number(shopId)+1)
- }
-
-}
+const updateComponent = (componentName: string, values: any) => {
+  console.log(componentName)  
+  console.log(values)
+    
+     if(componentName.includes('Shop Page Card Images')){
+      return updateShopPageCardLayout({image_effect: values?.name})
+    }
+    if(componentName.includes('Shop Page Card Body')){
+      return updateShopPageCardLayout({body_layout: values?.name})
+    }
+    if(componentName.includes('Header')){
+      let headerId = values.name.split(' ')[1]
+      return updateHeader({ header_layout_id: Number(headerId) })
+    }
+    if(componentName.includes('Footer')){
+      const footerId = values.name.split(' ')[1]
+      console.log(footerId)
+      return updateFooter({ footer_layout_id: Number(footerId) })
+    }
+    if(componentName.includes('Product Page')){
+      const productId = values.name.split(' ')[2]
+      return updateProductPageLayout(Number(productId))
+    }
+   
+    if(componentName.includes('Shop')){
+      const shopId = Number(values.name.split(' ')[1])
+      console.log(shopId)
+      return updateShopPageLayout(Number(shopId))
+    }
+  }
 
   return (
     <div className="z-[100] text-black absolute -left-[5.5%] -right-[5.5%] top-full before:opacity-0 after:opacity-100 transition-opacity  duration-2500 ease-linear hidden  border bg-white p-5 shadow-md group-hover:block">
@@ -72,21 +79,23 @@ const updateComponent=(values:any)=>{
             <div className="size-5 bg-red-500"></div>
             <div className="">
               <p className='text-lg underline'>{component?.name}</p>
-              <ul> {
-                component?.children?.map((child, index) => (
-
-                  <li onClick={()=>updateComponent(child)} className='mb-2' key={index}>
+              <ul> 
+                {component?.children?.map((child, index) => (
+                  <li 
+                    onClick={() => updateComponent(component.name, child)} // Fixed function call
+                    className='mb-2' 
+                    key={index}
+                  >
                     <Link
                       href={child?.url}
-                      className="text-sm text-gray-600 hover:text-gray-800">
-                      {child?.name[0].toUpperCase()+child?.name.slice(1)}
+                      className="text-sm text-gray-600 hover:text-gray-800"
+                    >
+                      {child?.name[0].toUpperCase() + child?.name.slice(1)}
                     </Link>
                   </li>
-
-                ))}</ul>
-              {/* <p>{component.description.slice(1, 20)}</p> */}
+                ))}
+              </ul>
             </div>
-
           </div>
         ))}
       </div>
