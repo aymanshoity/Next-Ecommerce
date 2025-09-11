@@ -81,8 +81,8 @@ export const Shops={
   
 }
 export const ProductTabs={
-   singleProductTab1: ProductTab1,
-   singleProductTab2: ProductTab2,
+   horizontal: ProductTab1,
+   vertical: ProductTab2,
   
 }
 export const ShopPageFilters={

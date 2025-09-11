@@ -43,7 +43,9 @@ function MegaMenu({ components }: MegaMenuProps) {
 const updateComponent = (componentName: string, values: any) => {
   console.log(componentName)  
   console.log(values)
-    
+      if(componentName.includes('Product  Tabs')){
+      return updateProductPageLayout({tab_layout: values?.name})
+    }
      if(componentName.includes('Shop Page Card Images')){
       return updateShopPageCardLayout({image_effect: values?.name})
     }
@@ -59,9 +61,9 @@ const updateComponent = (componentName: string, values: any) => {
       console.log(footerId)
       return updateFooter({ footer_layout_id: Number(footerId) })
     }
-    if(componentName.includes('Product Page')){
+    if(componentName.includes('Products')){
       const productId = values.name.split(' ')[2]
-      return updateProductPageLayout(Number(productId))
+      return updateProductPageLayout({product_page_layout_id:Number(productId)})
     }
    
     if(componentName.includes('Shop')){

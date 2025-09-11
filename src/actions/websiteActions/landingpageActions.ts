@@ -69,7 +69,7 @@ export const fetchFooters = async ({ queryKey }: { queryKey: [string, {page:numb
    // console.log(page,pageSize)
    const config = await getConfig();
     const response = await Axios.get(process.env.NEXT_PUBLIC_BACKEND_API_URL+`ecommerce/footerlayouts/all?page=${page}&pageSize=${pageSize}`, config);
-    console.log(response.data)
+    // console.log(response.data)
     return response.data?.data;
 };
 
@@ -137,7 +137,7 @@ export const fetchShopPageLayout = async () => {
 export const updateShopPageCardLayout = async (values:any) => {
     const config = await getConfig();
     try{
-        const response = await Axios.patch(process.env.NEXT_PUBLIC_BACKEND_API_URL+`ecommerce/product-pages/1`, values, config);
+        const response = await Axios.patch(process.env.NEXT_PUBLIC_BACKEND_API_URL+`ecommerce/product-cards/1`, values, config);
         toast.success("Successfully Updated")
         return response.data;
     }catch(e: any){
@@ -171,9 +171,8 @@ export const fetchSingleProductPage = async ({ queryKey }: { queryKey: [string, 
     return response.data?.data;
 };
 
-export const updateProductPageLayout = async (id: number,) => {
+export const updateProductPageLayout = async (values:any) => {
     const config = await getConfig();
-    const values={product_page_layout_id:id}
     try{
         const response = await Axios.patch(process.env.NEXT_PUBLIC_BACKEND_API_URL+`ecommerce/product-pages/1`, values, config);
         toast.success("Successfully Updated")

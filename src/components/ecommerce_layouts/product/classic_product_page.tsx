@@ -17,7 +17,7 @@ import ProductDetail1 from "./components/product-details/product_detail1";
 
 
 
-export const ClassicProductPage = ({productLayout}) => {
+export const ClassicProductPage = ({productLayout}:any) => {
    const idParam = useParams()
       const id = idParam['id'];
       const { data: singleProduct, isLoading  } = useQuery({ 
@@ -41,14 +41,14 @@ export const ClassicProductPage = ({productLayout}) => {
    return (
       <div className=" ">
          <div className="   w-full">
-            <ProductDetails5 product={singleProduct} allAttributes={allAttributes.data} />
+            <ProductDetails5 product={singleProduct} allAttributes={allAttributes.data} productLayout={productLayout} />
             
 
          </div>
          <div className="xl:hidden grid lg:grid-cols-2 grid-cols-1 gap-10 w-full ">
             <ProductImageSlider2 />
             {/* Description */}
-             <ProductDetail1 product={singleProduct} allAttributes={allAttributes.data} />
+             <ProductDetail1 product={singleProduct} allAttributes={allAttributes.data} productLayout={productLayout}/>
          </div>
       </div>
 

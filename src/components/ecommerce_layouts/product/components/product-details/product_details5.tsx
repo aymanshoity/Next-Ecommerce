@@ -47,12 +47,14 @@ interface ProductProps {
     long_description: string
   };
   allAttributes: any; // Replace 'any' with a more specific type if known
+  productLayout:any
 }
 
-function ProductDetails5({ product, allAttributes }: ProductProps) {
-  const email = 'john.doe@gmail.com'
-  const layout = userList[email]
-  const ProductTabComponent = ProductTabs[layout.product_tab as ProductTabsKey]
+function ProductDetails5({ product, allAttributes ,productLayout}: ProductProps) {
+  console.log(productLayout?.tab_layout.toLocaleLowerCase())
+    const product_tab_layout=productLayout?.tab_layout.toLocaleLowerCase()
+    const ProductTabComponent = product_tab_layout && ProductTabs[product_tab_layout as ProductTabsKey] ? ProductTabs[product_tab_layout as ProductTabsKey]:()=>
+  <div>⚠ Missing product tab Layout ({product_tab_layout})</div>
   const [selectedAttributes, setSelectedAttributes] = useState({});
   const [selectedVariation, setSelectedVariation] = useState(null);
   return (

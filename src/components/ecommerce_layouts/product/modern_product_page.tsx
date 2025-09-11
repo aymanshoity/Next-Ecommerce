@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { get_all_attributes, get_single_products, getSingleProduct } from "@/actions/productActions";
 import { useQuery } from "@tanstack/react-query";
 
-export const ModernProductPage = ({productLayout}) => {
+export const ModernProductPage = ({productLayout}:any) => {
    const idParam = useParams()
    const id = idParam['id'];
    const { data: singleProduct, isLoading } = useQuery({
@@ -31,8 +31,8 @@ console.log(productLayout)
 
    return (
       <div className="w-full ">
-         <ProductDetail3 product={singleProduct} allAttributes={allAttributes.data} />
-         <RelatedProduct id={Number(id)} />
+         <ProductDetail3 product={singleProduct} allAttributes={allAttributes.data} productLayout={productLayout}/>
+         {productLayout?.related_products_enabled && <RelatedProduct id={Number(id)} />}
 
 
       </div>
