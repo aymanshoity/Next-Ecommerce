@@ -1,4 +1,5 @@
 import ElectronicsLayout from "@/components/ecommerce_layouts/landing_page_layout/electronics/electronics_layout/ElectronicsLayout";
+import ImportLandingPageLayout from "@/components/ecommerce_layouts/landing_page_layout/ImportLandingPageLayout";
 
 export const metadata = {
   title: "Amart Cart-HomePage",
@@ -30,6 +31,7 @@ export default function Home() {
   return (
     <>
       <ElectronicsLayout/>
+      {/* <ImportLandingPageLayout/> */}
     </>
   );
 }

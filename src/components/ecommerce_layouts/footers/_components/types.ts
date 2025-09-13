@@ -27,11 +27,15 @@ export interface FooterProps {
   logo: string;
   description: string;
   address: string;
-  copyright: string;
+  map: string;
+  email: string;
+  contact: string;
   facebook: string;
   twitter: string;
   instagram: string;
   linkedin: string;
+  youtube: string;
+  tiktok: string;
   footer_layout_id: number;
   footer_menu_id: number;
   layout: Layout;

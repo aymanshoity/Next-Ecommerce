@@ -73,9 +73,9 @@ function FilterDrawer({filters, showCategory, category}: any) {
                </Button>
             </div>
          </DrawerTrigger>
-         <DrawerContent>
+         <DrawerContent className='overflow-y-auto'>
          <DrawerTitle></DrawerTitle>
-               <div className='grid grid-cols-1 p-8'>
+               <div className='grid grid-cols-1 p-8 '>
                      <h1 className='font-semibold mb-4'>FILTER BY</h1>
                      {showCategory && 
                         <><div className='' key={'a'}>
@@ -92,8 +92,8 @@ function FilterDrawer({filters, showCategory, category}: any) {
                      }
                      {filters.attributes.map((attribute: any, index: any) => {
                         if (filters.currentAttributes.filter((item: any) => item.attributeId === attribute.id).length > 0)
-                           return <div key={index + 1}>
-                           <div>
+                           return <div className='border h-full' key={index + 1}>
+                           <div className='h-auto overflow-y-auto'>
                               <Accordion key={index + 1} type="single" collapsible>
                               <AccordionItem value={index + 1}>
                                  <AccordionTrigger className='font-bold text-sm  my-3 cursor-pointer'>{attribute.title}</AccordionTrigger>

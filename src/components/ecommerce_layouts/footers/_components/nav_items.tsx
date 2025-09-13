@@ -2,26 +2,28 @@ import React from 'react'
 import Subscription2 from './subscription2';
 import Socials from './socials';
 import { FooterProps } from './types';
+import Link from 'next/link';
 
 interface FooterDataProps {
   footerData: FooterProps; // single footer item
 }
 const NavItems:React.FC<FooterDataProps> = ({ footerData }) =>{
+  console.log(footerData)
   return (
     <div className='container-ecommerce grid grid-cols-1  gap-8 lg:grid-cols-4  items-start my-14'>
       <div className="flex-1  w-full flex flex-col  gap-2  lg:items-start  lg:justify-between  items-center justify-center">
         <div>
        
-          {/* <div className="">
+          <div className="">
            
               <div className='flex flex-col lg:items-start items-center gap-2 '>
-                <h1 className="text-2xl font-bold">{section.companyName}</h1>
-                <p className="md:text-left text-center">{footerData.address}</p>
-                <p>{section.email}</p>
-                <p>{section.phone}</p>
+                <h1 className="text-2xl font-bold">{footerData?.description}</h1>
+                <Link  href={footerData?.map}><p className="md:text-left text-center">{footerData.address}</p></Link>
+                <p>{footerData?.email}</p>
+                <p>{footerData?.contact}</p>
               </div>
             
-          </div> */}
+          </div>
 
         </div>
         <Socials footerData={footerData} />
