@@ -30,8 +30,8 @@ export const metadata = {
 export default function Home() {
   return (
     <>
-      <ElectronicsLayout/>
-      {/* <ImportLandingPageLayout/> */}
+      {/* <ElectronicsLayout/> */}
+      <ImportLandingPageLayout/>
     </>
   );
 }

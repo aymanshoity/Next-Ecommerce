@@ -190,7 +190,6 @@ export const fetchProductPageLayout = async () => {
 };
 
 // sidebar 
-// footer
 export const fetchSidebarMenusItems = async ({ queryKey }: { queryKey: [string, {id:number}] }) => {
    const [, { id }] = queryKey;
     // console.log(id)
@@ -198,4 +197,36 @@ export const fetchSidebarMenusItems = async ({ queryKey }: { queryKey: [string, 
     const response = await Axios.get(process.env.NEXT_PUBLIC_BACKEND_API_URL+`ecommerce/menus/${id}`, config);
     // console.log(response.data)
     return response.data;
+};
+
+// Layout
+export const fetchAllHomePageLayouts = async ({ queryKey }: { queryKey: [string, {page:number, pageSize:number}] }) => {
+  
+    const [, { page,pageSize }] = queryKey;
+    console.log(page,pageSize)
+   const config = await getConfig();
+    const response = await Axios.get(process.env.NEXT_PUBLIC_BACKEND_API_URL+`ecommerce/homepage-layouts/all?page=1&pageSize=10`, config);
+    //  console.log(response?.data?.data)
+    return response?.data?.data;
+};
+export const fetchHomePageLayout = async ({ queryKey }: { queryKey: [string, {page:number, pageSize:number}] }) => {
+  
+    const [, { page,pageSize }] = queryKey;
+    console.log(page,pageSize)
+   const config = await getConfig();
+    const response = await Axios.get(process.env.NEXT_PUBLIC_BACKEND_API_URL+`ecommerce/homepage/all?page=${page}&pageSize=${pageSize}`, config);
+     console.log(response?.data?.data)
+    return response?.data?.data[0];
+};
+
+export const updateLayout = async (values:any) => {
+    const config = await getConfig();
+    // const values={product_page_layout_id:id}
+    try{
+        const response = await Axios.patch(process.env.NEXT_PUBLIC_BACKEND_API_URL+`ecommerce/homepage/1`, values, config);
+        toast.success("Successfully Updated")
+        return response.data;
+    }catch(e: any){
+        toast.error(e?.response?.data?.message)
+    }
 };

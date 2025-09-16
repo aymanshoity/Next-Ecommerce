@@ -1,29 +1,30 @@
 "use client";
 import React from "react";
 import { useQuery } from "@tanstack/react-query";
-import {  fetchShopPageLayout,  } from "@/actions/websiteActions/landingpageActions";
-import { Shops, ShopKey,} from '@/utils/components/component-list'
+import {  fetchHomePageLayout, fetchShopPageLayout,  } from "@/actions/websiteActions/landingpageActions";
+import {  LayoutKey,Layouts} from '@/utils/components/component-list'
 
 
 function ImportLandingPageLayout() {
-
+const page=1;
+const pageSize=10;
   
-  const { data: shop_layout,isLoading ,error } = useQuery({
-      queryKey: ['shop_layout',],
-      queryFn: fetchShopPageLayout,
+  const { data: homepage_layout,isLoading ,error } = useQuery({
+      queryKey: ['homepage_layout', { page, pageSize }],
+      queryFn: fetchHomePageLayout,
     });
-console.log(shop_layout)
+console.log(homepage_layout)
   if (isLoading) return <p>Loading product...</p>;
   if (error) return <p>Error loading product</p>;
-const shopLayout=String(shop_layout?.layout?.name).toLocaleLowerCase().replaceAll(" ","")
-
-  const ShopComponent =  shopLayout && Shops[shopLayout as ShopKey]
-    ? Shops[shopLayout as ShopKey]
-    : () => <div>⚠ Missing product Layout ({shopLayout})</div>
-  console.log("Fetched layout:", shopLayout);
+const homepageLayout=String(homepage_layout?.layout?.name).toLocaleLowerCase().replaceAll(" ","").replace('&',"")
+console.log(homepage_layout)
+  const HomePageComponent =  homepageLayout && Layouts[homepageLayout as LayoutKey]
+    ? Layouts[homepageLayout as LayoutKey]
+    : () => <div>⚠ Missing home page Layout ({homepageLayout})</div>
+  console.log("Fetched layout:", homepageLayout);
 
   return <div>
-      <ShopComponent  />
+      <HomePageComponent  />
     </div>;
 }
 

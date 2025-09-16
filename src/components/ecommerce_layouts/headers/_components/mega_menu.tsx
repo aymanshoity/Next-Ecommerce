@@ -45,8 +45,8 @@ const updateComponent = (componentName: string, values: any) => {
   // {cart_layout: values?.name}
   console.log(values)
 if(componentName.includes('Layouts')){
-  return alert('bhjbh')
-      // return updateShopPageLayout({cart_layout: values?.name})
+  
+       return updateShopPageLayout({cart_layout: values?.name})
     }
 
     if(componentName.includes('Carts')){

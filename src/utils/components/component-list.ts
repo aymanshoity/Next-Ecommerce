@@ -62,8 +62,8 @@ export const SubHeaders={
     subheader2:SubHeader2
 }
 export const Layouts={
-    clothing_layout:ClothingLayout,
-    electronic_layout:ElectronicsLayout,
+    clothingfashion:ClothingLayout,
+    electronicsgadgets:ElectronicsLayout,
 }
 
 export const Footers={
