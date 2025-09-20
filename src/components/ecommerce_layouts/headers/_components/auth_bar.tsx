@@ -4,18 +4,14 @@ import Link from "next/link";
 import { createClient } from "@/utils/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Heart, ShoppingCart, UserRound } from "lucide-react";
-import userList from '../../../../../user.json'
-import { Cart, CartKey } from "@/utils/components/component-list";
 import { Separator } from "@/components/ui/separator";
 import { useEffect, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
 import { login, logout } from "@/redux/features/user/userSlice";
-import { set } from "react-hook-form";
 import { useParams } from "next/navigation";
-import { useQuery } from "@tanstack/react-query";
-import { fetchShopPageLayout } from "@/actions/websiteActions/landingpageActions";
+import ImportCartComponent from "../../cart/importCartComponent";
 
 function AuthBar() {
    const supabase = createClient();
@@ -57,17 +53,6 @@ function AuthBar() {
       //  console.log('Token:', token);
    }, [user]);
    // fetch cart layouy 
-   const { data: shop_layout,isLoading ,error } = useQuery({
-      queryKey: ['shop_layout',],
-      queryFn: fetchShopPageLayout,
-    });
-console.log(shop_layout)
-  if (isLoading) return <p>Loading product...</p>;
-  if (error) return <p>Error loading product</p>;
-   const cart_layout=String(shop_layout?.cart_layout).toLocaleLowerCase().replace(" ","_")
-     const CartComponent =  cart_layout && Cart[cart_layout as CartKey]
-       ? Cart[cart_layout as CartKey]
-       : () => <div>⚠ Missing Header ({cart_layout})</div>;
    
 
    const lookUser = async () => {
@@ -97,7 +82,7 @@ console.log(shop_layout)
                   <Heart className="size-5 " />
                   <span className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full  text-center text-[12px] font-bold ">{wishBucket.length}</span>
                </Button ></Link>
-            <CartComponent />
+            <ImportCartComponent />
 
 
          </div>
@@ -114,7 +99,7 @@ console.log(shop_layout)
                   <Heart className="size-5 " />
                   <span className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full  text-center text-[12px] font-bold ">{wishBucket.length}</span>
                </Button ></Link>
-            <CartComponent />
+            <ImportCartComponent />
 
          </div>
       );

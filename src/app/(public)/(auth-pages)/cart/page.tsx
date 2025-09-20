@@ -1,5 +1,5 @@
 "use client"
-import React, { use, useRef, useState } from 'react'
+import React, { use, useEffect, useRef, useState } from 'react'
 import { RootState } from '@/redux/store';
 import {
    Table,
@@ -23,6 +23,7 @@ import { decrementCartItem, incrementCartItem, removeItemFromCart } from '@/redu
 import store from '@/redux/store';
 import { useRouter } from 'next/navigation';
 import Breadcrumbs from '@/components/breadcrumbs/breadcrumbs';
+import { pushCartViewItemList, pushRemoveCartItem } from '@/lib/gtm';
 
 
 function CartPage() {
@@ -35,6 +36,28 @@ function CartPage() {
    const couponCode = "DISCOUNT10"
    const couponCodeInput = useRef(' ')
 
+   const pushedProducts = cart?.map((item: any) => {
+         return {
+            id: item.id,
+            name: item.title,
+            price: item.selling_price,
+            brand: item.brand?.title,
+            vat: item.vat,
+            discount: item.discount,
+            variation: item.variation,
+            quantity: item.quantity,
+            is_vat_included: item.is_vat_included,
+            image: item.image,
+         }
+      })
+      useEffect(() => {
+         {
+            pushCartViewItemList(
+               pushedProducts,
+   
+            )
+         };
+      }, [pushedProducts]);
    return (
 
       <div className='w-full component-gap '>
@@ -83,7 +106,20 @@ function CartPage() {
                            </TableCell>
                            <TableCell>{(invoice.quantity * invoice.price).toFixed(2)}</TableCell>
                            <TableCell className="text-center  mx-auto cursor-pointer ">
-                              <Trash2 onClick={() => dispatch(removeItemFromCart(invoice))} className='text-red-600 size-[16px]  mx-auto' />
+                              <Trash2 onClick={() => {
+                                                                  dispatch(removeItemFromCart(invoice))
+                                                                  return pushRemoveCartItem({
+                                                                     id: invoice.id,
+                                                                     name: invoice.name,
+                                                                     price: invoice.price,
+                                                                     vat: invoice.vat,
+                                                                     discount: invoice.discount,
+                                                                     variation: invoice.variation,
+                                                                     quantity: invoice.quantity,
+                                                                     is_vat_included: invoice.is_vat_included,
+                                                                     image: invoice.image,
+                                                                  })
+                                                               }} className='text-red-600 size-[16px]  mx-auto' />
                            </TableCell>
                         </TableRow>
                      ))}

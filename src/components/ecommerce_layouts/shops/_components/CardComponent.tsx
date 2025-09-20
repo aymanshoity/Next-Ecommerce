@@ -18,12 +18,12 @@ const { data: shop_card_layout,isLoading ,error } = useQuery({
       queryKey: ['shop_card_layout',],
       queryFn: fetchShopPageCardLayout,
     });
-console.log(shop_card_layout)
+// console.log(shop_card_layout)
   if (isLoading) return <p>Loading product...</p>;
   if (error) return <p>Error loading product</p>;
 const shopCardImageLayout=shop_card_layout?.image_effect.toLocaleLowerCase()
 const shopCardBodyLayout=shop_card_layout?.body_layout.toLocaleLowerCase()
-  console.log("Fetched layout:", shopCardImageLayout,shopCardBodyLayout);
+//   console.log("Fetched layout:", shopCardImageLayout,shopCardBodyLayout);
  const ShopCardImageComponent =  shopCardImageLayout && CardImageType[shopCardImageLayout as CardsImageTypeKey] ? CardImageType[shopCardImageLayout as CardsImageTypeKey]: () => <div>⚠ Missing Shop Image Layout ({shopCardImageLayout})</div>
 const ShopCardBodyComponent =  shopCardBodyLayout && CardBodyType[shopCardBodyLayout as CardsBodyTypeKey] ? CardBodyType[shopCardBodyLayout as CardsBodyTypeKey]: () => <div>⚠ Missing Shop Body Layout ({shopCardBodyLayout})</div>
 

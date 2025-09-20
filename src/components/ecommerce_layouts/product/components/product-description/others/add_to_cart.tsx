@@ -4,6 +4,7 @@ import React, { useState, useRef } from 'react'
 import { useDispatch } from "react-redux";
 import { addToCart } from "@/redux/features/cart/cartSlice";
 import { toast } from "sonner"
+import { pushAddToCart } from '@/lib/gtm';
 
 function AddToCart({
    product,
@@ -83,6 +84,7 @@ function AddToCart({
                   dispatch(addToCart(cartItemSend.current));
                   setContent('Add to Cart');
                   setDisabled(false);
+                  pushAddToCart(cartItemSend.current)
                   toast("New In to Cart", { description: `${product.title} Added to the Cart`, })
                }, 2000); // 2 seconds for demo, adjust as needed
             }}><span className="">{content}</span></Button>

@@ -12,6 +12,7 @@ import { useSearchParams } from 'next/navigation';
 import { Columns2, Columns3, Columns4 } from 'lucide-react';
 import Breadcrumbs from '@/components/breadcrumbs/breadcrumbs';
 import CardComponent from './_components/CardComponent';
+import { pushViewItemList } from '@/lib/gtm';
 
 
 function Shop2(category: any) {
@@ -39,6 +40,25 @@ function Shop2(category: any) {
       queryFn: get_all_products,
    });
    console.log(products)
+const pushedProduct=products?.data?.map((item:any)=>{
+      return {
+         id: item.id,
+         name: item.title,
+         price: item.selling_price,
+         brand: item.brand?.title,   
+         vat: item.vat ,
+         discount: item.discount ,
+
+      }
+  }) 
+    useEffect(() => {
+    {!isLoading && pushViewItemList(
+      products?.category?.id,
+      products?.category?.title,
+      pushedProduct,
+      
+    )};
+  }, [pushedProduct?.category?.id, pushedProduct?.category?.title, pushedProduct]);
 
    const { data: filters, isLoading: filtersIsLoading } = useQuery({
       queryKey: ['getAllFilters', { category: category, brand: brand }],

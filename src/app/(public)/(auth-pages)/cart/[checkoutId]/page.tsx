@@ -29,6 +29,7 @@ import { BillingData, billingSchema } from './_components/billingSchema';
 import { submitOrder } from '@/actions/invoiceAction';
 import { clearCart, setDeliveryMethod } from '@/redux/features/cart/cartSlice';
 import Breadcrumbs from '@/components/breadcrumbs/breadcrumbs';
+import { pushToCheckout } from '@/lib/gtm';
 
 const shippingMethods = [
    {
@@ -221,7 +222,7 @@ function CartCheckout() {
       currentdate.getHours().toString() +
       currentdate.getMinutes().toString() +
       currentdate.getSeconds().toString();
-      console.log(form.formState.errors);
+   console.log(form.formState.errors);
 
    const onSubmit = (data: BillingData) => {
 
@@ -276,6 +277,27 @@ function CartCheckout() {
                   //    onClick: () => console.log("Undo"),
                   // },
                })
+               pushToCheckout(
+                  invoiceNumber,
+                  currentdate.toISOString(),
+                  calculationResult?.subtotal_withVAT_withDiscount_withDeliveryCharge ?? 0,
+                  0,
+                  calculationResult?.subtotal_withVAT_withDiscount_withDeliveryCharge ?? 0,
+                  0,
+                  data?.paymentMethod,
+                  data?.shippingMethod,
+                  "BDT",
+                  data?.name,
+                  data?.email,
+                  data?.billingPhone,
+                  data?.billingAddress,
+                  cart?.map((item: any, idx: number) => ({
+                     product_variation_id: item?.id,
+                     price: item?.price,
+                     quantity: item?.quantity,
+                  })),
+            
+               )
                { user?.email && router.push(`/customer_dashboard/invoice/${result?.id}`) }
                { !user?.email && router.push(`/`) }
 
@@ -290,12 +312,12 @@ function CartCheckout() {
    return (
       <div className='component-gap w-full'>
          <div className='flex flex-row  items-start  justify-between  '>
-           <Breadcrumbs
-                          routeArray={[
-                             { label: 'Cart', href: `/cart` },
-                             { label: 'Checkout', href: `/cart/1` },
-                          ]}
-                       />
+            <Breadcrumbs
+               routeArray={[
+                  { label: 'Cart', href: `/cart` },
+                  { label: 'Checkout', href: `/cart/1` },
+               ]}
+            />
             <Link href='/shop'>
                <Button variant="outline" className='cursor-pointer'>
                   <ArrowLeft /> Continue Shopping

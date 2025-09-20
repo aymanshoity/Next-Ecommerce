@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { get_all_attributes, get_single_products, getSingleProduct } from "@/actions/productActions";
 import { useQuery } from "@tanstack/react-query";
 import ProductDetail2 from "./components/product-details/product_detail2";
+import { pushViewItem } from "@/lib/gtm";
 
 export const TilesProductPage = ({productLayout}:any) => {
    const idParam = useParams()
@@ -21,7 +22,24 @@ export const TilesProductPage = ({productLayout}:any) => {
       queryFn: get_all_attributes,
    });
 
-   console.log(productLayout)
+   console.log(singleProduct)
+    const pushedProduct = {
+         id: singleProduct?.id,
+         name: singleProduct?.title,
+         price: singleProduct?.selling_price,
+         brand: singleProduct?.brand?.title,
+         vat: singleProduct?.vat,
+         categoryId: singleProduct?.category?.id,
+         categoryName: singleProduct?.category?.title,
+         discount: singleProduct?.discount,
+   
+      }
+   
+      useEffect(() => {
+         {
+            !isLoading && pushViewItem(pushedProduct)
+         };
+      }, [pushedProduct]);
    if (isLoadingAttributes || isLoading) return null
 
 

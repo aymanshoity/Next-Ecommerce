@@ -12,6 +12,7 @@ import FilterDropdown from './_components/_others/filter-dropdown';
 import BasicCard from './_components/basic-card';
 import Breadcrumbs from '@/components/breadcrumbs/breadcrumbs';
 import CardComponent from './_components/CardComponent';
+import { pushViewItemList } from '@/lib/gtm';
 function Shop1(category: any) {
    category = category.category
    const [gridNum, setGridNum] = useState(4)
@@ -23,20 +24,41 @@ function Shop1(category: any) {
    const max = searchParams.get('max') ? Number(searchParams.get('max')) : 999999999999999;
    const raw = searchParams.get('attribute');
    let attributeArray: any[] = raw ? raw.split(',') : [];
-   console.log(gridNum)
+   // console.log(gridNum)
    const gridClasses: Record<number, string> = {
       2: "xl:grid-cols-2",
       3: "xl:grid-cols-3",
       4: "xl:grid-cols-4",
       6: "xl:grid-cols-6",
    };
-   console.log(gridClasses[gridNum])
+   // console.log(gridClasses[gridNum])
    const { data: products, isLoading } = useQuery({
       queryKey: ['getAllProducts', { page: page, pageSize: pageSize, category: category, brand: brand, attributeArray: attributeArray, min: min, max: max }],
       queryFn: get_all_products,
    });
 
-   console.log(products)
+
+  const pushedProduct=products?.data?.map((item:any)=>{
+      return {
+         id: item.id,
+         name: item.title,
+         price: item.selling_price,
+         brand: item.brand?.title,   
+         vat: item.vat ,
+         discount: item.discount ,
+
+      }
+  }) 
+    useEffect(() => {
+    {!isLoading && pushViewItemList(
+      products?.category?.id,
+      products?.category?.title,
+      pushedProduct,
+      
+    )};
+  }, [pushedProduct?.category?.id, pushedProduct?.category?.title, pushedProduct]);
+
+   // console.log(products)
    const { data: filters, isLoading: filtersIsLoading } = useQuery({
       queryKey: ['getAllFilters', { category: category, brand: brand }],
       queryFn: get_all_filters,
